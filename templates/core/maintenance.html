@@ -1,0 +1,21 @@
+{% load static i18n %}<!DOCTYPE html>
+<html lang="{{ current_language|default:'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% trans "Maintenance" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="vpo-body vpo-maintenance-body">
+  <main class="vpo-maintenance-card">
+    <div class="vpo-brand-mark vpo-maintenance-mark" aria-hidden="true">&#9836;</div>
+    <h1>{% blocktrans trimmed with site_name=site_config.site_name|default:"Virtual Pipe Organ" %}{{ site_name }} is Tuning the Pipes{% endblocktrans %}</h1>
+    <p>
+      {% trans "The Concert Hall is currently undergoing scheduled maintenance. Please check back in a few minutes." %}
+    </p>
+    <div class="vpo-maintenance-links">
+      <a href="/accounts/login/" class="vpo-btn vpo-btn-outline vpo-btn-sm">{% trans "Staff Sign In" %}</a>
+    </div>
+  </main>
+</body>
+</html>

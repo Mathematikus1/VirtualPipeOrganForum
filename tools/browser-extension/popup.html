@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contrebombarde Migration Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-crest" aria-hidden="true">CB</div>
+        <div class="brand-text">
+          <h1>Contrebombarde Migration</h1>
+          <p class="subtitle">Personal Archive Importer</p>
+        </div>
+      </div>
+      <button id="openTabBtn" type="button" class="btn-ghost btn-xs" title="Open in full browser tab so long migrations stay open">
+        Pop out ↗
+      </button>
+    </header>
+
+    <nav class="stepper" aria-label="Migration Steps">
+      <div id="stepPill1" class="step-pill active">
+        <span class="step-num">1</span>
+        <span>Connect</span>
+      </div>
+      <div class="step-divider" aria-hidden="true"></div>
+      <div id="stepPill2" class="step-pill">
+        <span class="step-num">2</span>
+        <span>Scan</span>
+      </div>
+      <div class="step-divider" aria-hidden="true"></div>
+      <div id="stepPill3" class="step-pill">
+        <span class="step-num">3</span>
+        <span>Migrate</span>
+      </div>
+    </nav>
+
+    <main class="content">
+      <!-- STEP 1: CONNECT -->
+      <section id="step1Section" class="card">
+        <div class="card-header">
+          <h2>1. Connect Accounts</h2>
+          <span id="connectBadge" class="badge badge-neutral">Not verified</span>
+        </div>
+
+        <div class="form-group">
+          <label for="serverUrlInput">Target Server URL</label>
+          <input
+            id="serverUrlInput"
+            type="url"
+            value="http://127.0.0.1:8000"
+            placeholder="http://127.0.0.1:8000"
+            autocomplete="off"
+            spellcheck="false"
+          >
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="tokenInput">Personal Import Token</label>
+            <button id="toggleTokenBtn" type="button" class="btn-link">Show</button>
+          </div>
+          <input
+            id="tokenInput"
+            type="password"
+            placeholder="cbimp_..."
+            autocomplete="off"
+            spellcheck="false"
+          >
+        </div>
+
+        <div class="action-row">
+          <button id="verifyBtn" type="button" class="btn btn-primary">
+            Verify Connection
+          </button>
+          <button id="clearSavedBtn" type="button" class="btn btn-secondary btn-sm">
+            Clear Saved
+          </button>
+        </div>
+
+        <div id="connectionResults" class="status-grid hidden">
+          <div class="status-item">
+            <span class="status-label">Contrebombarde Next</span>
+            <span id="nextStatusText" class="status-value">—</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Legacy contrebombarde.com</span>
+            <span id="legacyStatusText" class="status-value">—</span>
+          </div>
+        </div>
+        <p id="connectError" class="inline-alert alert-error hidden" role="alert"></p>
+      </section>
+
+      <!-- STEP 2: SCAN -->
+      <section id="step2Section" class="card card-locked">
+        <div class="card-header">
+          <h2>2. Scan My Contrebombarde Account</h2>
+          <span id="scanBadge" class="badge badge-neutral">Waiting</span>
+        </div>
+
+        <p class="card-note">
+          Scans only your own logged-in profile, owned sample sets, uploaded recordings, and playlists.
+        </p>
+
+        <div class="action-row">
+          <button id="scanBtn" type="button" class="btn btn-gold" disabled>
+            Scan My Account
+          </button>
+          <span id="scanSpinner" class="spinner-text hidden">Scanning pages…</span>
+        </div>
+
+        <div id="scanSummary" class="summary-grid hidden">
+          <div class="summary-tile">
+            <div id="sumTotal" class="summary-num">0</div>
+            <div class="summary-label">Total Uploads</div>
+          </div>
+          <div class="summary-tile tile-new">
+            <div id="sumNew" class="summary-num">0</div>
+            <div class="summary-label">New to Import</div>
+          </div>
+          <div class="summary-tile tile-done">
+            <div id="sumExisting" class="summary-num">0</div>
+            <div class="summary-label">Already Imported</div>
+          </div>
+          <div class="summary-tile tile-gold">
+            <div id="sumSampleSets" class="summary-num">0</div>
+            <div class="summary-label">Sample Sets</div>
+          </div>
+          <div class="summary-tile">
+            <div id="sumPlaylists" class="summary-num">0</div>
+            <div class="summary-label">Playlists</div>
+          </div>
+        </div>
+
+        <details id="sampleSetPreviewWrap" class="preview-details hidden">
+          <summary>View detected profile &amp; owned sample sets</summary>
+          <div id="profilePreview" class="profile-preview"></div>
+          <ul id="sampleSetPreviewList" class="chip-list"></ul>
+        </details>
+
+        <p id="scanError" class="inline-alert alert-error hidden" role="alert"></p>
+      </section>
+
+      <!-- STEP 3: MIGRATE -->
+      <section id="step3Section" class="card card-locked">
+        <div class="card-header">
+          <h2>3. Migrate Selected Items</h2>
+          <span id="migrateBadge" class="badge badge-neutral">Idle</span>
+        </div>
+
+        <label class="rights-box" for="rightsConfirmedCheckbox">
+          <input id="rightsConfirmedCheckbox" type="checkbox">
+          <span>
+            <strong>Rights Confirmation:</strong> I confirm I hold performance rights to these recordings and authorize importing them to my Contrebombarde Next account.
+          </span>
+        </label>
+
+        <div class="options-row">
+          <div class="options-checks">
+            <label class="checkbox-label" for="migrateProfileCheckbox">
+              <input id="migrateProfileCheckbox" type="checkbox" checked>
+              <span id="migrateProfileLabel">Migrate Profile &amp; Owned Sample Sets</span>
+            </label>
+            <label class="checkbox-label" for="migratePlaylistsCheckbox">
+              <input id="migratePlaylistsCheckbox" type="checkbox" checked>
+              <span id="migratePlaylistsLabel">Migrate My Playlists</span>
+            </label>
+          </div>
+
+          <div class="pacing-control">
+            <label for="pacingDelayInput">Pacing (sec)</label>
+            <input
+              id="pacingDelayInput"
+              type="number"
+              min="0.5"
+              max="30"
+              step="0.5"
+              value="2.5"
+            >
+          </div>
+        </div>
+
+        <div class="recordings-header">
+          <span id="selectionCountLabel" class="muted-label">0 recordings selected</span>
+          <div class="selection-links">
+            <button id="selectNewBtn" type="button" class="btn-link">Select new</button>
+            <span class="sep">·</span>
+            <button id="selectAllBtn" type="button" class="btn-link">All</button>
+            <span class="sep">·</span>
+            <button id="selectNoneBtn" type="button" class="btn-link">None</button>
+          </div>
+        </div>
+
+        <div id="recordingsList" class="recordings-list" role="list">
+          <div class="empty-state">Scan your account in Step 2 to list your uploads.</div>
+        </div>
+
+        <div class="control-row">
+          <button id="startBtn" type="button" class="btn btn-primary" disabled>
+            Start Migration
+          </button>
+          <button id="pauseBtn" type="button" class="btn btn-secondary" disabled>
+            Pause
+          </button>
+          <button id="stopBtn" type="button" class="btn btn-danger" disabled>
+            Stop
+          </button>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="progressLabel">Ready</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+            <div id="progressBar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="log-wrap">
+          <div class="log-header">
+            <span>Activity Log</span>
+            <div class="log-actions">
+              <button id="copyLogBtn" type="button" class="btn-link">Copy</button>
+              <span class="sep">·</span>
+              <button id="clearLogBtn" type="button" class="btn-link">Clear</button>
+            </div>
+          </div>
+          <div id="statusLog" class="status-log" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="src/popup.js"></script>
+</body>
+</html>

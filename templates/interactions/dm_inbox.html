@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Direct Messages" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-container vpo-page">
+  <div class="vpo-page-header">
+    <div>
+      <h1 class="vpo-page-title">{% trans "Direct Messages" %}</h1>
+      <p class="vpo-page-subtitle">
+        {% trans "Private conversations with fellow organists and builders." %}
+        {% if total_unread > 0 %}
+          <span class="vpo-badge vpo-badge-burgundy" style="margin-left: 0.35rem;">{% blocktrans trimmed with count=total_unread %}{{ count }} unread{% endblocktrans %}</span>
+        {% endif %}
+      </p>
+    </div>
+    <div class="vpo-btn-group">
+      <a href="{% url 'interactions:dm_compose' %}" class="vpo-btn vpo-btn-primary vpo-btn-sm" data-boost="true">
+        {% trans "+ New Message" %}
+      </a>
+      <a href="{% url 'interactions:notification_list' %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">
+        {% trans "Notifications" %}
+      </a>
+    </div>
+  </div>
+
+  {% if conversations %}
+    <div class="vpo-stack">
+      {% for convo in conversations %}
+        {% with partner=convo.partner latest=convo.latest_message %}
+          <article
+            class="vpo-card vpo-card-hover"
+            {% if convo.unread_count > 0 %}style="border-left: 4px solid var(--vpo-burgundy); background: #fffdfb;"{% endif %}
+          >
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+              <div style="flex: 1 1 320px; min-width: 0;">
+                <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.3rem;">
+                  <h2 class="vpo-card-title" style="margin: 0;">
+                    <a href="{% url 'interactions:dm_thread' partner.username %}" data-boost="true">
+                      {{ partner.display_name }}
+                    </a>
+                  </h2>
+                  <span class="vpo-meta-text">@{{ partner.username }}</span>
+                  {% if convo.unread_count > 0 %}
+                    <span class="vpo-badge vpo-badge-burgundy">{% blocktrans trimmed with count=convo.unread_count %}{{ count }} unread{% endblocktrans %}</span>
+                  {% endif %}
+                  <span class="vpo-badge vpo-badge-neutral">
+                    {% blocktrans trimmed count counter=convo.message_count %}{{ counter }} message{% plural %}{{ counter }} messages{% endblocktrans %}
+                  </span>
+                </div>
+
+                {% if latest.subject %}
+                  <p style="margin: 0.15rem 0 0.2rem; font-weight: 600; font-size: 0.94rem; color: var(--vpo-ink);">
+                    {{ latest.subject }}
+                  </p>
+                {% endif %}
+
+                <p class="vpo-meta-text" style="margin: 0; overflow: hidden; text-overflow: ellipsis;">
+                  {% if latest.sender_id == user.id %}
+                    <strong>{% trans "You:" %}</strong>
+                  {% else %}
+                    <strong>{{ partner.username }}:</strong>
+                  {% endif %}
+                  {{ latest.body_markdown|truncatechars:160 }}
+                </p>
+              </div>
+
+              <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.45rem; flex-shrink: 0;">
+                <time class="vpo-meta-text" datetime="{{ latest.created_at|date:'c' }}">
+                  {{ latest.created_at|date:"M j, Y · H:i" }} UTC
+                </time>
+                <a href="{% url 'interactions:dm_thread' partner.username %}" class="vpo-btn vpo-btn-outline vpo-btn-xs" data-boost="true">
+                  {% trans "Open Thread" %} &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+        {% endwith %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="vpo-card vpo-empty-state">
+      <h2 class="vpo-card-title">{% trans "No conversations yet" %}</h2>
+      <p class="vpo-meta-text">{% trans "Start a private conversation with another musician in the Concert Hall." %}</p>
+      <a href="{% url 'interactions:dm_compose' %}" class="vpo-btn vpo-btn-primary vpo-btn-sm" data-boost="true">
+        {% trans "Compose your first message" %}
+      </a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

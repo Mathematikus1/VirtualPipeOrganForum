@@ -1,0 +1,182 @@
+{% load i18n %}
+{% load core_tags interaction_tags sponsorship_tags %}
+{% with post=node.post effective_next=next_url|default:request.get_full_path %}
+  {% if node.is_deleted_placeholder %}
+    <article
+      id="post-{{ post.id }}"
+      class="vpo-forum-post vpo-depth-{% if node.visual_depth or node.visual_depth == 0 %}{{ node.visual_depth }}{% else %}{{ post.visual_depth }}{% endif %}"
+      data-depth="{% if node.visual_depth or node.visual_depth == 0 %}{{ node.visual_depth }}{% else %}{{ post.visual_depth }}{% endif %}"
+      style="background: var(--vpo-surface-warm); color: var(--vpo-ink-muted); padding: 0.65rem 1rem;"
+    >
+      <em class="vpo-meta-text">{% trans "[deleted comment]" %}</em>
+    </article>
+  {% else %}
+    <article
+      id="post-{{ post.id }}"
+      class="vpo-forum-post vpo-depth-{% if node.visual_depth or node.visual_depth == 0 %}{{ node.visual_depth }}{% else %}{{ post.visual_depth }}{% endif %}"
+      data-depth="{% if node.visual_depth or node.visual_depth == 0 %}{{ node.visual_depth }}{% else %}{{ post.visual_depth }}{% endif %}"
+    >
+      <header style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.6rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--vpo-border);">
+        <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+          {% if post.is_author_linked %}
+            <a href="/accounts/u/{{ post.author.username }}/" data-boost="true" style="font-weight: 700; color: var(--vpo-ink);">
+              {{ post.display_author }}
+            </a>
+            {% supporter_badge post.author %}
+            {% if post.author_id == topic.author_id %}
+              <span class="vpo-badge vpo-badge-neutral">{% trans "Author" %}</span>
+            {% endif %}
+            {% if post.author.is_moderator %}
+              <span class="vpo-badge vpo-badge-gold">{% trans "Mod" %}</span>
+            {% endif %}
+          {% else %}
+            <span style="font-weight: 600; color: var(--vpo-ink-muted);">{{ post.display_author }}</span>
+          {% endif %}
+
+          {% if post.is_pending_mod %}
+            <span class="vpo-badge vpo-badge-status-pending">{% trans "Pending Moderation" %}</span>
+          {% endif %}
+        </div>
+
+        <a href="{% url 'forum:topic_detail' topic.pk %}#post-{{ post.id }}" class="vpo-meta-text" title="{{ post.created_at|date:'Y-m-d H:i T' }}">
+          {% blocktrans trimmed with elapsed=post.created_at|timesince %}{{ elapsed }} ago{% endblocktrans %}
+        </a>
+      </header>
+
+      <div class="vpo-prose" style="margin-bottom: 0.75rem;">
+        {{ post.body_markdown|markdown_html }}
+      </div>
+
+      <footer style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+        <div>
+          {% reaction_bar "forum_post" post.id %}
+        </div>
+
+        <div class="vpo-btn-group">
+          {% if user.is_authenticated %}
+            {% if not topic.is_locked or is_moderator %}
+              <button
+                type="button"
+                class="vpo-btn vpo-btn-ghost vpo-btn-xs"
+                data-reply-toggle="reply-form-{{ post.id }}"
+                aria-expanded="false"
+                aria-controls="reply-form-{{ post.id }}"
+              >
+                {% trans "Reply" %}
+              </button>
+            {% endif %}
+
+            {% if user.can_flag_content and user.id != post.author_id %}
+              <button
+                type="button"
+                class="vpo-btn vpo-btn-ghost vpo-btn-xs"
+                data-reply-toggle="flag-form-{{ post.id }}"
+                aria-expanded="false"
+                aria-controls="flag-form-{{ post.id }}"
+              >
+                {% trans "Report" %}
+              </button>
+            {% endif %}
+
+            {% if user.id == post.author_id or is_moderator %}
+              {% trans "Delete this post?" as confirm_delete_post_msg %}
+              <form
+                method="post"
+                action="{% url 'forum:post_delete' post.id %}"
+                class="vpo-inline-form"
+                onsubmit="return confirm('{{ confirm_delete_post_msg|escapejs }}');"
+              >
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ effective_next }}">
+                <button type="submit" class="vpo-btn vpo-btn-ghost vpo-btn-xs" style="color: var(--vpo-danger);">
+                  {% trans "Delete" %}
+                </button>
+              </form>
+            {% endif %}
+          {% endif %}
+        </div>
+      </footer>
+
+      {% if user.is_authenticated %}
+        {% if not topic.is_locked or is_moderator %}
+          <div id="reply-form-{{ post.id }}" class="vpo-reply-form is-hidden">
+            <form method="post" action="{% url 'forum:post_reply' topic.pk %}" class="vpo-form">
+              {% csrf_token %}
+              <input type="hidden" name="parent_id" value="{{ post.id }}">
+              <input type="hidden" name="next" value="{{ effective_next }}">
+              <div class="vpo-hp-field" aria-hidden="true">
+                <label for="id_website_url_{{ post.id }}">{% trans "Leave this field blank" %}</label>
+                <input type="text" id="id_website_url_{{ post.id }}" name="website_url" value="" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="vpo-field">
+                <label for="id_reply_to_{{ post.id }}" class="vpo-label">
+                  {% blocktrans trimmed with author=post.display_author %}Replying to {{ author }}{% endblocktrans %}
+                </label>
+                <textarea
+                  id="id_reply_to_{{ post.id }}"
+                  name="body_markdown"
+                  rows="3"
+                  required
+                  class="vpo-textarea"
+                  placeholder="{% trans 'Write a reply in Markdown…' %}"
+                ></textarea>
+              </div>
+
+              <div class="vpo-btn-group">
+                <button type="submit" class="vpo-btn vpo-btn-primary vpo-btn-sm">{% trans "Post Reply" %}</button>
+                <button
+                  type="button"
+                  class="vpo-btn vpo-btn-ghost vpo-btn-sm"
+                  data-reply-toggle="reply-form-{{ post.id }}"
+                >
+                  {% trans "Cancel" %}
+                </button>
+              </div>
+            </form>
+          </div>
+        {% endif %}
+      {% endif %}
+
+      {% if user.is_authenticated and user.can_flag_content and user.id != post.author_id %}
+        <div id="flag-form-{{ post.id }}" class="vpo-reply-form is-hidden">
+          <form method="post" action="{% url 'core:flag_content' %}" class="vpo-form">
+            {% csrf_token %}
+            <input type="hidden" name="target_type" value="forum_post">
+            <input type="hidden" name="target_id" value="{{ post.id }}">
+            <input type="hidden" name="next" value="{{ effective_next }}">
+
+            <div class="vpo-field">
+              <label for="id_flag_details_{{ post.id }}" class="vpo-label">{% trans "Report post to moderators" %}</label>
+              <input
+                type="text"
+                id="id_flag_details_{{ post.id }}"
+                name="details"
+                maxlength="500"
+                class="vpo-input vpo-input-sm"
+                placeholder="{% trans 'Briefly describe the issue (spam, harassment, off-topic)…' %}"
+              >
+            </div>
+
+            <div class="vpo-btn-group">
+              <button type="submit" class="vpo-btn vpo-btn-danger vpo-btn-xs">{% trans "Submit Report" %}</button>
+              <button
+                type="button"
+                class="vpo-btn vpo-btn-ghost vpo-btn-xs"
+                data-reply-toggle="flag-form-{{ post.id }}"
+              >
+                {% trans "Cancel" %}
+              </button>
+            </div>
+          </form>
+        </div>
+      {% endif %}
+    </article>
+  {% endif %}
+
+  {% if node.children %}
+    {% for child in node.children %}
+      {% include "forum/partials/post_node.html" with node=child topic=topic next_url=effective_next %}
+    {% endfor %}
+  {% endif %}
+{% endwith %}

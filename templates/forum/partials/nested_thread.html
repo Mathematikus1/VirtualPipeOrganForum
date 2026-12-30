@@ -1,0 +1,72 @@
+{% load i18n %}
+{% comment %}
+Reusable nested forum discussion thread component.
+Expects: topic, post_tree, and optional next_url.
+Can be included from forum/topic_detail.html, recordings/detail.html, and catalog/sample_set_detail.html.
+{% endcomment %}
+{% with effective_next=next_url|default:request.get_full_path %}
+<section class="vpo-forum-section" aria-label="{% trans 'Discussion Thread' %}">
+  {% if topic.is_locked %}
+    <div class="vpo-alert vpo-alert-info" role="status" style="margin-bottom: 1rem;">
+      <span>{% trans "This discussion thread is locked." %}{% if is_moderator %} {% trans "As a moderator, you may still post replies." %}{% endif %}</span>
+    </div>
+  {% endif %}
+
+  {% if post_tree %}
+    <div class="vpo-forum-tree">
+      {% for node in post_tree %}
+        {% include "forum/partials/post_node.html" with node=node topic=topic next_url=effective_next %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="vpo-card vpo-empty-state" style="margin-bottom: 1rem;">
+      <p class="vpo-meta-text" style="margin: 0;">{% trans "No comments yet. Be the first to share your thoughts!" %}</p>
+    </div>
+  {% endif %}
+
+  <div class="vpo-card" style="margin-top: 1.5rem;" id="reply-composer">
+    {% if user.is_authenticated %}
+      {% if not topic.is_locked or is_moderator %}
+        <h3 class="vpo-card-title" style="margin-bottom: 0.75rem;">{% trans "Add a Reply" %}</h3>
+        <form method="post" action="{% url 'forum:post_reply' topic.pk %}" class="vpo-form">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ effective_next }}">
+          <div class="vpo-hp-field" aria-hidden="true">
+            <label for="id_website_url_top_{{ topic.pk }}">{% trans "Leave this field blank" %}</label>
+            <input type="text" id="id_website_url_top_{{ topic.pk }}" name="website_url" value="" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="vpo-field">
+            <label for="id_reply_body_{{ topic.pk }}" class="vpo-label">{% trans "Your Reply (Markdown supported)" %}</label>
+            <textarea
+              id="id_reply_body_{{ topic.pk }}"
+              name="body_markdown"
+              rows="4"
+              required
+              class="vpo-textarea"
+              placeholder="{% trans 'Write your reply in Markdown…' %}"
+            ></textarea>
+            {% if user.trust_level == 0 and not is_moderator %}
+              <span class="vpo-help">{% trans "New accounts (TL0) cannot include external links until promoted to Trust Level 1." %}</span>
+            {% endif %}
+          </div>
+
+          <div class="vpo-btn-group">
+            <button type="submit" class="vpo-btn vpo-btn-primary">{% trans "Post Reply" %}</button>
+          </div>
+        </form>
+      {% else %}
+        <p class="vpo-meta-text" style="margin: 0;">{% trans "Replies are disabled because this topic is locked." %}</p>
+      {% endif %}
+    {% else %}
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+        <p class="vpo-meta-text" style="margin: 0;">{% trans "Join the Virtual Pipe Organ community to reply to this discussion." %}</p>
+        <div class="vpo-btn-group">
+          <a href="/accounts/login/?next={{ effective_next|urlencode }}" class="vpo-btn vpo-btn-primary vpo-btn-sm" data-boost="true">{% trans "Log in" %}</a>
+          <a href="/accounts/register/" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Register" %}</a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endwith %}

@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load core_tags %}
+
+{% block title %}{{ topic.title }} — {% trans "Forum" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-container vpo-page">
+  <nav class="vpo-meta-text" aria-label="{% trans 'Breadcrumb' %}" style="margin-bottom: 0.75rem;">
+    <a href="{% url 'forum:index' %}" data-boost="true">{% trans "Forum" %}</a>
+    &rsaquo; <a href="{% url 'forum:category_detail' topic.category.slug %}" data-boost="true">{{ topic.category.name }}</a>
+    &rsaquo; <span>{{ topic.title|truncatechars:60 }}</span>
+  </nav>
+
+  {% if topic.is_deleted %}
+    <div class="vpo-alert vpo-alert-warning" role="status">
+      <span>{% blocktrans trimmed %}This topic is currently <strong>soft-deleted</strong> (visible only to moderators).{% endblocktrans %}</span>
+    </div>
+  {% endif %}
+
+  <header class="vpo-page-header">
+    <div>
+      <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.4rem;">
+        <a href="{% url 'forum:category_detail' topic.category.slug %}" class="vpo-badge" data-boost="true" style="text-decoration: none;">
+          {{ topic.category.name }}
+        </a>
+        {% if topic.is_pinned %}
+          <span class="vpo-badge vpo-badge-gold">{% trans "Pinned" %}</span>
+        {% endif %}
+        {% if topic.is_locked %}
+          <span class="vpo-badge vpo-badge-outline">{% trans "Locked" %}</span>
+        {% endif %}
+      </div>
+      <h1 class="vpo-page-title">{{ topic.title }}</h1>
+      <p class="vpo-page-subtitle">
+        {% if topic.is_author_linked %}
+          {% blocktrans trimmed with username=topic.author.username author=topic.display_author %}Started by <a href="/accounts/u/{{ username }}/" data-boost="true">{{ author }}</a>{% endblocktrans %}
+        {% else %}
+          {% blocktrans trimmed with author=topic.display_author %}Started by {{ author }}{% endblocktrans %}
+        {% endif %}
+        &middot; {{ topic.created_at|date:"M j, Y, H:i" }}
+        &middot; {% blocktrans trimmed count counter=topic.post_count %}{{ counter }} post{% plural %}{{ counter }} posts{% endblocktrans %}
+      </p>
+    </div>
+
+    {% if can_moderate %}
+      <div class="vpo-btn-group" aria-label="{% trans 'Moderator controls' %}">
+        <form method="post" action="{% url 'forum:topic_moderate' topic.pk %}" class="vpo-inline-form">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="pin">
+          <button type="submit" class="vpo-btn vpo-btn-outline vpo-btn-sm">
+            {% if topic.is_pinned %}{% trans "Unpin" %}{% else %}{% trans "Pin" %}{% endif %}
+          </button>
+        </form>
+        <form method="post" action="{% url 'forum:topic_moderate' topic.pk %}" class="vpo-inline-form">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="lock">
+          <button type="submit" class="vpo-btn vpo-btn-outline vpo-btn-sm">
+            {% if topic.is_locked %}{% trans "Unlock" %}{% else %}{% trans "Lock" %}{% endif %}
+          </button>
+        </form>
+        {% if topic.is_deleted %}
+          <form method="post" action="{% url 'forum:topic_moderate' topic.pk %}" class="vpo-inline-form">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="restore">
+            <button type="submit" class="vpo-btn vpo-btn-success vpo-btn-sm">{% trans "Restore" %}</button>
+          </form>
+        {% else %}
+          {% trans "Soft-delete this topic?" as confirm_delete_topic_msg %}
+          <form method="post" action="{% url 'forum:topic_moderate' topic.pk %}" class="vpo-inline-form" onsubmit="return confirm('{{ confirm_delete_topic_msg|escapejs }}');">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="delete">
+            <button type="submit" class="vpo-btn vpo-btn-danger vpo-btn-sm">{% trans "Delete Topic" %}</button>
+          </form>
+        {% endif %}
+      </div>
+    {% endif %}
+  </header>
+
+  {% if linked_recording %}
+    <section class="vpo-card" style="margin-bottom: 1.5rem; border-left: 4px solid var(--vpo-burgundy); background: var(--vpo-surface-warm);" aria-label="{% trans 'Linked Recording' %}">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+        <div>
+          <span class="vpo-badge vpo-badge-burgundy" style="margin-bottom: 0.35rem;">{% trans "Concert Hall Recording" %}</span>
+          <h2 class="vpo-card-title" style="margin: 0.15rem 0 0.25rem;">
+            <a href="{{ linked_recording.get_absolute_url }}" data-boost="true">{{ linked_recording.title }}</a>
+          </h2>
+          <div class="vpo-meta-text">
+            {% if linked_recording.composer_display %}{{ linked_recording.composer_display }}{% endif %}
+            {% if linked_recording.organ_display %} &middot; {{ linked_recording.organ_display }}{% endif %}
+            {% if linked_recording.duration_sec %} &middot; {{ linked_recording.duration_sec|duration_fmt }}{% endif %}
+          </div>
+        </div>
+        <div class="vpo-btn-group">
+          <a href="{{ linked_recording.get_absolute_url }}" class="vpo-btn vpo-btn-primary vpo-btn-sm" data-boost="true">
+            {% trans "Listen in Concert Hall" %} &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  {% if linked_sample_set %}
+    <section class="vpo-card" style="margin-bottom: 1.5rem; border-left: 4px solid var(--vpo-gold); background: var(--vpo-surface-warm);" aria-label="{% trans 'Linked Sample Set' %}">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+        <div>
+          <span class="vpo-badge vpo-badge-gold" style="margin-bottom: 0.35rem;">{% trans "Organ Sample Set" %}</span>
+          <h2 class="vpo-card-title" style="margin: 0.15rem 0 0.25rem;">
+            <a href="{{ linked_sample_set.get_absolute_url }}" data-boost="true">{{ linked_sample_set.name }}</a>
+          </h2>
+          <div class="vpo-meta-text">
+            {% if linked_sample_set.producer %}{{ linked_sample_set.producer }}{% endif %}
+            {% if linked_sample_set.organ_builder %} &middot; {{ linked_sample_set.organ_builder }}{% endif %}
+            {% if linked_sample_set.location_display %} &middot; {{ linked_sample_set.location_display }}{% endif %}
+            {% if linked_sample_set.stops %} &middot; {% blocktrans trimmed count counter=linked_sample_set.stops %}{{ counter }} stop{% plural %}{{ counter }} stops{% endblocktrans %}{% endif %}
+          </div>
+        </div>
+        <div class="vpo-btn-group">
+          <a href="{{ linked_sample_set.get_absolute_url }}" class="vpo-btn vpo-btn-gold vpo-btn-sm" data-boost="true">
+            {% trans "View Sample Set" %} &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  {% include "forum/partials/nested_thread.html" with topic=topic post_tree=post_tree next_url=next_url %}
+</div>
+{% endblock %}

@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "System Consistency" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-container vpo-page">
+  <div class="vpo-page-header">
+    <div>
+      <h1 class="vpo-page-title">{% trans "System Consistency &amp; Integrity" %}</h1>
+      <p class="vpo-page-subtitle">{% trans "Verify database health, media storage files, pipeline invariants, denormalized counters, search index sync, and backup heartbeats." %}</p>
+    </div>
+    <div class="vpo-page-actions">
+      <a href="{% url 'core:audit_log' %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Audit Log" %}</a>
+      <a href="{% url 'core:moderation_queue' %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Moderation Queue" %}</a>
+    </div>
+  </div>
+
+  <section class="vpo-card vpo-section">
+    <h2 class="vpo-section-title">{% trans "Run Consistency Check" %}</h2>
+    {% if pending_worker_jobs %}
+      <div class="vpo-callout">
+        {% blocktrans trimmed count counter=pending_worker_jobs %}There is currently {{ counter }} queued or running consistency check job in the background worker.{% plural %}There are currently {{ counter }} queued or running consistency check jobs in the background worker.{% endblocktrans %}
+      </div>
+    {% endif %}
+
+    <form action="{% url 'core:consistency_trigger' %}" method="post" class="vpo-form">
+      {% csrf_token %}
+      <div class="vpo-field">
+        <label class="vpo-label">
+          <input type="checkbox" name="repair" value="1">
+          {% trans "Enable safe auto-repair (reclaim stale jobs, fix counter/quota drift, expire overdue sponsorships, sanitize corrupt JSON, rebuild FTS5)" %}
+        </label>
+      </div>
+      <div class="vpo-field">
+        <label class="vpo-label">
+          <input type="checkbox" name="verify_checksums" value="1">
+          {% trans "Verify SHA-256 media file checksums (detects bit-rot/tampering; slower on large libraries)" %}
+        </label>
+      </div>
+      <div class="vpo-btn-group">
+        <button type="submit" name="mode" value="async" class="vpo-btn vpo-btn-primary vpo-btn-sm">
+          {% trans "Queue Async Check" %}
+        </button>
+        <button type="submit" name="mode" value="sync" class="vpo-btn vpo-btn-outline vpo-btn-sm">
+          {% trans "Run Check Now" %}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  {% if selected_run %}
+    <section class="vpo-card vpo-section">
+      <div class="vpo-mod-card-head">
+        <div>
+          <h2 class="vpo-section-title">{% trans "Selected Check Run Breakdown" %}</h2>
+          <p class="vpo-meta-text vpo-mono">
+            {% trans "Run ID:" %} {{ selected_run.id }}
+            &middot; {% trans "Trigger:" %} {{ selected_run.get_trigger_display }}
+            {% if selected_run.triggered_by %}
+              &middot; {% trans "Triggered by:" %} <strong>{{ selected_run.triggered_by.username }}</strong>
+            {% endif %}
+            &middot; {% trans "Created:" %} {{ selected_run.created_at|date:"Y-m-d H:i:s" }} UTC
+          </p>
+        </div>
+        <div class="vpo-mod-badges">
+          {% if selected_run.status == "ok" %}
+            <span class="vpo-badge vpo-badge-status-approved">{{ selected_run.get_status_display }}</span>
+          {% elif selected_run.status == "warnings" %}
+            <span class="vpo-badge vpo-badge-gold">{{ selected_run.get_status_display }}</span>
+          {% elif selected_run.status == "errors" or selected_run.status == "failed" %}
+            <span class="vpo-badge vpo-badge-status-rejected">{{ selected_run.get_status_display }}</span>
+          {% else %}
+            <span class="vpo-badge vpo-badge-neutral">{{ selected_run.get_status_display }}</span>
+          {% endif %}
+          {% if selected_run.repair_mode %}
+            <span class="vpo-badge vpo-badge-outline">{% trans "Repair Mode" %}</span>
+          {% endif %}
+          {% if selected_run.verify_checksums %}
+            <span class="vpo-badge vpo-badge-outline">{% trans "SHA-256 Verified" %}</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <p class="vpo-meta-text">
+        {% blocktrans trimmed with found=selected_run.issues_found repaired=selected_run.issues_repaired %}Issues found: {{ found }} &middot; Issues repaired: {{ repaired }}{% endblocktrans %}
+      </p>
+
+      {% if selected_run.error_message %}
+        <div class="vpo-alert vpo-alert-error">
+          <span>{{ selected_run.error_message }}</span>
+        </div>
+      {% endif %}
+
+      {% if selected_run.report_json %}
+        <div class="vpo-table-wrap">
+          <table class="vpo-table">
+            <thead>
+              <tr>
+                <th>{% trans "Check" %}</th>
+                <th>{% trans "Status" %}</th>
+                <th>{% trans "Issues" %}</th>
+                <th>{% trans "Repaired" %}</th>
+                <th>{% trans "Summary &amp; Details" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for check in selected_run.report_json %}
+                <tr>
+                  <td class="vpo-mono vpo-nowrap"><strong>{{ check.id }}</strong></td>
+                  <td class="vpo-nowrap">
+                    {% if check.status == "ok" %}
+                      <span class="vpo-badge vpo-badge-status-approved">{% trans "OK" %}</span>
+                    {% elif check.status == "warn" %}
+                      <span class="vpo-badge vpo-badge-gold">{% trans "Warn" %}</span>
+                    {% else %}
+                      <span class="vpo-badge vpo-badge-status-rejected">{% trans "Error" %}</span>
+                    {% endif %}
+                  </td>
+                  <td class="vpo-mono">{{ check.issues_count }}</td>
+                  <td class="vpo-mono">{{ check.repaired_count }}</td>
+                  <td>
+                    <div>{{ check.summary }}</div>
+                    {% if check.details %}
+                      <details>
+                        <summary class="vpo-meta-text">
+                          {% blocktrans trimmed count count_items=check.details|length %}Inspect {{ count_items }} detail item{% plural %}Inspect {{ count_items }} detail items{% endblocktrans %}
+                        </summary>
+                        <ul class="vpo-meta-text vpo-mono">
+                          {% for item in check.details %}
+                            <li>{{ item }}</li>
+                          {% endfor %}
+                        </ul>
+                      </details>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="vpo-meta-text">
+          {% if selected_run.status == "queued" or selected_run.status == "running" %}
+            {% trans "This check run is queued or currently running in the background worker. Refresh this page shortly to see the report." %}
+          {% else %}
+            {% trans "No detailed check entries recorded for this run." %}
+          {% endif %}
+        </p>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  <section class="vpo-section">
+    <h2 class="vpo-section-title">{% trans "Recent Consistency Check Runs" %}</h2>
+    <div class="vpo-table-wrap">
+      <table class="vpo-table">
+        <thead>
+          <tr>
+            <th>{% trans "Created (UTC)" %}</th>
+            <th>{% trans "Status" %}</th>
+            <th>{% trans "Trigger" %}</th>
+            <th>{% trans "Actor" %}</th>
+            <th>{% trans "Options" %}</th>
+            <th>{% trans "Issues / Repaired" %}</th>
+            <th>{% trans "Actions" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for run in recent_runs %}
+            <tr>
+              <td class="vpo-mono vpo-nowrap">{{ run.created_at|date:"Y-m-d H:i:s" }}</td>
+              <td class="vpo-nowrap">
+                {% if run.status == "ok" %}
+                  <span class="vpo-badge vpo-badge-status-approved">{{ run.get_status_display }}</span>
+                {% elif run.status == "warnings" %}
+                  <span class="vpo-badge vpo-badge-gold">{{ run.get_status_display }}</span>
+                {% elif run.status == "errors" or run.status == "failed" %}
+                  <span class="vpo-badge vpo-badge-status-rejected">{{ run.get_status_display }}</span>
+                {% else %}
+                  <span class="vpo-badge vpo-badge-neutral">{{ run.get_status_display }}</span>
+                {% endif %}
+              </td>
+              <td>{{ run.get_trigger_display }}</td>
+              <td>
+                {% if run.triggered_by %}
+                  <strong>{{ run.triggered_by.username }}</strong>
+                {% else %}
+                  <span class="vpo-meta-text">{% trans "system" %}</span>
+                {% endif %}
+              </td>
+              <td class="vpo-nowrap">
+                {% if run.repair_mode %}<span class="vpo-badge vpo-badge-outline">{% trans "Repair" %}</span>{% endif %}
+                {% if run.verify_checksums %}<span class="vpo-badge vpo-badge-outline">{% trans "SHA-256" %}</span>{% endif %}
+                {% if not run.repair_mode and not run.verify_checksums %}<span class="vpo-meta-text">{% trans "Read-only" %}</span>{% endif %}
+              </td>
+              <td class="vpo-mono">{{ run.issues_found }} / {{ run.issues_repaired }}</td>
+              <td>
+                <a href="{% url 'core:consistency_dashboard' %}?run={{ run.id }}" class="vpo-btn vpo-btn-ghost vpo-btn-xs" data-boost="true">{% trans "Inspect" %}</a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="7" class="vpo-empty-cell">{% trans "No consistency check runs recorded yet." %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

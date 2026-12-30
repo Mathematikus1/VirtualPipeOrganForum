@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "New Direct Message" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-container vpo-page" style="max-width: 760px;">
+  <div class="vpo-page-header">
+    <div>
+      <h1 class="vpo-page-title">{% trans "New Direct Message" %}</h1>
+      <p class="vpo-page-subtitle">{% trans "Send a private Markdown message to another musician." %}</p>
+    </div>
+    <div class="vpo-btn-group">
+      <a href="{% url 'interactions:dm_inbox' %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">
+        &larr; {% trans "Back to Inbox" %}
+      </a>
+    </div>
+  </div>
+
+  {% if form_error %}
+    <div class="vpo-alert vpo-alert-error" role="alert">
+      <span>{{ form_error }}</span>
+    </div>
+  {% endif %}
+
+  <div class="vpo-card">
+    <form method="post" action="{% url 'interactions:dm_compose' %}" class="vpo-form">
+      {% csrf_token %}
+
+      <div class="vpo-field">
+        <label for="id_recipient" class="vpo-label">{% trans "Recipient Username" %}</label>
+        <input
+          type="text"
+          id="id_recipient"
+          name="recipient"
+          class="vpo-input"
+          value="{{ recipient_username }}"
+          placeholder="{% trans 'e.g. johann_bach' %}"
+          autocomplete="username"
+          required
+        >
+        <span class="vpo-help">{% trans "Enter the exact username of the musician you wish to message." %}</span>
+      </div>
+
+      <div class="vpo-field">
+        <label for="id_subject" class="vpo-label">{% trans "Subject" %} <span class="vpo-meta-text">{% trans "(optional)" %}</span></label>
+        <input
+          type="text"
+          id="id_subject"
+          name="subject"
+          class="vpo-input"
+          value="{{ subject }}"
+          maxlength="200"
+          placeholder="{% trans 'e.g. Registration notes for BWV 582' %}"
+        >
+      </div>
+
+      <div class="vpo-field">
+        <label for="id_body_markdown" class="vpo-label">{% trans "Message" %}</label>
+        <textarea
+          id="id_body_markdown"
+          name="body_markdown"
+          class="vpo-textarea"
+          rows="8"
+          placeholder="{% trans 'Write your message here… Markdown formatting is supported.' %}"
+          required
+        >{{ body_markdown }}</textarea>
+        <span class="vpo-help">{% trans "Supports standard Markdown (bold, italics, lists, blockquotes, links)." %}</span>
+      </div>
+
+      <div class="vpo-btn-group">
+        <button type="submit" class="vpo-btn vpo-btn-primary">{% trans "Send Message" %}</button>
+        <a href="{% url 'interactions:dm_inbox' %}" class="vpo-btn vpo-btn-ghost" data-boost="true">{% trans "Cancel" %}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

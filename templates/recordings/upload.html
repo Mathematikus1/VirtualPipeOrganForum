@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static core_tags %}
+
+{% block title %}{% trans "Upload Studio" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-page">
+  <div class="vpo-container" style="max-width: 920px;">
+    <div class="vpo-page-header">
+      <div>
+        <h1 class="vpo-page-title">{% trans "Upload Studio" %}</h1>
+        <p class="vpo-page-subtitle">
+          {% trans "Direct-to-storage upload with lossless FLAC cold archival, Opus/AAC streaming, and EBU R128 loudness analysis (zero compression)." %}
+        </p>
+      </div>
+      <div class="vpo-meta-text" style="text-align: right;">
+        <div>{% trans "Max file size:" %} <strong>{{ max_upload_mb }} MB</strong></div>
+        <div>{% trans "Remaining quota:" %} <strong>{{ user.remaining_quota_bytes|filesize_fmt }}</strong></div>
+        <div style="margin-top: 0.5rem;">
+          <a href="{% url 'importer:dashboard' %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Import from Contrebombarde" %}</a>
+        </div>
+      </div>
+    </div>
+
+    {% if is_tl0_held %}
+      <div class="vpo-alert vpo-alert-warning" role="status">
+        <span>{% trans "New accounts (TL0) have their first upload briefly reviewed by a moderator before appearing publicly." %}</span>
+      </div>
+    {% endif %}
+
+    <div id="vpo-upload-error" class="vpo-alert vpo-alert-error is-hidden" role="alert"></div>
+
+    <div id="vpo-upload-status" class="vpo-card is-hidden" style="margin-bottom: 1.25rem; border-color: var(--vpo-gold);">
+      <div id="vpo-upload-status-text" style="font-weight: 600; margin-bottom: 0.5rem;">{% trans "Preparing upload…" %}</div>
+      <div class="vpo-chart-bar-wrap" style="height: 12px;">
+        <div id="vpo-upload-progress-bar" class="vpo-chart-bar" style="width: 0%; transition: width 0.2s ease;"></div>
+      </div>
+    </div>
+
+    <form
+      id="vpo-upload-form"
+      class="vpo-card vpo-form"
+      method="post"
+      enctype="multipart/form-data"
+      data-init-url="{% url 'recordings:api_upload_init' %}"
+      data-max-bytes="{{ max_upload_bytes }}"
+      onsubmit="if (window.VPOUpload) { return window.VPOUpload.submit(event); } event.preventDefault(); (function(evt){ var s=document.createElement('script'); s.src='{% static 'recordings/js/upload.js' %}'; s.onload=function(){ window.VPOUpload && window.VPOUpload.submit(evt); }; document.body.appendChild(s); })(event); return false;"
+    >
+      {% csrf_token %}
+
+      <!-- Audio File Selection -->
+      <fieldset style="border: 1px solid var(--vpo-border); border-radius: var(--vpo-radius-sm); padding: 1rem 1.15rem; margin: 0;">
+        <legend style="font-family: var(--vpo-font-serif); font-weight: 600; padding: 0 0.4rem;">{% trans "1. Audio & Optional Attachments" %}</legend>
+
+        <div class="vpo-form" style="gap: 0.85rem; margin-top: 0.4rem;">
+          <div class="vpo-field">
+            <label for="id_audio_file" class="vpo-label">{% trans "Audio Recording File *" %}</label>
+            <input
+              id="id_audio_file"
+              type="file"
+              name="audio_file"
+              accept="audio/*,.wav,.flac,.aiff,.aif,.mp3,.ogg,.opus,.m4a,.aac,.webm"
+              required
+              class="vpo-input"
+            >
+            <span id="vpo-audio-file-info" class="vpo-help" style="color: var(--vpo-burgundy); font-weight: 600;"></span>
+            <span class="vpo-help">{% blocktrans trimmed with extensions=allowed_audio_extensions max_mb=max_upload_mb %}Lossless WAV/FLAC/AIFF recommended for verified FLAC cold archival. Accepted: {{ extensions }} (up to {{ max_mb }} MB).{% endblocktrans %}</span>
+          </div>
+
+          <div class="vpo-grid vpo-grid-2" style="gap: 0.85rem;">
+            <div class="vpo-field">
+              <label for="id_midi_file" class="vpo-label">{% trans "MIDI Performance (.mid, optional)" %}</label>
+              <input id="id_midi_file" type="file" name="midi_file" accept=".mid,.midi,audio/midi" class="vpo-input vpo-input-sm">
+              <span class="vpo-help">{% trans "Up to 5 MB. Organists can download and study your performance." %}</span>
+            </div>
+
+            <div class="vpo-field">
+              <label for="id_cover_image" class="vpo-label">{% trans "Cover Artwork (optional)" %}</label>
+              <input id="id_cover_image" type="file" name="cover_image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="vpo-input vpo-input-sm">
+              <span class="vpo-help">{% trans "JPG, PNG, or WebP up to 10 MB." %}</span>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Work & Repertoire Metadata -->
+      <fieldset style="border: 1px solid var(--vpo-border); border-radius: var(--vpo-radius-sm); padding: 1rem 1.15rem; margin: 0;">
+        <legend style="font-family: var(--vpo-font-serif); font-weight: 600; padding: 0 0.4rem;">{% trans "2. Work & Repertoire" %}</legend>
+
+        <div class="vpo-form" style="gap: 0.85rem; margin-top: 0.4rem;">
+          <div class="vpo-grid vpo-grid-2" style="gap: 0.85rem;">
+            <div class="vpo-field">
+              <label for="id_title" class="vpo-label">{% trans "Recording Title *" %}</label>
+              <input id="id_title" type="text" name="title" maxlength="250" required placeholder="{% trans 'e.g. Toccata and Fugue in D Minor' %}" class="vpo-input">
+            </div>
+
+            <div class="vpo-field">
+              <label for="id_catalogue_number" class="vpo-label">{% trans "Catalogue / Opus Number" %}</label>
+              <input id="id_catalogue_number" type="text" name="catalogue_number" maxlength="80" placeholder="{% trans 'e.g. BWV 565, Op. 42 No. 5' %}" class="vpo-input">
+            </div>
+          </div>
+
+          <div class="vpo-grid vpo-grid-2" style="gap: 0.85rem;">
+            <div class="vpo-field">
+              <label for="id_composer" class="vpo-label">{% trans "Composer (Catalog Lookup)" %}</label>
+              <select id="id_composer" name="composer" class="vpo-select">
+                <option value="">{% trans "— Select Composer or use free-text —" %}</option>
+                {% for c in composers %}
+                  <option value="{{ c.id }}">{{ c.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="vpo-field">
+              <label for="id_composer_freetext" class="vpo-label">{% trans "Composer (Free-Text Fallback)" %}</label>
+              <input id="id_composer_freetext" type="text" name="composer_freetext" maxlength="200" placeholder="{% trans 'If not in catalog above, or Improvisation' %}" class="vpo-input">
+            </div>
+          </div>
+
+          <div class="vpo-grid vpo-grid-2" style="gap: 0.85rem;">
+            <div class="vpo-field">
+              <label for="id_period_genre" class="vpo-label">{% trans "Period / Genre" %}</label>
+              <select id="id_period_genre" name="period_genre" class="vpo-select">
+                <option value="">{% trans "— Select Period / Genre —" %}</option>
+                {% for p in periods %}
+                  <option value="{{ p.id }}">{{ p.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="vpo-field">
+              <label for="id_period_genre_freetext" class="vpo-label">{% trans "Period / Genre (Free-Text)" %}</label>
+              <input id="id_period_genre_freetext" type="text" name="period_genre_freetext" maxlength="120" placeholder="{% trans 'Optional custom period or genre' %}" class="vpo-input">
+            </div>
+          </div>
+
+          <div class="vpo-grid vpo-grid-2" style="gap: 0.85rem;">
+            <div class="vpo-field">
+              <label for="id_liturgical_season" class="vpo-label">{% trans "Liturgical Season" %}</label>
+              <select id="id_liturgical_season" name="liturgical_season" class="vpo-select">
+                <option value="">{% trans "— None / General —" %}</option>
+                {% for s in seasons %}
+                  <option value="{{ s.id }}">{{ s.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="vpo-field">
+              <label for="id_liturgical_season_freetext" class="vpo-label">{% trans "Liturgical Season (Free-Text)" %}</label>
+              <input id="id_liturgical_season_freetext" type="text" name="liturgical_season_freetext" maxlength="120" placeholder="{% trans 'Optional feast day or occasion' %}" class="vpo-input">
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Organ, VPO & Acoustics -->
+      <fieldset style="border: 1px solid var(--vpo-border); border-radius: var(--vpo-radius-sm); padding: 1rem 1.15rem; margin: 0;">
+        <legend style="font-family: var(--vpo-font-serif); font-weight: 600; padding: 0 0.4rem;">{% trans "3. Organ, Sample Sets & Acoustics" %}</legend>
+
+        <div class="vpo-form" style="gap: 0.85rem; margin-top: 0.4rem;">
+          <div class="vpo-field">
+            <label for="id_sample_sets" class="vpo-label">{% trans "Sample Sets Used (hold Ctrl/Cmd to select 0, 1, or multiple)" %}</label>
+            <select id="id_sample_sets" name="sample_sets" multiple size="6" class="vpo-select">
+              {% for ss in sample_sets %}
+                <option value="{{ ss.id }}">{{ ss.name }} ({{ ss.producer }})</option>
+              {% endfor %}
+            </select>
+            <span class="vpo-help">{% trans "Supports composite organs combining multiple sample sets, or leave unselected for real pipe organs." %}</span>
+          </div>
+
+          <div class="vpo-grid vpo-grid-3" style="gap: 0.85rem;">
+            <div class="vpo-field">
+              <label for="id_vpo_software" class="vpo-label">{% trans "VPO Software" %}</label>
+              <select id="id_vpo_software" name="vpo_software" class="vpo-select">
+                <option value="">{% trans "— Select Platform —" %}</option>
+                {% for vpo in vpo_softwares %}
+                  <option value="{{ vpo.id }}">{{ vpo.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="vpo-field">
+              <label for="id_vpo_software_version" class="vpo-label">{% trans "Software Version" %}</label>
+              <input id="id_vpo_software_version" type="text" name="vpo_software_version" maxlength="60" placeholder="{% trans 'e.g. Hauptwerk VIII 8.1' %}" class="vpo-input">
+            </div>
+
+            <div class="vpo-field">
+              <label for="id_acoustics" class="vpo-label">{% trans "Acoustics" %}</label>
+              <select id="id_acoustics" name="acoustics" class="vpo-select">
+                <option value="">{% trans "— Select Acoustics —" %}</option>
+                {% for code, label in acoustics_choices %}
+                  <option value="{{ code }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; cursor: pointer;">
+            <input type="checkbox" name="is_live_performance" value="1" checked style="width: auto;">
+            <span><strong>{% trans "Live performance" %}</strong> {% trans "(uncheck if rendered from a MIDI sequence/score)" %}</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Notes, Links & Licensing -->
+      <fieldset style="border: 1px solid var(--vpo-border); border-radius: var(--vpo-radius-sm); padding: 1rem 1.15rem; margin: 0;">
+        <legend style="font-family: var(--vpo-font-serif); font-weight: 600; padding: 0 0.4rem;">{% trans "4. Program Notes, Registration & Rights" %}</legend>
+
+        <div class="vpo-form" style="gap: 0.85rem; margin-top: 0.4rem;">
+          <div class="vpo-field">
+            <label for="id_registration_notes" class="vpo-label">{% trans "Registration Notes (Markdown supported)" %}</label>
+            <textarea id="id_registration_notes" name="registration_notes" rows="4" placeholder="{% trans 'Detail stops, divisions, couplers, and swell expression…' %}" class="vpo-textarea"></textarea>
+          </div>
+
+          <div class="vpo-field">
+            <label for="id_description" class="vpo-label">{% trans "Description & Program Notes (Markdown supported)" %}</label>
+            <textarea id="id_description" name="description" rows="4" placeholder="{% trans 'Share background on the piece, recording setup, or interpretation…' %}" class="vpo-textarea"></textarea>
+          </div>
+
+          <div class="vpo-field">
+            <label for="id_tags" class="vpo-label">{% trans "Tags" %}</label>
+            <input id="id_tags" type="text" name="tags" maxlength="300" placeholder="{% trans 'baroque, toccata, bach, chorale, pedal' %}" class="vpo-input">
+            <span class="vpo-help">{% trans "Comma-separated tags for discovery." %}</span>
+          </div>
+
+          <div class="vpo-grid vpo-grid-2" style="gap: 0.85rem;">
+            <div class="vpo-field">
+              <label for="id_score_url" class="vpo-label">{% trans "External Score URL (e.g. IMSLP)" %}</label>
+              <input id="id_score_url" type="url" name="score_url" placeholder="https://imslp.org/wiki/..." class="vpo-input">
+            </div>
+
+            <div class="vpo-field">
+              <label for="id_youtube_url" class="vpo-label">{% trans "YouTube Video URL" %}</label>
+              <input id="id_youtube_url" type="url" name="youtube_url" placeholder="https://www.youtube.com/watch?v=..." class="vpo-input">
+            </div>
+          </div>
+
+          <div class="vpo-grid vpo-grid-2" style="gap: 0.85rem; align-items: center;">
+            <div class="vpo-field">
+              <label for="id_license" class="vpo-label">{% trans "License" %}</label>
+              <select id="id_license" name="license" class="vpo-select">
+                {% for code, label in license_choices %}
+                  <option value="{{ code }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; cursor: pointer; padding-top: 1.25rem;">
+              <input type="checkbox" name="allow_download" value="1" checked style="width: auto;">
+              <span>{% trans "Allow listeners to download audio" %}</span>
+            </label>
+          </div>
+
+          <label style="display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.92rem; cursor: pointer; background: var(--vpo-surface-warm); padding: 0.75rem 0.9rem; border-radius: var(--vpo-radius-sm);">
+            <input id="id_rights_confirmed" type="checkbox" name="rights_confirmed" value="1" required style="width: auto; margin-top: 0.2rem;">
+            <span>
+              <strong>{% trans "Rights Confirmation *:" %}</strong> {% trans "I confirm that this is my own performance (or I have explicit permission to publish it) and that it does not infringe any copyright or sample-set EULA." %}
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Anti-Spam Fields (Honeypot + Timing Token + ALTCHA / Turnstile) -->
+      <div>
+        {% include "core/partials/antispam_fields.html" %}
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+        <a href="{% url 'recordings:home' %}" class="vpo-btn vpo-btn-ghost" data-boost="true">{% trans "Cancel" %}</a>
+        <button id="vpo-upload-submit" type="submit" class="vpo-btn vpo-btn-primary">
+          {% trans "Upload & Process Recording" %}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'recordings/js/upload.js' %}" defer></script>
+{% endblock %}

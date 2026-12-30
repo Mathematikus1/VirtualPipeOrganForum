@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Audit Log" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-container vpo-page">
+  <div class="vpo-page-header">
+    <div>
+      <h1 class="vpo-page-title">{% trans "Immutable Audit Log" %}</h1>
+      <p class="vpo-page-subtitle">{% trans "Governance, moderation, and administrative activity trail." %}</p>
+    </div>
+    <div class="vpo-page-actions">
+      <a href="{% url 'core:moderation_queue' %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Moderation Queue" %}</a>
+    </div>
+  </div>
+
+  <form method="get" class="vpo-card vpo-filter-bar">
+    <input
+      type="search"
+      name="q"
+      value="{{ query }}"
+      placeholder="{% trans 'Search summary, target ID, action…' %}"
+      class="vpo-input"
+    >
+    <select name="action" class="vpo-select">
+      <option value="">{% trans "All actions" %}</option>
+      {% for act in distinct_actions %}
+        <option value="{{ act }}"{% if act == action_filter %} selected{% endif %}>{{ act }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="vpo-btn vpo-btn-primary vpo-btn-sm">{% trans "Filter" %}</button>
+    {% if query or action_filter %}
+      <a href="{% url 'core:audit_log' %}" class="vpo-btn vpo-btn-ghost vpo-btn-sm" data-boost="true">{% trans "Reset" %}</a>
+    {% endif %}
+  </form>
+
+  <div class="vpo-table-wrap">
+    <table class="vpo-table">
+      <thead>
+        <tr>
+          <th>{% trans "Timestamp (UTC)" %}</th>
+          <th>{% trans "Actor" %}</th>
+          <th>{% trans "Action" %}</th>
+          <th>{% trans "Target" %}</th>
+          <th>{% trans "Summary" %}</th>
+          <th>{% trans "IP" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in page_obj %}
+          <tr>
+            <td class="vpo-mono vpo-nowrap">{{ entry.created_at|date:"Y-m-d H:i:s" }}</td>
+            <td>{% if entry.actor %}<strong>{{ entry.actor.username }}</strong>{% else %}<span class="vpo-meta-text">{% trans "system" %}</span>{% endif %}</td>
+            <td><span class="vpo-badge vpo-badge-neutral vpo-mono">{{ entry.action }}</span></td>
+            <td class="vpo-mono">
+              {% if entry.target_type %}{{ entry.target_type }}{% endif %}{% if entry.target_id %}:{{ entry.target_id|truncatechars:18 }}{% endif %}
+            </td>
+            <td>{{ entry.summary }}</td>
+            <td class="vpo-mono vpo-meta-text">{{ entry.ip_address|default:"—" }}</td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="6" class="vpo-empty-cell">{% trans "No audit log entries found." %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page_obj.has_other_pages %}
+    <nav class="vpo-pagination" aria-label="{% trans 'Pagination' %}">
+      {% if page_obj.has_previous %}
+        <a href="?q={{ query|urlencode }}&action={{ action_filter|urlencode }}&page={{ page_obj.previous_page_number }}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">&larr; {% trans "Previous" %}</a>
+      {% endif %}
+      <span class="vpo-meta-text">{% blocktrans trimmed with current=page_obj.number total=page_obj.paginator.num_pages %}Page {{ current }} of {{ total }}{% endblocktrans %}</span>
+      {% if page_obj.has_next %}
+        <a href="?q={{ query|urlencode }}&action={{ action_filter|urlencode }}&page={{ page_obj.next_page_number }}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Next" %} &rarr;</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+</div>
+{% endblock %}

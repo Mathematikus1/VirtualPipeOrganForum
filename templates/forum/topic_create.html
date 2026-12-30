@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "New Topic" %} — {% trans "Forum" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-container vpo-page" style="max-width: 820px;">
+  <nav class="vpo-meta-text" aria-label="{% trans 'Breadcrumb' %}" style="margin-bottom: 0.75rem;">
+    <a href="{% url 'forum:index' %}" data-boost="true">{% trans "Forum" %}</a>
+    &rsaquo; <span>{% trans "New Topic" %}</span>
+  </nav>
+
+  <header class="vpo-page-header">
+    <div>
+      <h1 class="vpo-page-title">{% trans "Start a New Discussion" %}</h1>
+      <p class="vpo-page-subtitle">{% trans "Share a question, organ registration tip, VPO setup guide, or musical reflection." %}</p>
+    </div>
+  </header>
+
+  {% if is_tl0 %}
+    <div class="vpo-callout">
+      <strong>{% trans "New Member Notice (TL0):" %}</strong> {% trans "External links are automatically removed until you reach Trust Level 1." %}
+      {% if site_config.hold_tl0_posts_for_mod %}
+        {% trans "Your first posts may briefly wait for moderator approval." %}
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <div class="vpo-card">
+    <form method="post" action="{% url 'forum:topic_create' %}" class="vpo-form" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="vpo-alert vpo-alert-danger" role="alert">
+          <div>
+            {% for error in form.non_field_errors %}
+              <div>{{ error }}</div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="vpo-field">
+        <label for="{{ form.category.id_for_label }}" class="vpo-label">{{ form.category.label }}</label>
+        {{ form.category }}
+        {% if form.category.errors %}
+          <div class="vpo-help" style="color: var(--vpo-danger);">{{ form.category.errors|join:", " }}</div>
+        {% endif %}
+      </div>
+
+      <div class="vpo-field">
+        <label for="{{ form.title.id_for_label }}" class="vpo-label">{{ form.title.label }}</label>
+        {{ form.title }}
+        {% if form.title.errors %}
+          <div class="vpo-help" style="color: var(--vpo-danger);">{{ form.title.errors|join:", " }}</div>
+        {% endif %}
+      </div>
+
+      <div class="vpo-field">
+        <label for="{{ form.body_markdown.id_for_label }}" class="vpo-label">{{ form.body_markdown.label }}</label>
+        {{ form.body_markdown }}
+        <span class="vpo-help">{% blocktrans trimmed %}Supports Markdown: <code>**bold**</code>, <code>*italic*</code>, <code>&gt; quote</code>, lists, fenced code blocks, and tables.{% endblocktrans %}</span>
+        {% if form.body_markdown.errors %}
+          <div class="vpo-help" style="color: var(--vpo-danger);">{{ form.body_markdown.errors|join:", " }}</div>
+        {% endif %}
+      </div>
+
+      {% include "core/partials/antispam_fields.html" %}
+
+      <div class="vpo-btn-group" style="margin-top: 0.5rem;">
+        <button type="submit" class="vpo-btn vpo-btn-primary">{% trans "Publish Topic" %}</button>
+        <a href="{% url 'forum:index' %}" class="vpo-btn vpo-btn-ghost" data-boost="true">{% trans "Cancel" %}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

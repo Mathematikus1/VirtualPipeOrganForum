@@ -1,0 +1,25 @@
+# Python / venv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local runtime data (DB + media + cold archive stored strictly outside git)
+data/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+staticfiles/
+
+# Secrets / local env
+.env
+.env.local
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+*.swp

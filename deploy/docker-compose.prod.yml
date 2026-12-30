@@ -1,0 +1,148 @@
+# ==============================================================================
+# Virtual Pipe Organ — Production Docker Compose Stack
+# ==============================================================================
+# Usage (run from repository root):
+#   docker compose -f deploy/docker-compose.prod.yml --env-file .env up -d --build
+#   docker compose -f deploy/docker-compose.prod.yml --env-file .env exec web python manage.py migrate
+#   docker compose -f deploy/docker-compose.prod.yml --env-file .env exec web python manage.py createsuperuser
+
+name: virtual-pipe-organ
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Set SITE_DOMAIN in .env (e.g. concert.example.org)}
+      CADDY_EMAIL: ${CADDY_EMAIL:-}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+      - uploads_small:/srv/uploads_small:ro
+    networks:
+      - frontend
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: virtual-pipe-organ:latest
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    command:
+      - gunicorn
+      - config.wsgi:application
+      - --bind
+      - 0.0.0.0:8000
+      - --workers
+      - "3"
+      - --threads
+      - "2"
+      - --timeout
+      - "120"
+      - --access-logfile
+      - "-"
+      - --error-logfile
+      - "-"
+    expose:
+      - "8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - app_data:/app/data
+      - uploads_small:/app/data/uploads_small
+      # Optional: mount Hetzner Storage Box SSH private key & pinned known_hosts if using SFTP cold archive from web/admin
+      # - /etc/virtual-pipe-organ/storagebox_id_ed25519:/run/secrets/storagebox_id_ed25519:ro
+      # - /etc/virtual-pipe-organ/storagebox_known_hosts:/run/secrets/storagebox_known_hosts:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import os, urllib.request; host = os.environ.get('SITE_DOMAIN') or os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost').split(',')[0].strip(); req = urllib.request.Request('http://127.0.0.1:8000/core/healthz/', headers={'Host': host}); resp = urllib.request.urlopen(req, timeout=5); assert resp.status == 200",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - frontend
+      - db_internal
+
+  worker:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: virtual-pipe-organ:latest
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    command:
+      - python
+      - manage.py
+      - run_worker
+      - --poll-interval
+      - "2"
+      - --purge-expired
+    # Strict resource caps so FFmpeg transcoding never starves web traffic or PostgreSQL
+    cpus: "1.0"
+    mem_limit: 512m
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - app_data:/app/data
+      # Mount Hetzner Storage Box SSH private key & pinned known_hosts when COLD_ARCHIVE_BACKEND=sftp
+      # - /etc/virtual-pipe-organ/storagebox_id_ed25519:/run/secrets/storagebox_id_ed25519:ro
+      # - /etc/virtual-pipe-organ/storagebox_known_hosts:/run/secrets/storagebox_known_hosts:ro
+    networks:
+      - backend
+      - db_internal
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-virtual_pipe_organ}
+      POSTGRES_USER: ${POSTGRES_USER:-virtual_pipe_organ}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./postgres/init-extensions.sql:/docker-entrypoint-initdb.d/01-extensions.sql:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-virtual_pipe_organ} -d ${POSTGRES_DB:-virtual_pipe_organ}",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - db_internal
+
+volumes:
+  caddy_data:
+  caddy_config:
+  app_data:
+  uploads_small:
+  pg_data:
+
+networks:
+  frontend:
+  backend:
+    internal: false
+  db_internal:
+    internal: true

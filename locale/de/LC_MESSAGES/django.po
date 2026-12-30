@@ -1,0 +1,4119 @@
+# Virtual Pipe Organ translations (de)
+msgid ""
+msgstr ""
+"Project-Id-Version: Virtual Pipe Organ\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "\"%(name)s\" has been submitted and is pending moderator review before appearing publicly."
+msgstr "„%(name)s“ wurde eingereicht und wartet auf die Prüfung durch die Moderation, bevor es öffentlich erscheint."
+
+msgid "\"%(recording)s\" is already in \"%(playlist)s\"."
+msgstr "„%(recording)s“ ist bereits in „%(playlist)s“ enthalten."
+
+msgid "%(count)s unread"
+msgstr "%(count)s ungelesen"
+
+msgid "%(dur)s total"
+msgstr "%(dur)s gesamt"
+
+msgid "%(elapsed)s ago"
+msgstr "vor %(elapsed)s"
+
+msgid "%(in_range)s in range · %(all_time)s total"
+msgstr "%(in_range)s im Zeitraum · %(all_time)s gesamt"
+
+msgid "%(manuals)s Man."
+msgstr "%(manuals)s Man."
+
+msgid "%(owners)s distinct organists own"
+msgstr "Im Besitz von %(owners)s verschiedenen Organisten"
+
+msgid "%(set_rx)s on set · %(rec_rx)s on recordings"
+msgstr "%(set_rx)s zum Sampleset · %(rec_rx)s zu Aufnahmen"
+
+msgid "%(sets)s active sample sets"
+msgstr "%(sets)s aktive Samplesets"
+
+msgid "%(site_name)s Home"
+msgstr "%(site_name)s Startseite"
+
+msgid "%(site_name)s is Tuning the Pipes"
+msgstr "%(site_name)s stimmt die Pfeifen"
+
+msgid "%(site_name)s — Virtual Pipe Organ Concert Hall"
+msgstr "%(site_name)s — Konzertsaal für virtuelle Pfeifenorgeln"
+
+msgid "%(title)s — YouTube Video"
+msgstr "%(title)s — YouTube-Video"
+
+msgid "%(total)s all time"
+msgstr "%(total)s insgesamt"
+
+msgid "%(total)s published all time"
+msgstr "%(total)s insgesamt veröffentlicht"
+
+msgid "%(uploaders)s active uploaders in period"
+msgstr "%(uploaders)s aktive Uploader im Zeitraum"
+
+msgid "%(when)s ago"
+msgstr "vor %(when)s"
+
+msgid "(Target removed or unavailable)"
+msgstr "(Ziel entfernt oder nicht verfügbar)"
+
+msgid "(optional)"
+msgstr "(optional)"
+
+msgid "(uncheck if rendered from a MIDI sequence/score)"
+msgstr "(deaktivieren, falls aus einer MIDI-Sequenz/Partitur gerendert)"
+
+msgid "+ Add Movement"
+msgstr "+ Satz hinzufügen"
+
+msgid "+ Add Track"
+msgstr "+ Titel hinzufügen"
+
+msgid "+ Add to Playlist"
+msgstr "+ Zur Wiedergabeliste"
+
+msgid "+ Create First Playlist"
+msgstr "+ Erste Wiedergabeliste erstellen"
+
+msgid "+ Create First Recital"
+msgstr "+ Erstes Rezital erstellen"
+
+msgid "+ New Message"
+msgstr "+ Neue Nachricht"
+
+msgid "+ New Playlist"
+msgstr "+ Neue Wiedergabeliste"
+
+msgid "+ New Recital"
+msgstr "+ Neues Rezital"
+
+msgid "+ Upload"
+msgstr "+ Hochladen"
+
+msgid "+ Upload Recording"
+msgstr "+ Aufnahme hochladen"
+
+msgid "+ Upload a Recording"
+msgstr "+ Eine Aufnahme hochladen"
+
+msgid "+%(gb)s GiB Storage"
+msgstr "+%(gb)s GiB Speicherplatz"
+
+msgid "+1"
+msgstr "+1"
+
+msgid "1. Audio & Optional Attachments"
+msgstr "1. Audio & optionale Anhänge"
+
+msgid "100% Community-Funded · Non-Profit"
+msgstr "100 % Community-finanziert · Gemeinnützig"
+
+msgid "12 Months"
+msgstr "12 Monate"
+
+msgid "123456"
+msgstr "123456"
+
+msgid "123456 or XXXX-XXXX"
+msgstr "123456 oder XXXX-XXXX"
+
+msgid "2. Work & Repertoire"
+msgstr "2. Werk & Repertoire"
+
+msgid "24 hours (Recommended)"
+msgstr "24 Stunden (Empfohlen)"
+
+msgid "3. Organ, Sample Sets & Acoustics"
+msgstr "3. Orgel, Samplesets & Akustik"
+
+msgid "30 Days"
+msgstr "30 Tage"
+
+msgid "3–30 characters: letters, numbers, dots, underscores, or hyphens."
+msgstr "3–30 Zeichen: Buchstaben, Ziffern, Punkte, Unterstriche oder Bindestriche."
+
+msgid "4. Program Notes, Registration & Rights"
+msgstr "4. Programmnotizen, Registrierung & Rechte"
+
+msgid "400 Bad Request"
+msgstr "400 Ungültige Anfrage"
+
+msgid "403 Access Denied"
+msgstr "403 Zugriff verweigert"
+
+msgid "404 Page Not Found"
+msgstr "404 Seite nicht gefunden"
+
+msgid "6 hours"
+msgstr "6 Stunden"
+
+msgid "7 Days"
+msgstr "7 Tage"
+
+msgid "72 hours"
+msgstr "72 Stunden"
+
+msgid "90 Days"
+msgstr "90 Tage"
+
+msgid "<strong>%(username)s</strong> has chosen to keep their profile private."
+msgstr "<strong>%(username)s</strong> hat das eigene Profil auf privat gestellt."
+
+msgid "A composer with this name already exists in the catalog."
+msgstr "Ein Komponist mit diesem Namen existiert bereits im Katalog."
+
+msgid "A linked forum discussion thread will be created automatically once this recording is published."
+msgstr "Sobald diese Aufnahme veröffentlicht wird, wird automatisch ein verknüpftes Diskussionsthema im Forum erstellt."
+
+msgid "A sample set can have at most 15 photos. Please remove an existing photo first."
+msgstr "Ein Sampleset darf höchstens 15 Fotos enthalten. Bitte entfernen Sie zuerst ein vorhandenes Foto."
+
+msgid "A temporary processing or storage error occurred. Please try uploading again later."
+msgstr "Ein vorübergehender Verarbeitungs- oder Speicherfehler ist aufgetreten. Bitte versuchen Sie das Hochladen später erneut."
+
+msgid "A verification link has been sent to %(email)s."
+msgstr "Ein Bestätigungslink wurde an %(email)s gesendet."
+
+msgid "About This Instrument & Sample Set"
+msgstr "Über dieses Instrument & Sampleset"
+
+msgid "Accent-insensitive full-text search."
+msgstr "Volltextsuche unabhängig von Akzenten und Umlauten."
+
+msgid "Account Deleted"
+msgstr "Konto gelöscht"
+
+msgid "Account Security"
+msgstr "Kontosicherheit"
+
+msgid "Acoustics"
+msgstr "Akustik"
+
+msgid "Action"
+msgstr "Aktion"
+
+msgid "Actions"
+msgstr "Aktionen"
+
+msgid "Activate 2FA"
+msgstr "2FA aktivieren"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Active Tier:"
+msgstr "Aktive Stufe:"
+
+msgid "Active catalog items"
+msgstr "Aktive Katalogeinträge"
+
+msgid "Actor"
+msgstr "Akteur"
+
+msgid "Adapter code, e.g. opencollective, liberapay, stripe, kofi, or manual."
+msgstr "Adapter-Code, z. B. opencollective, liberapay, stripe, kofi oder manual."
+
+msgid "Add --dry-run first to preview without uploading."
+msgstr "Fügen Sie zuerst --dry-run hinzu, um eine Vorschau ohne Hochladen zu erhalten."
+
+msgid "Add Composer"
+msgstr "Komponist hinzufügen"
+
+msgid "Add Movement to Recital"
+msgstr "Satz zum Rezital hinzufügen"
+
+msgid "Add Passkey"
+msgstr "Passkey hinzufügen"
+
+msgid "Add Sample Set"
+msgstr "Sampleset hinzufügen"
+
+msgid "Add a Recording"
+msgstr "Aufnahme hinzufügen"
+
+msgid "Add a Reply"
+msgstr "Antwort verfassen"
+
+msgid "Add a Virtual Pipe Organ Sample Set"
+msgstr "Sampleset einer virtuellen Pfeifenorgel hinzufügen"
+
+msgid "Add an extra layer of protection with a time-based one-time password (TOTP) app and single-use recovery codes."
+msgstr "Fügen Sie eine zusätzliche Schutzebene mit einer App für zeitbasierte Einmalpasswörter (TOTP) und einmalig verwendbaren Wiederherstellungscodes hinzu."
+
+msgid "Add notes and stoplist highlights."
+msgstr "Notizen und Besonderheiten der Disposition hinzufügen."
+
+msgid "Add to Playlist"
+msgstr "Zur Wiedergabeliste hinzufügen"
+
+msgid "Added \"%(recording)s\" to \"%(playlist)s\"."
+msgstr "„%(recording)s“ wurde zu „%(playlist)s“ hinzugefügt."
+
+msgid "Added \"%(recording)s\" to recital \"%(recital)s\"."
+msgstr "„%(recording)s“ wurde zum Rezital „%(recital)s“ hinzugefügt."
+
+msgid "Added %(created)s"
+msgstr "Hinzugefügt am %(created)s"
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "Aggregated listening plays, reactions, discussions, and sample set adoption across the Concert Hall."
+msgstr "Gebündelte Wiedergaben, Reaktionen, Diskussionen und die Verbreitung von Samplesets im gesamten Konzertsaal."
+
+msgid "Alerts"
+msgstr "Hinweise"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "All Acoustics"
+msgstr "Alle Akustiken"
+
+msgid "All Boards"
+msgstr "Alle Forenbereiche"
+
+msgid "All Filters"
+msgstr "Alle Filter"
+
+msgid "All Messages"
+msgstr "Alle Nachrichten"
+
+msgid "All Playlists"
+msgstr "Alle Wiedergabelisten"
+
+msgid "All Producers"
+msgstr "Alle Hersteller"
+
+msgid "All Recitals"
+msgstr "Alle Rezitale"
+
+msgid "All Rights Reserved (Personal Listening)"
+msgstr "Alle Rechte vorbehalten (persönliches Anhören)"
+
+msgid "All Sample Sets"
+msgstr "Alle Samplesets"
+
+msgid "All Time"
+msgstr "Gesamtzeitraum"
+
+msgid "All VPO Software"
+msgstr "Alle VPO-Software"
+
+msgid "All actions"
+msgstr "Alle Aktionen"
+
+msgid "All caught up"
+msgstr "Alles gelesen"
+
+msgid "All clear in the choir loft"
+msgstr "Alles frei auf der Orgelempore"
+
+msgid "All clear — no free-text values to curate"
+msgstr "Alles erledigt — keine Freitextwerte zu kuratieren"
+
+msgid "All linked recordings, gallery photos, organ owners, and community reactions on <strong>%(name)s (%(producer)s)</strong> will be transferred to the target sample set. This duplicate entry will then be soft-deleted, and the action will be permanently recorded in the Audit Log."
+msgstr "Alle verknüpften Aufnahmen, Galeriefotos, Orgelbesitzer und Community-Reaktionen von <strong>%(name)s (%(producer)s)</strong> werden auf das Ziel-Sampleset übertragen. Dieser doppelte Eintrag wird anschließend vorläufig gelöscht, und der Vorgang wird dauerhaft im Audit-Protokoll verzeichnet."
+
+msgid "All of your playlists, notifications, and user blocks will be deleted."
+msgstr "Alle Ihre Wiedergabelisten, Benachrichtigungen und Benutzersperrungen werden gelöscht."
+
+msgid "All recordings you uploaded will be marked deleted, and their audio/MIDI files in both hot storage and cold archive will be scheduled for immediate purge."
+msgstr "Alle von Ihnen hochgeladenen Aufnahmen werden als gelöscht markiert und ihre Audio-/MIDI-Dateien sowohl im Aktivspeicher als auch im Kaltarchiv zur sofortigen Löschung vorgemerkt."
+
+msgid "All recordings, photos, owners, and reactions from the duplicate will be moved to this entry."
+msgstr "Alle Aufnahmen, Fotos, Besitzer und Reaktionen des Duplikats werden in diesen Eintrag verschoben."
+
+msgid "All-Time"
+msgstr "Gesamtzeit"
+
+msgid "All-time community favorites across listens, reactions, and forum discussions."
+msgstr "Die beliebtesten Aufnahmen aller Zeiten nach Wiedergaben, Reaktionen und Forendiskussionen."
+
+msgid "Allow download"
+msgstr "Download erlauben"
+
+msgid "Allow listeners to download audio"
+msgstr "Hörern das Herunterladen der Audiodatei erlauben"
+
+msgid "Already have an account?"
+msgstr "Sie haben bereits ein Konto?"
+
+msgid "An account with that username or email address already exists. Please choose another."
+msgstr "Ein Konto mit diesem Benutzernamen oder dieser E-Mail-Adresse existiert bereits. Bitte wählen Sie eine andere Angabe."
+
+msgid "An account with this email address already exists."
+msgstr "Ein Konto mit dieser E-Mail-Adresse existiert bereits."
+
+msgid "An account with this email address already exists. Please sign in with your password first and connect this provider from Security Settings."
+msgstr "Ein Konto mit dieser E-Mail-Adresse existiert bereits. Bitte melden Sie sich zuerst mit Ihrem Passwort an und verknüpfen Sie diesen Anbieter in den Sicherheitseinstellungen."
+
+msgid "Any Acoustics"
+msgstr "Beliebige Akustik"
+
+msgid "Any Composer"
+msgstr "Beliebiger Komponist"
+
+msgid "Any Organ Builder"
+msgstr "Beliebiger Orgelbauer"
+
+msgid "Any Period / Genre"
+msgstr "Beliebige Epoche / Gattung"
+
+msgid "Any Platform"
+msgstr "Beliebige Plattform"
+
+msgid "Any Producer"
+msgstr "Beliebiger Hersteller"
+
+msgid "Any Sample Set"
+msgstr "Beliebiges Sampleset"
+
+msgid "Any Season"
+msgstr "Beliebige liturgische Zeit"
+
+msgid "Applause"
+msgstr "Applaus"
+
+msgid "Apply Filters"
+msgstr "Filter anwenden"
+
+msgid "Approve"
+msgstr "Freigeben"
+
+msgid "Approved"
+msgstr "Freigegeben"
+
+msgid "Approved %(target_type)s (%(target_id)s)."
+msgstr "%(target_type)s (%(target_id)s) freigegeben."
+
+msgid "As a moderator, you may still post replies."
+msgstr "Als Moderator können Sie dennoch Antworten verfassen."
+
+msgid "Assemble multi-movement works or a complete organ concert program."
+msgstr "Stellen Sie mehrsätzige Werke oder ein vollständiges Orgelkonzertprogramm zusammen."
+
+msgid "At least 8 characters"
+msgstr "Mindestens 8 Zeichen"
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Audio Player"
+msgstr "Audioplayer"
+
+msgid "Audio Processing Failed"
+msgstr "Audioverarbeitung fehlgeschlagen"
+
+msgid "Audio Recording File *"
+msgstr "Audiodatei der Aufnahme *"
+
+msgid "Audio file appears to be empty."
+msgstr "Die Audiodatei scheint leer zu sein."
+
+msgid "Audio file exceeds the maximum allowed upload size of %(max_mb)s MB."
+msgstr "Die Audiodatei überschreitet die maximal zulässige Upload-Größe von %(max_mb)s MB."
+
+msgid "Audio transcoding succeeded and your recording is awaiting moderator approval before appearing publicly."
+msgstr "Die Audiokodierung war erfolgreich. Ihre Aufnahme wartet nun auf die Freigabe durch die Moderation, bevor sie öffentlich erscheint."
+
+msgid "Audio waveform progress"
+msgstr "Fortschritt der Audio-Wellenform"
+
+msgid "Audit Log"
+msgstr "Audit-Protokoll"
+
+msgid "Authentication required."
+msgstr "Anmeldung erforderlich."
+
+msgid "Authenticator or Recovery Code"
+msgstr "Authenticator- oder Wiederherstellungscode"
+
+msgid "Author"
+msgstr "Autor"
+
+msgid "Author:"
+msgstr "Autor:"
+
+msgid "Auto"
+msgstr "Automatisch"
+
+msgid "Automated submission detected. Please try again."
+msgstr "Automatisierte Eingabe erkannt. Bitte versuchen Sie es erneut."
+
+msgid "Back to %(name)s"
+msgstr "Zurück zu %(name)s"
+
+msgid "Back to Composers"
+msgstr "Zurück zu den Komponisten"
+
+msgid "Back to Inbox"
+msgstr "Zurück zum Posteingang"
+
+msgid "Back to My Music Stats"
+msgstr "Zurück zu den Statistiken meiner Musik"
+
+msgid "Back to Platform Stats"
+msgstr "Zurück zu den Plattform-Statistiken"
+
+msgid "Back to Recording"
+msgstr "Zurück zur Aufnahme"
+
+msgid "Back to Sample Set Stats"
+msgstr "Zurück zu den Sampleset-Statistiken"
+
+msgid "Back to Sample Sets"
+msgstr "Zurück zu den Samplesets"
+
+msgid "Back to Sign In"
+msgstr "Zurück zur Anmeldung"
+
+msgid "Bad Request"
+msgstr "Ungültige Anfrage"
+
+msgid "Base Community Quota"
+msgstr "Community-Basiskontingent"
+
+msgid "Be the first organist to publish a recording to the hall."
+msgstr "Veröffentlichen Sie als erster Organist eine Aufnahme im Konzertsaal."
+
+msgid "Be the first to catalog a Virtual Pipe Organ sample set for the community."
+msgstr "Tragen Sie als Erster ein Sampleset einer virtuellen Pfeifenorgel für die Community ein."
+
+msgid "Best Match"
+msgstr "Beste Übereinstimmung"
+
+msgid "Bio"
+msgstr "Biografie"
+
+msgid "Biography"
+msgstr "Biografie"
+
+msgid "Birth Year"
+msgstr "Geburtsjahr"
+
+msgid "Block User"
+msgstr "Benutzer blockieren"
+
+msgid "Board"
+msgstr "Forenbereich"
+
+msgid "Board / Category"
+msgstr "Forenbereich / Kategorie"
+
+msgid "Breadcrumb"
+msgstr "Brotkrumennavigation"
+
+msgid "Brief biographical notes and notable organ works…"
+msgstr "Kurze biografische Angaben und bedeutende Orgelwerke…"
+
+msgid "Briefly describe the issue (spam, harassment, off-topic)…"
+msgstr "Beschreiben Sie das Problem kurz (Spam, Belästigung, themenfremd)…"
+
+msgid "Browse All"
+msgstr "Alle durchstöbern"
+
+msgid "Browse Sample Sets"
+msgstr "Samplesets durchstöbern"
+
+msgid "Browser Extension"
+msgstr "Browser-Erweiterung"
+
+msgid "Browser Extension (Chrome / Edge / Firefox)"
+msgstr "Browser-Erweiterung (Chrome / Edge / Firefox)"
+
+msgid "Builder: <strong>%(builder)s</strong>"
+msgstr "Orgelbauer: <strong>%(builder)s</strong>"
+
+msgid "Burgundy"
+msgstr "Burgunderrot"
+
+msgid "CC BY 4.0"
+msgstr "CC BY 4.0"
+
+msgid "CC BY-NC 4.0"
+msgstr "CC BY-NC 4.0"
+
+msgid "CC BY-SA 4.0"
+msgstr "CC BY-SA 4.0"
+
+msgid "CC0 Public Domain"
+msgstr "CC0 Gemeinfrei"
+
+msgid "CLI"
+msgstr "CLI"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Cancel Setup"
+msgstr "Einrichtung abbrechen"
+
+msgid "Cancelled"
+msgstr "Gekündigt"
+
+msgid "Cannot disconnect your only sign-in method"
+msgstr "Ihre einzige Anmeldemethode kann nicht getrennt werden"
+
+msgid "Cannot remove your only sign-in method"
+msgstr "Ihre einzige Anmeldemethode kann nicht entfernt werden"
+
+msgid "Canonical Target Sample Set"
+msgstr "Kanonisches Ziel-Sampleset"
+
+msgid "Canonical name…"
+msgstr "Kanonischer Name…"
+
+msgid "Catalog sections"
+msgstr "Katalogbereiche"
+
+msgid "Cataloged by"
+msgstr "Katalogisiert von"
+
+msgid "Catalogue / Opus Number"
+msgstr "Werkverzeichnis- / Opuszahl"
+
+msgid "Catalogue number"
+msgstr "Werkverzeichnisnummer"
+
+msgid "Cathedral Wet"
+msgstr "Kathedralhall"
+
+msgid "Changes to \"%(name)s\" have been saved."
+msgstr "Änderungen an „%(name)s“ wurden gespeichert."
+
+msgid "Charts"
+msgstr "Bestenlisten"
+
+msgid "Check"
+msgstr "Prüfung"
+
+msgid "Choose the shortest window needed to finish migrating your library."
+msgstr "Wählen Sie den kürzesten Zeitraum, den Sie für die Migration Ihrer Bibliothek benötigen."
+
+msgid "Choose your preferred interface language. Defaults to English if unset."
+msgstr "Wählen Sie Ihre bevorzugte Sprache für die Oberfläche. Standardmäßig Englisch, wenn nicht festgelegt."
+
+msgid "Clear"
+msgstr "Zurücksetzen"
+
+msgid "Clear Filters"
+msgstr "Filter zurücksetzen"
+
+msgid "Click play on any track to listen continuously as you browse."
+msgstr "Klicken Sie bei einem beliebigen Titel auf Wiedergabe, um beim Stöbern unterbrechungsfrei weiterzuhören."
+
+msgid "Click waveform to play in Concert Hall Player"
+msgstr "Auf die Wellenform klicken, um im Konzertsaal-Player abzuspielen"
+
+msgid "Collect your favorite organ performances for listening and sharing."
+msgstr "Sammeln Sie Ihre liebsten Orgelaufnahmen zum Anhören und Teilen."
+
+msgid "Comma-separated tags"
+msgstr "Kommagetrennte Schlagwörter"
+
+msgid "Comma-separated tags for discovery."
+msgstr "Kommagetrennte Schlagwörter für die Suche."
+
+msgid "Comment"
+msgstr "Kommentar"
+
+msgid "Comments"
+msgstr "Kommentare"
+
+msgid "Commercial"
+msgstr "Kommerziell"
+
+msgid "Commercial Sample Sets Only"
+msgstr "Nur kommerzielle Samplesets"
+
+msgid "Community Discussion"
+msgstr "Community-Diskussion"
+
+msgid "Community Forum"
+msgstr "Community-Forum"
+
+msgid "Community Members"
+msgstr "Community-Mitglieder"
+
+msgid "Community-curated collections of virtual pipe organ performances."
+msgstr "Von der Community zusammengestellte Sammlungen virtueller Pfeifenorgelaufnahmen."
+
+msgid "Compatible Software"
+msgstr "Kompatible Software"
+
+msgid "Compatible VPO Software"
+msgstr "Kompatible VPO-Software"
+
+msgid "Compose your first message"
+msgstr "Ihre erste Nachricht verfassen"
+
+msgid "Composer"
+msgstr "Komponist"
+
+msgid "Composer \"%(name)s\" has been added to the catalog."
+msgstr "Komponist „%(name)s“ wurde dem Katalog hinzugefügt."
+
+msgid "Composer (Catalog Lookup)"
+msgstr "Komponist (Katalogauswahl)"
+
+msgid "Composer (Free-Text Fallback)"
+msgstr "Komponist (Freitext-Ausweichfeld)"
+
+msgid "Composer (free-text)"
+msgstr "Komponist (Freitext)"
+
+msgid "Composer name is required."
+msgstr "Der Name des Komponisten ist erforderlich."
+
+msgid "Composers"
+msgstr "Komponisten"
+
+msgid "Composers Catalog"
+msgstr "Komponistenkatalog"
+
+msgid "Composers Directory"
+msgstr "Komponistenverzeichnis"
+
+msgid "Composers pagination"
+msgstr "Seitennavigation Komponisten"
+
+msgid "Concert Hall"
+msgstr "Konzertsaal"
+
+msgid "Concert Hall Charts"
+msgstr "Konzertsaal-Bestenlisten"
+
+msgid "Concert Hall Recording"
+msgstr "Konzertsaal-Aufnahme"
+
+msgid "Concert Hall Threads"
+msgstr "Konzertsaal-Themen"
+
+msgid "Confirm Password"
+msgstr "Passwort bestätigen"
+
+msgid "Confirm with your current password or a valid 2FA code to turn off TOTP."
+msgstr "Bestätigen Sie mit Ihrem aktuellen Passwort oder einem gültigen 2FA-Code, um TOTP zu deaktivieren."
+
+msgid "Connect %(label)s"
+msgstr "%(label)s verknüpfen"
+
+msgid "Connect Google, GitHub, or an OpenID Connect provider to sign in without typing your password."
+msgstr "Verknüpfen Sie Google, GitHub oder einen OpenID-Connect-Anbieter, um sich ohne Eingabe Ihres Passworts anzumelden."
+
+msgid "Connected External Sign-In Accounts"
+msgstr "Verknüpfte externe Anmeldekonten"
+
+msgid "Consistency"
+msgstr "Konsistenzprüfung"
+
+msgid "Consistency check completed cleanly with 0 issues."
+msgstr "Konsistenzprüfung fehlerfrei mit 0 Problemen abgeschlossen."
+
+msgid "Consistency check detected errors: %(issues)s issue(s) found, %(repaired)s repaired."
+msgstr "Die Konsistenzprüfung hat Fehler festgestellt: %(issues)s Problem(e) gefunden, %(repaired)s behoben."
+
+msgid "Consistency check finished with warnings: %(issues)s issue(s) found, %(repaired)s repaired."
+msgstr "Die Konsistenzprüfung wurde mit Warnungen abgeschlossen: %(issues)s Problem(e) gefunden, %(repaired)s behoben."
+
+msgid "Consistency check queued for asynchronous background worker execution."
+msgstr "Konsistenzprüfung zur asynchronen Ausführung im Hintergrund-Worker eingereiht."
+
+msgid "Console & Pipework Gallery"
+msgstr "Spieltisch- & Pfeifenwerk-Galerie"
+
+msgid "Continue with %(label)s"
+msgstr "Mit %(label)s fortfahren"
+
+msgid "Contrebombarde Migration"
+msgstr "Contrebombarde-Migration"
+
+msgid "Virtual Pipe Organ is operated on a non-profit, cost-covering basis for the international virtual pipe organ community."
+msgstr "Virtual Pipe Organ wird gemeinnützig und kostendeckend für die internationale Community für virtuelle Pfeifenorgeln betrieben."
+
+msgid "Contribute a composer to the repertoire catalog for tagging organ recordings."
+msgstr "Fügen Sie dem Repertoire-Katalog einen Komponisten zum Zuordnen von Orgelaufnahmen hinzu."
+
+msgid "Contribute an organ sample set to the community directory so organists can tag recordings and share setups."
+msgstr "Tragen Sie ein Orgel-Sampleset in das Community-Verzeichnis ein, damit Organisten Aufnahmen zuordnen und Spieltische teilen können."
+
+msgid "Contribution & Storage Perks"
+msgstr "Beitrag & Speicherplatz-Vorteile"
+
+msgid "Conversation with %(partner_name)s"
+msgstr "Unterhaltung mit %(partner_name)s"
+
+msgid "Copied!"
+msgstr "Kopiert!"
+
+msgid "Copy Command"
+msgstr "Befehl kopieren"
+
+msgid "Copy Token"
+msgstr "Token kopieren"
+
+msgid "Copy URL"
+msgstr "URL kopieren"
+
+msgid "Could not complete external sign-in because the account state changed. Please try again."
+msgstr "Die externe Anmeldung konnte nicht abgeschlossen werden, da sich der Kontostatus geändert hat. Bitte versuchen Sie es erneut."
+
+msgid "Could not complete sign-in with the external provider. Please try again."
+msgstr "Die Anmeldung über den externen Anbieter konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut."
+
+msgid "Could not update reaction."
+msgstr "Reaktion konnte nicht aktualisiert werden."
+
+msgid "Could not verify passkey registration. Please try again."
+msgstr "Die Passkey-Registrierung konnte nicht verifiziert werden. Bitte versuchen Sie es erneut."
+
+msgid "Country"
+msgstr "Land"
+
+msgid "Cover Artwork (optional)"
+msgstr "Titelbild (optional)"
+
+msgid "Cover art for %(title)s"
+msgstr "Titelbild für %(title)s"
+
+msgid "Cover image must be a JPG, PNG, or WebP file."
+msgstr "Das Titelbild muss eine JPG-, PNG- oder WebP-Datei sein."
+
+msgid "Create Account"
+msgstr "Konto erstellen"
+
+msgid "Create Playlist"
+msgstr "Wiedergabeliste erstellen"
+
+msgid "Create Recital"
+msgstr "Rezital erstellen"
+
+msgid "Create a Playlist"
+msgstr "Eine Wiedergabeliste erstellen"
+
+msgid "Create a Recital"
+msgstr "Ein Rezital erstellen"
+
+msgid "Create a musician account to share virtual pipe organ recordings, MIDI performances, and discussions."
+msgstr "Erstellen Sie ein Musikerkonto, um Aufnahmen virtueller Pfeifenorgeln, MIDI-Einspielungen und Diskussionen zu teilen."
+
+msgid "Create an Account"
+msgstr "Ein Konto erstellen"
+
+msgid "Created"
+msgstr "Erstellt"
+
+msgid "Created %(created_date)s"
+msgstr "Erstellt am %(created_date)s"
+
+msgid "Created (UTC)"
+msgstr "Erstellt (UTC)"
+
+msgid "Created canonical entry \"%(name)s\" and updated %(count)d recording(s)."
+msgstr "Kanonischer Eintrag „%(name)s“ erstellt und %(count)d Aufnahme(n) aktualisiert."
+
+msgid "Created:"
+msgstr "Erstellt:"
+
+msgid "Curate your favorite organ recordings into a shareable playlist."
+msgstr "Stellen Sie Ihre liebsten Orgelaufnahmen in einer teilbaren Wiedergabeliste zusammen."
+
+msgid "Curated by"
+msgstr "Kuratiert von"
+
+msgid "Curated multi-movement works, complete cycles, and full organ concert programs."
+msgstr "Kuratierte mehrsätzige Werke, vollständige Zyklen und ganze Orgelkonzertprogramme."
+
+msgid "Curation categories"
+msgstr "Kuratierungskategorien"
+
+msgid "Curator deduplication tool — consolidate linked data into a single canonical entry."
+msgstr "Kuratoren-Werkzeug zur Bereinigung von Duplikaten — verknüpfte Daten in einem einzigen kanonischen Eintrag zusammenführen."
+
+msgid "Current Password"
+msgstr "Aktuelles Passwort"
+
+msgid "Current avatar"
+msgstr "Aktuelles Profilbild"
+
+msgid "Current password is incorrect."
+msgstr "Das aktuelle Passwort ist nicht korrekt."
+
+msgid "Current period through %(end_date)s."
+msgstr "Aktueller Zeitraum bis %(end_date)s."
+
+msgid "Customize how fellow organists see your profile and VPO console setup."
+msgstr "Legen Sie fest, wie andere Organisten Ihr Profil und Ihren VPO-Spieltisch sehen."
+
+msgid "DMs"
+msgstr "DMs"
+
+msgid "Dates"
+msgstr "Lebensdaten"
+
+msgid "Death Year"
+msgstr "Todesjahr"
+
+msgid "Death year cannot be earlier than birth year."
+msgstr "Das Todesjahr darf nicht vor dem Geburtsjahr liegen."
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Delete Account"
+msgstr "Konto löschen"
+
+msgid "Delete Account (GDPR)"
+msgstr "Konto löschen (DSGVO)"
+
+msgid "Delete My Account (GDPR)"
+msgstr "Mein Konto löschen (DSGVO)"
+
+msgid "Delete Topic"
+msgstr "Thema löschen"
+
+msgid "Delete this post?"
+msgstr "Diesen Beitrag löschen?"
+
+msgid "Deleted"
+msgstr "Gelöscht"
+
+msgid "Deleted At"
+msgstr "Gelöscht am"
+
+msgid "Describe copyright, audio, or guideline issue…"
+msgstr "Beschreiben Sie das Urheberrechts-, Audio- oder Richtlinienproblem…"
+
+msgid "Describe the instrument history, acoustic space, stoplist highlights, and recording notes (Markdown supported)…"
+msgstr "Beschreiben Sie Geschichte des Instruments, Akustik des Raums, Besonderheiten der Disposition und Aufnahmehinweise (Markdown unterstützt)…"
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "Description & Program Notes (Markdown supported)"
+msgstr "Beschreibung & Programmnotizen (Markdown unterstützt)"
+
+msgid "Description (Markdown supported)"
+msgstr "Beschreibung (Markdown unterstützt)"
+
+msgid "Descriptions"
+msgstr "Beschreibungen"
+
+msgid "Detail stops, divisions, couplers, and swell expression…"
+msgstr "Register, Werke, Koppeln und Schweller beschreiben…"
+
+msgid "Details"
+msgstr "Details"
+
+msgid "Direct Messages"
+msgstr "Direktnachrichten"
+
+msgid "Direct message conversation with"
+msgstr "Direktnachrichten-Unterhaltung mit"
+
+msgid "Direct sponsorship provider links are currently being configured by the administrators. If you already arranged a manual or bank transfer sponsorship, an administrator can activate your supporter tier directly."
+msgstr "Direkte Links zu Förderanbietern werden derzeit von den Administratoren eingerichtet. Wenn Sie bereits eine manuelle Förderung oder eine Banküberweisung vereinbart haben, kann ein Administrator Ihre Unterstützer-Stufe direkt aktivieren."
+
+msgid "Direct-to-storage upload with lossless FLAC cold archival, Opus/AAC streaming, and EBU R128 loudness analysis (zero compression)."
+msgstr "Direkt-Upload in den Speicher mit verlustfreier FLAC-Kaltarchivierung, Opus/AAC-Streaming und EBU-R128-Lautheitsanalyse (ohne Dynamikkompression)."
+
+msgid "Directory"
+msgstr "Verzeichnis"
+
+msgid "Disable 2FA"
+msgstr "2FA deaktivieren"
+
+msgid "Disable Two-Factor Authentication"
+msgstr "Zwei-Faktor-Authentifizierung deaktivieren"
+
+msgid "Disconnect"
+msgstr "Trennen"
+
+msgid "Disconnected %(provider)s from your account."
+msgstr "%(provider)s wurde von Ihrem Konto getrennt."
+
+msgid "Discuss recordings, organ sample sets, VPO software, consoles, and repertoire."
+msgstr "Diskutieren Sie über Aufnahmen, Orgel-Samplesets, VPO-Software, Spieltische und Repertoire."
+
+msgid "Discussion (%(count)s)"
+msgstr "Diskussion (%(count)s)"
+
+msgid "Discussion Boards"
+msgstr "Forenbereiche"
+
+msgid "Discussion Thread"
+msgstr "Diskussionsthema"
+
+msgid "Discussion for %(name)s will appear here once the forum topic is active."
+msgstr "Die Diskussion zu %(name)s erscheint hier, sobald das Forenthema aktiv ist."
+
+msgid "Discussion started and comment posted."
+msgstr "Diskussion gestartet und Kommentar veröffentlicht."
+
+msgid "Discussion thread created."
+msgstr "Diskussionsthema erstellt."
+
+msgid "Discussion topic created."
+msgstr "Diskussionsthema erstellt."
+
+msgid "Dismiss"
+msgstr "Schließen"
+
+msgid "Display name of the supporter tier (e.g. Principal 8')."
+msgstr "Anzeigename der Unterstützer-Stufe (z. B. Principal 8')."
+
+msgid "Disposable or temporary email addresses are not permitted."
+msgstr "Wegwerf- oder temporäre E-Mail-Adressen sind nicht zulässig."
+
+msgid "Donate URL must be a valid http or https URL."
+msgstr "Die Spenden-URL muss eine gültige http- oder https-URL sein."
+
+msgid "Download Audio"
+msgstr "Audio herunterladen"
+
+msgid "Download MIDI"
+msgstr "MIDI herunterladen"
+
+msgid "Download audio"
+msgstr "Audio herunterladen"
+
+msgid "Downloadable"
+msgstr "Herunterladbar"
+
+msgid "Downloadable audio only"
+msgstr "Nur herunterladbare Aufnahmen"
+
+msgid "Drilldown"
+msgstr "Detailansicht"
+
+msgid "Dry"
+msgstr "Trocken"
+
+msgid "Duplicate Source Entry"
+msgstr "Doppelter Quelleintrag"
+
+msgid "Duplicates are skipped automatically"
+msgstr "Duplikate werden automatisch übersprungen"
+
+msgid "EBU R128 Integrated Loudness"
+msgstr "Integrierte Lautheit nach EBU R128"
+
+msgid "Each recovery code can be used once if you lose access to your authenticator app. These codes will not be shown again."
+msgstr "Jeder Wiederherstellungscode kann einmalig verwendet werden, falls Sie den Zugriff auf Ihre Authenticator-App verlieren. Diese Codes werden nicht erneut angezeigt."
+
+msgid "Edit"
+msgstr "Bearbeiten"
+
+msgid "Edit %(name)s"
+msgstr "%(name)s bearbeiten"
+
+msgid "Edit %(title)s"
+msgstr "%(title)s bearbeiten"
+
+msgid "Edit Profile"
+msgstr "Profil bearbeiten"
+
+msgid "Edit Profile & Privacy"
+msgstr "Profil & Datenschutz bearbeiten"
+
+msgid "Edit Recording Metadata"
+msgstr "Metadaten der Aufnahme bearbeiten"
+
+msgid "Edit Sample Set"
+msgstr "Sampleset bearbeiten"
+
+msgid "Email"
+msgstr "E-Mail"
+
+msgid "Email Address"
+msgstr "E-Mail-Adresse"
+
+msgid "Email Verification"
+msgstr "E-Mail-Verifizierung"
+
+msgid "Email verification is optional — you can start listening and uploading right away, and add 2FA or passkeys anytime in Security Settings."
+msgstr "Die E-Mail-Verifizierung ist optional — Sie können sofort zuhören und Aufnahmen hochladen sowie jederzeit 2FA oder Passkeys in den Sicherheitseinstellungen hinzufügen."
+
+msgid "Email verification never blocks signing in or uploading recordings, and helps protect your account when linking external OAuth providers."
+msgstr "Die E-Mail-Verifizierung blockiert weder die Anmeldung noch das Hochladen von Aufnahmen und schützt Ihr Konto beim Verknüpfen externer OAuth-Anbieter."
+
+msgid "Emerald"
+msgstr "Smaragdgrün"
+
+msgid "Enable safe auto-repair (reclaim stale jobs, fix counter/quota drift, expire overdue sponsorships, sanitize corrupt JSON, rebuild FTS5)"
+msgstr "Sichere automatische Reparatur aktivieren (verwaiste Aufträge zurückfordern, Zähler-/Kontingentabweichungen korrigieren, abgelaufene Förderungen beenden, beschädigtes JSON bereinigen, FTS5 neu aufbauen)"
+
+msgid "Enable two-factor authentication before regenerating recovery codes."
+msgstr "Aktivieren Sie die Zwei-Faktor-Authentifizierung, bevor Sie neue Wiederherstellungscodes generieren."
+
+msgid "Enabled"
+msgstr "Aktiviert"
+
+msgid "Enter 6-Digit Verification Code"
+msgstr "6-stelligen Bestätigungscode eingeben"
+
+msgid "Enter the 6-digit code from your authenticator app or an 8-character recovery code to finish signing in as @%(username)s."
+msgstr "Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App oder einen 8-stelligen Wiederherstellungscode ein, um die Anmeldung als @%(username)s abzuschließen."
+
+msgid "Enter the exact username of the musician you wish to message."
+msgstr "Geben Sie den exakten Benutzernamen des Musikers ein, dem Sie schreiben möchten."
+
+msgid "Enter your current password"
+msgstr "Geben Sie Ihr aktuelles Passwort ein"
+
+msgid "Enter your username or email address to enter the Concert Hall."
+msgstr "Geben Sie Ihren Benutzernamen oder Ihre E-Mail-Adresse ein, um den Konzertsaal zu betreten."
+
+msgid "Error"
+msgstr "Fehler"
+
+msgid "Event"
+msgstr "Ereignis"
+
+msgid "Every contribution goes directly toward transparent operating costs: uncompressed-dynamic-range Opus/AAC streaming, verified lossless FLAC cold-archive storage, encrypted off-site backups, and server hosting. No advertisements, no tracking, and no paywalls."
+msgstr "Jeder Beitrag fließt direkt in transparente Betriebskosten: Opus/AAC-Streaming ohne Dynamikkompression, verifizierte verlustfreie FLAC-Kaltarchivierung, verschlüsselte Off-Site-Backups und Server-Hosting. Keine Werbung, kein Tracking und keine Bezahlschranken."
+
+msgid "Existing Gallery Photos (%(count)s)"
+msgstr "Vorhandene Galeriefotos (%(count)s)"
+
+msgid "Existing recordings are never deleted or hidden if a sponsorship ends — your account simply returns gracefully to the standard base quota for new uploads."
+msgstr "Bestehende Aufnahmen werden niemals gelöscht oder ausgeblendet, wenn eine Förderung endet — Ihr Konto kehrt für neue Uploads einfach nahtlos zum regulären Basiskontingent zurück."
+
+msgid "Expiration"
+msgstr "Gültigkeitsdauer"
+
+msgid "Expired"
+msgstr "Abgelaufen"
+
+msgid "Expires"
+msgstr "Läuft ab"
+
+msgid "External Score URL (e.g. IMSLP)"
+msgstr "Externe Noten-URL (z. B. IMSLP)"
+
+msgid "External account connected successfully."
+msgstr "Externes Konto erfolgreich verknüpft."
+
+msgid "External links are automatically removed until you reach Trust Level 1."
+msgstr "Externe Links werden automatisch entfernt, bis Sie Vertrauensstufe 1 erreichen."
+
+msgid "External score link e.g. IMSLP"
+msgstr "Externer Notenlink, z. B. IMSLP"
+
+msgid "External sign-in was cancelled or denied by the provider."
+msgstr "Die externe Anmeldung wurde abgebrochen oder vom Anbieter abgelehnt."
+
+msgid "Extra storage quota in GiB granted while this tier is active."
+msgstr "Zusätzliches Speicherkontingent in GiB, das gewährt wird, solange diese Stufe aktiv ist."
+
+msgid "FLAC Archived"
+msgstr "FLAC archiviert"
+
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+msgid "Featured Organ Sample Sets"
+msgstr "Ausgewählte Orgel-Samplesets"
+
+msgid "Featured in Recitals"
+msgstr "Enthalten in Rezitalen"
+
+msgid "Filter"
+msgstr "Filtern"
+
+msgid "Filter by acoustics"
+msgstr "Nach Akustik filtern"
+
+msgid "Filter by compatible VPO software"
+msgstr "Nach kompatibler VPO-Software filtern"
+
+msgid "Filter by pricing"
+msgstr "Nach Preismodell filtern"
+
+msgid "Filter by producer"
+msgstr "Nach Hersteller filtern"
+
+msgid "Filter composers by letter"
+msgstr "Komponisten nach Buchstabe filtern"
+
+msgid "Filter topics"
+msgstr "Themen filtern"
+
+msgid "Filter topics in %(name)s…"
+msgstr "Themen in %(name)s filtern…"
+
+msgid "Find Recordings"
+msgstr "Aufnahmen finden"
+
+msgid "First Name"
+msgstr "Vorname"
+
+msgid "First name (optional)"
+msgstr "Vorname (optional)"
+
+msgid "Follow your browser or device prompt to register this passkey..."
+msgstr "Folgen Sie der Eingabeaufforderung Ihres Browsers oder Geräts, um diesen Passkey zu registrieren..."
+
+msgid "Follow your device prompt to sign in with a passkey..."
+msgstr "Folgen Sie der Eingabeaufforderung Ihres Geräts, um sich mit einem Passkey anzumelden..."
+
+msgid "Forbidden."
+msgstr "Zugriff verweigert."
+
+msgid "Forum"
+msgstr "Forum"
+
+msgid "Free"
+msgstr "Kostenlos"
+
+msgid "Free & Commercial"
+msgstr "Kostenlos & kommerziell"
+
+msgid "Free Sample Set"
+msgstr "Kostenloses Sampleset"
+
+msgid "Free Sample Sets Only"
+msgstr "Nur kostenlose Samplesets"
+
+msgid "Free-Form Tags"
+msgstr "Freie Schlagwörter"
+
+msgid "Free-Text Curation"
+msgstr "Freitext-Kuratierung"
+
+msgid "Free-Text Metadata Curation"
+msgstr "Freitext-Metadaten-Kuratierung"
+
+msgid "Generate Import Token"
+msgstr "Import-Token erstellen"
+
+msgid "Generate Personal Import Token"
+msgstr "Persönliches Import-Token erstellen"
+
+msgid "Gold"
+msgstr "Gold"
+
+msgid "Governance, moderation, and administrative activity trail."
+msgstr "Protokoll über Verwaltung, Moderation und administrative Vorgänge."
+
+msgid "Grace Period"
+msgstr "Kulanzfrist"
+
+msgid "Group multi-movement works or complete concert programs into a recital."
+msgstr "Fassen Sie mehrsätzige Werke oder vollständige Konzertprogramme zu einem Rezital zusammen."
+
+msgid "Guest listener"
+msgstr "Gasthörer"
+
+msgid "Has MIDI attachment"
+msgstr "Mit MIDI-Anhang"
+
+msgid "Heart"
+msgstr "Herz"
+
+msgid "High-fidelity Opus & AAC streaming with uncompressed dynamic range, linear EBU R128 ReplayGain, verified lossless FLAC archival, and a community of organists."
+msgstr "Hochauflösendes Opus- & AAC-Streaming mit unkomprimierter Dynamik, linearem EBU-R128-ReplayGain, verifizierter verlustfreier FLAC-Archivierung und einer Gemeinschaft von Organisten."
+
+msgid "I Own This Organ (%(count)s)"
+msgstr "Ich besitze diese Orgel (%(count)s)"
+
+msgid "I confirm that this is my own performance (or I have explicit permission to publish it) and that it does not infringe any copyright or sample-set EULA."
+msgstr "Ich bestätige, dass dies meine eigene Einspielung ist (oder mir eine ausdrückliche Genehmigung zur Veröffentlichung vorliegt) und keine Urheberrechte oder Sampleset-Lizenzbedingungen verletzt werden."
+
+msgid "I confirm this merge and understand the duplicate sample set will be soft-deleted."
+msgstr "Ich bestätige diese Zusammenführung und nehme zur Kenntnis, dass das doppelte Sampleset vorläufig gelöscht wird."
+
+msgid "IP"
+msgstr "IP"
+
+msgid "If composer is not listed above"
+msgstr "Falls der Komponist oben nicht aufgeführt ist"
+
+msgid "If not in catalog above, or Improvisation"
+msgstr "Falls nicht oben im Katalog, oder Improvisation"
+
+msgid "Immutable Audit Log"
+msgstr "Unveränderliches Audit-Protokoll"
+
+msgid "Import Batch"
+msgstr "Import-Stapel"
+
+msgid "Import Batches"
+msgstr "Import-Stapel"
+
+msgid "Import Token"
+msgstr "Import-Token"
+
+msgid "Import Tokens"
+msgstr "Import-Tokens"
+
+msgid "Import from Contrebombarde"
+msgstr "Von Contrebombarde importieren"
+
+msgid "Import token '%(name)s' has been revoked."
+msgstr "Das Import-Token „%(name)s“ wurde widerrufen."
+
+msgid "Import token '%(name)s' was already revoked."
+msgstr "Das Import-Token „%(name)s“ wurde bereits widerrufen."
+
+msgid "Important dates"
+msgstr "Wichtige Daten"
+
+msgid "Imported Recordings"
+msgstr "Importierte Aufnahmen"
+
+msgid "Imported recordings preserve their original publication dates, are transcoded in the background queue, and avoid flooding the forum with duplicate discussion threads."
+msgstr "Importierte Aufnahmen behalten ihr ursprüngliches Veröffentlichungsdatum, werden im Hintergrund transkodiert und vermeiden es, das Forum mit doppelten Diskussionsthemen zu überfluten."
+
+msgid "Includes +%(bonus)s non-profit supporter bonus storage."
+msgstr "Enthält +%(bonus)s gemeinnützigen Unterstützer-Bonus-Speicherplatz."
+
+msgid "Insightful"
+msgstr "Aufschlussreich"
+
+msgid "Inspect"
+msgstr "Untersuchen"
+
+msgid "Inspect distinct free-text values across active recordings, promote them into canonical catalog dropdowns, or merge typos and duplicates into existing entries."
+msgstr "Prüfen Sie unterschiedliche Freitextwerte aktiver Aufnahmen, übernehmen Sie sie in kanonische Katalog-Auswahllisten oder führen Sie Tippfehler und Duplikate mit bestehenden Einträgen zusammen."
+
+msgid "Install and open the Contrebombarde Migration browser extension in Chrome, Edge, or Firefox."
+msgstr "Installieren und öffnen Sie die Browser-Erweiterung „Contrebombarde Migration“ in Chrome, Edge oder Firefox."
+
+msgid "Instrument Specifications"
+msgstr "Instrumentendaten"
+
+msgid "Interface Language"
+msgstr "Sprache der Benutzeroberfläche"
+
+msgid "Invalid 6-digit verification code. Please check your authenticator app and try again."
+msgstr "Ungültiger 6-stelliger Bestätigungscode. Bitte prüfen Sie Ihre Authenticator-App und versuchen Sie es erneut."
+
+msgid "Invalid JSON payload."
+msgstr "Ungültige JSON-Daten."
+
+msgid "Invalid MIDI file: missing standard MThd header."
+msgstr "Ungültige MIDI-Datei: Standard-MThd-Header fehlt."
+
+msgid "Invalid authenticator or recovery code. Please try again."
+msgstr "Ungültiger Authenticator- oder Wiederherstellungscode. Bitte versuchen Sie es erneut."
+
+msgid "Invalid moderation action."
+msgstr "Ungültige Moderationsaktion."
+
+msgid "Invalid or missing object_key."
+msgstr "Ungültiger oder fehlender object_key."
+
+msgid "Invalid photo identifier."
+msgstr "Ungültige Foto-Kennung."
+
+msgid "Invalid report target."
+msgstr "Ungültiges Meldeziel."
+
+msgid "Invalid username/email or password."
+msgstr "Ungültiger Benutzername, ungültige E-Mail-Adresse oder falsches Passwort."
+
+msgid "Invalidates all previous recovery codes and creates 10 fresh single-use codes."
+msgstr "Macht alle bisherigen Wiederherstellungscodes ungültig und erstellt 10 neue Einmalcodes."
+
+msgid "Is Free"
+msgstr "Kostenlos"
+
+msgid "Issues"
+msgstr "Probleme"
+
+msgid "Issues / Repaired"
+msgstr "Probleme / Behoben"
+
+msgid "Issues found: %(found)s &middot; Issues repaired: %(repaired)s"
+msgstr "Gefundene Probleme: %(found)s &middot; Behobene Probleme: %(repaired)s"
+
+msgid "Item"
+msgstr "Eintrag"
+
+msgid "Item rejected, but no target account could be found to nuke."
+msgstr "Eintrag abgelehnt, es konnte jedoch kein Zielkonto für die Spam-Bereinigung gefunden werden."
+
+msgid "JPG, PNG, or WebP up to 10 MB."
+msgstr "JPG, PNG oder WebP bis zu 10 MB."
+
+msgid "Join the Concert Hall"
+msgstr "Dem Konzertsaal beitreten"
+
+msgid "Join the Virtual Pipe Organ community to reply to this discussion."
+msgstr "Treten Sie der Virtual Pipe Organ-Community bei, um auf diese Diskussion zu antworten."
+
+msgid "Joined %(joined_date)s"
+msgstr "Mitglied seit %(joined_date)s"
+
+msgid "Keyword"
+msgstr "Suchbegriff"
+
+msgid "Label"
+msgstr "Bezeichnung"
+
+msgid "Last 30 Days"
+msgstr "Letzte 30 Tage"
+
+msgid "Last Activity"
+msgstr "Letzte Aktivität"
+
+msgid "Last Name"
+msgstr "Nachname"
+
+msgid "Last Used"
+msgstr "Zuletzt verwendet"
+
+msgid "Last name (optional)"
+msgstr "Nachname (optional)"
+
+msgid "Last used %(used)s"
+msgstr "Zuletzt verwendet am %(used)s"
+
+msgid "Latest Active Discussions"
+msgstr "Neueste aktive Diskussionen"
+
+msgid "Latest Concert Hall Recordings"
+msgstr "Neueste Konzertsaal-Aufnahmen"
+
+msgid "Latest Releases"
+msgstr "Neueste Veröffentlichungen"
+
+msgid "Leave blank to auto-derive \"Last, First\"."
+msgstr "Leer lassen, um automatisch „Nachname, Vorname“ abzuleiten."
+
+msgid "Leave blank to derive automatically"
+msgstr "Leer lassen zur automatischen Ableitung"
+
+msgid "Leave this field blank"
+msgstr "Dieses Feld leer lassen"
+
+msgid "License"
+msgstr "Lizenz"
+
+msgid "Licensing"
+msgstr "Lizenzierung"
+
+msgid "Linear ReplayGain (-18 LUFS target, preserves full organ dynamic range)"
+msgstr "Lineares ReplayGain (Zielwert −18 LUFS, bewahrt die volle Orgeldynamik)"
+
+msgid "Linked Recording"
+msgstr "Verknüpfte Aufnahme"
+
+msgid "Linked Recordings"
+msgstr "Verknüpfte Aufnahmen"
+
+msgid "Linked Sample Set"
+msgstr "Verknüpftes Sampleset"
+
+msgid "Linked to existing canonical entry \"%(name)s\" and updated %(count)d recording(s)."
+msgstr "Mit dem bestehenden kanonischen Eintrag „%(name)s“ verknüpft und %(count)d Aufnahme(n) aktualisiert."
+
+msgid "Listen in Concert Hall"
+msgstr "Im Konzertsaal anhören"
+
+msgid "Listen to Virtual Pipe Organs from Around the World"
+msgstr "Virtuelle Pfeifenorgeln aus aller Welt hören"
+
+msgid "Listening & Engagement Timeline"
+msgstr "Zeitverlauf von Wiedergaben & Interaktionen"
+
+msgid "Listening Playlists"
+msgstr "Wiedergabelisten"
+
+msgid "Listening activity, reactions, comments, and catalog usage across the entire platform."
+msgstr "Höraktivität, Reaktionen, Kommentare und Katalognutzung auf der gesamten Plattform."
+
+msgid "Listening plays, curated reactions, and discussion activity across your uploaded recordings."
+msgstr "Wiedergaben, kuratierte Reaktionen und Diskussionsaktivität für Ihre hochgeladenen Aufnahmen."
+
+msgid "Liturgical Season"
+msgstr "Liturgische Zeit"
+
+msgid "Liturgical Season (Free-Text)"
+msgstr "Liturgische Zeit (Freitext)"
+
+msgid "Liturgical Seasons"
+msgstr "Liturgische Zeiten"
+
+msgid "Liturgical season"
+msgstr "Liturgische Zeit"
+
+msgid "Liturgical season (free-text)"
+msgstr "Liturgische Zeit (Freitext)"
+
+msgid "Live Performance"
+msgstr "Live-Einspielung"
+
+msgid "Live performance"
+msgstr "Live-Einspielung"
+
+msgid "Live played vs. MIDI-rendered"
+msgstr "Live eingespielt vs. MIDI-gerendert"
+
+msgid "Location"
+msgstr "Ort"
+
+msgid "Lock"
+msgstr "Sperren"
+
+msgid "Locked"
+msgstr "Gesperrt"
+
+msgid "Log in"
+msgstr "Anmelden"
+
+msgid "Log in to Add Composer"
+msgstr "Zum Hinzufügen eines Komponisten anmelden"
+
+msgid "Log in to Post"
+msgstr "Zum Schreiben anmelden"
+
+msgid "Log out"
+msgstr "Abmelden"
+
+msgid "Longest First"
+msgstr "Längste zuerst"
+
+msgid "Lossless WAV/FLAC/AIFF recommended for verified FLAC cold archival. Accepted: %(extensions)s (up to %(max_mb)s MB)."
+msgstr "Verlustfreies WAV/FLAC/AIFF wird für die verifizierte FLAC-Kaltarchivierung empfohlen. Akzeptiert: %(extensions)s (bis zu %(max_mb)s MB)."
+
+msgid "MIDI Performance (.mid, optional)"
+msgstr "MIDI-Einspielung (.mid, optional)"
+
+msgid "MIDI attachment must be a .mid or .midi file."
+msgstr "Der MIDI-Anhang muss eine .mid- oder .midi-Datei sein."
+
+msgid "MIDI file must be 5 MB or smaller."
+msgstr "Die MIDI-Datei darf höchstens 5 MB groß sein."
+
+msgid "MIDI performance attached"
+msgstr "MIDI-Einspielung angehängt"
+
+msgid "MIDI-Rendered"
+msgstr "MIDI-gerendert"
+
+msgid "Maintenance"
+msgstr "Wartung"
+
+msgid "Make this playlist visible to the public"
+msgstr "Diese Wiedergabeliste öffentlich sichtbar machen"
+
+msgid "Make this recital visible to the public"
+msgstr "Dieses Rezital öffentlich sichtbar machen"
+
+msgid "Manage email verification, two-factor authentication (TOTP), passkeys, and connected sign-in providers."
+msgstr "Verwalten Sie E-Mail-Verifizierung, Zwei-Faktor-Authentifizierung (TOTP), Passkeys und verknüpfte Anmeldeanbieter."
+
+msgid "Manual"
+msgstr "Manuell"
+
+msgid "Manual Setup Key:"
+msgstr "Manueller Einrichtungsschlüssel:"
+
+msgid "Manuals"
+msgstr "Manuale"
+
+msgid "Mark all as read (%(count)s)"
+msgstr "Alle als gelesen markieren (%(count)s)"
+
+msgid "Mark read"
+msgstr "Als gelesen markieren"
+
+msgid "Markdown formatting is sanitized and rendered automatically."
+msgstr "Markdown-Formatierung wird automatisch bereinigt und dargestellt."
+
+msgid "Markdown supported (headings, lists, tables, links)."
+msgstr "Markdown unterstützt (Überschriften, Listen, Tabellen, Links)."
+
+msgid "Marked \"%(name)s\" as owned on your profile."
+msgstr "„%(name)s“ wurde in Ihrem Profil als im Besitz markiert."
+
+msgid "Marked as owned"
+msgstr "Als im Besitz markiert"
+
+msgid "Matches existing: %(match_name)s"
+msgstr "Entspricht bestehendem Eintrag: %(match_name)s"
+
+msgid "Max (sec)"
+msgstr "Max. (Sek.)"
+
+msgid "Max file size:"
+msgstr "Max. Dateigröße:"
+
+msgid "Member"
+msgstr "Mitglied"
+
+msgid "Merge %(name)s into the selected target and soft-delete this duplicate?"
+msgstr "%(name)s in das ausgewählte Ziel überführen und dieses Duplikat vorläufig löschen?"
+
+msgid "Merge & Replace"
+msgstr "Zusammenführen & Ersetzen"
+
+msgid "Merge & Soft-Delete Duplicate"
+msgstr "Zusammenführen & Duplikat vorläufig löschen"
+
+msgid "Merge / Rename into Tag"
+msgstr "In Schlagwort zusammenführen / umbenennen"
+
+msgid "Merge Duplicate"
+msgstr "Duplikat zusammenführen"
+
+msgid "Merge Duplicate Sample Set"
+msgstr "Doppeltes Sampleset zusammenführen"
+
+msgid "Merge Duplicate: %(name)s"
+msgstr "Duplikat zusammenführen: %(name)s"
+
+msgid "Merge into Existing Entry"
+msgstr "In bestehenden Eintrag überführen"
+
+msgid "Merged \"%(source)s\" into \"%(target)s\" across %(count)d recording(s)."
+msgstr "„%(source)s“ wurde in %(count)d Aufnahme(n) in „%(target)s“ überführt."
+
+msgid "Merged \"%(source_name)s\" into \"%(target_name)s\". Moved %(recordings_moved)d recording(s), %(photos_moved)d photo(s), %(owners_added)d new owner(s), and %(reactions_moved)d reaction(s)."
+msgstr "„%(source_name)s“ wurde in „%(target_name)s“ überführt. Übertragen: %(recordings_moved)d Aufnahme(n), %(photos_moved)d Foto(s), %(owners_added)d neue(r) Besitzer und %(reactions_moved)d Reaktion(en)."
+
+msgid "Merged tag \"%(source)s\" into \"%(target)s\" across %(count)d recording(s)."
+msgstr "Schlagwort „%(source)s“ wurde in %(count)d Aufnahme(n) in „%(target)s“ überführt."
+
+msgid "Message"
+msgstr "Nachricht"
+
+msgid "Message (Markdown supported)"
+msgstr "Nachricht (Markdown unterstützt)"
+
+msgid "Message sent to %(username)s."
+msgstr "Nachricht an %(username)s gesendet."
+
+msgid "Migrate your musician profile, owned sample sets, and recordings using a short-lived Personal Import Token."
+msgstr "Migrieren Sie Ihr Musikerprofil, Ihre eigenen Samplesets und Ihre Aufnahmen mithilfe eines kurzlebigen persönlichen Import-Tokens."
+
+msgid "Migration methods"
+msgstr "Migrationsmethoden"
+
+msgid "Min (sec)"
+msgstr "Min. (Sek.)"
+
+msgid "Minimum monthly contribution in minor currency units (e.g. 500 = 5.00 EUR)."
+msgstr "Monatlicher Mindestbeitrag in der kleinsten Währungseinheit (z. B. 500 = 5,00 EUR)."
+
+msgid "Mod"
+msgstr "Mod"
+
+msgid "Moderation Queue"
+msgstr "Moderationswarteschlange"
+
+msgid "Moderator Approval Enabled:"
+msgstr "Moderationsfreigabe aktiviert:"
+
+msgid "Moderator controls"
+msgstr "Moderationswerkzeuge"
+
+msgid "Moderator or administrator access is required."
+msgstr "Moderations- oder Administratorrechte sind erforderlich."
+
+msgid "Moderator privileges are required."
+msgstr "Moderationsrechte sind erforderlich."
+
+msgid "Most Discussed"
+msgstr "Meistdiskutiert"
+
+msgid "Most Played"
+msgstr "Meistgespielt"
+
+msgid "Most Reacted"
+msgstr "Meiste Reaktionen"
+
+msgid "Movement Label (optional)"
+msgstr "Satzbezeichnung (optional)"
+
+msgid "Movement removed from recital."
+msgstr "Satz aus dem Rezital entfernt."
+
+msgid "Musician Profile"
+msgstr "Musikerprofil"
+
+msgid "Must match SPONSORSHIP_WEBHOOK_SECRET_<UPPERCASE_ALPHANUMERIC_UNDERSCORE>."
+msgstr "Muss dem Muster SPONSORSHIP_WEBHOOK_SECRET_<UPPERCASE_ALPHANUMERIC_UNDERSCORE> entsprechen."
+
+msgid "My Maintained Sets"
+msgstr "Meine betreuten Samplesets"
+
+msgid "My Music"
+msgstr "Meine Musik"
+
+msgid "My Music Statistics"
+msgstr "Statistiken meiner Musik"
+
+msgid "My Playlists"
+msgstr "Meine Wiedergabelisten"
+
+msgid "My Recordings"
+msgstr "Meine Aufnahmen"
+
+msgid "My Recordings Breakdown"
+msgstr "Aufschlüsselung meiner Aufnahmen"
+
+msgid "My Sample Sets"
+msgstr "Meine Samplesets"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Name of the environment variable holding the webhook signing secret, e.g. SPONSORSHIP_WEBHOOK_SECRET_OPENCOLLECTIVE. Never store secrets in the database."
+msgstr "Name der Umgebungsvariable, die das Webhook-Signiergeheimnis enthält, z. B. SPONSORSHIP_WEBHOOK_SECRET_OPENCOLLECTIVE. Speichern Sie Geheimnisse niemals in der Datenbank."
+
+msgid "Nationality"
+msgstr "Nationalität"
+
+msgid "Never"
+msgstr "Nie"
+
+msgid "New (Period)"
+msgstr "Neu (Zeitraum)"
+
+msgid "New Direct Message"
+msgstr "Neue Direktnachricht"
+
+msgid "New Member Notice (TL0):"
+msgstr "Hinweis für neue Mitglieder (Vertrauensstufe 0):"
+
+msgid "New Playlist"
+msgstr "Neue Wiedergabeliste"
+
+msgid "New Recital"
+msgstr "Neues Rezital"
+
+msgid "New Recording"
+msgstr "Neue Aufnahme"
+
+msgid "New Recordings"
+msgstr "Neue Aufnahmen"
+
+msgid "New Recovery Codes"
+msgstr "Neue Wiederherstellungscodes"
+
+msgid "New Topic"
+msgstr "Neues Thema"
+
+msgid "New account registrations are currently closed."
+msgstr "Neuregistrierungen von Konten sind derzeit geschlossen."
+
+msgid "New account sign-ups are temporarily paused by the site administrators. Please check back later."
+msgstr "Neuregistrierungen wurden von der Administration vorübergehend pausiert. Bitte schauen Sie später wieder vorbei."
+
+msgid "New accounts (TL0) cannot include external links until promoted to Trust Level 1."
+msgstr "Neue Konten (Vertrauensstufe 0) können keine externen Links einfügen, bis sie Vertrauensstufe 1 erreichen."
+
+msgid "New accounts (TL0) have their first upload briefly reviewed by a moderator before appearing publicly."
+msgstr "Bei neuen Konten (Vertrauensstufe 0) wird der erste Upload vor der Veröffentlichung kurz von der Moderation geprüft."
+
+msgid "New accounts are reviewed by a moderator before sign-in is activated."
+msgstr "Neue Konten werden von der Moderation geprüft, bevor die Anmeldung freigeschaltet wird."
+
+msgid "New recovery codes have been generated. Your previous codes are no longer valid."
+msgstr "Neue Wiederherstellungscodes wurden generiert. Ihre bisherigen Codes sind nicht mehr gültig."
+
+msgid "Newest First"
+msgstr "Neueste zuerst"
+
+msgid "Newly created Personal Import Token"
+msgstr "Neu erstelltes persönliches Import-Token"
+
+msgid "Next"
+msgstr "Weiter"
+
+msgid "No VPO software entries configured yet."
+msgstr "Es wurde noch keine VPO-Software konfiguriert."
+
+msgid "No activity recorded during the selected time range."
+msgstr "Im ausgewählten Zeitraum wurde keine Aktivität erfasst."
+
+msgid "No audit log entries found."
+msgstr "Keine Einträge im Audit-Protokoll gefunden."
+
+msgid "No biography added yet."
+msgstr "Noch keine Biografie hinterlegt."
+
+msgid "No comments yet. Be the first to share your thoughts!"
+msgstr "Noch keine Kommentare. Teilen Sie als Erster Ihre Eindrücke!"
+
+msgid "No comments yet. Start the discussion for this recording below."
+msgstr "Noch keine Kommentare. Starten Sie unten die Diskussion zu dieser Aufnahme."
+
+msgid "No composers found"
+msgstr "Keine Komponisten gefunden"
+
+msgid "No consistency check runs recorded yet."
+msgstr "Noch keine Konsistenzprüfungen aufgezeichnet."
+
+msgid "No conversations yet"
+msgstr "Noch keine Unterhaltungen"
+
+msgid "No description has been written for this sample set yet."
+msgstr "Für dieses Sampleset wurde noch keine Beschreibung verfasst."
+
+msgid "No detailed check entries recorded for this run."
+msgstr "Für diesen Durchlauf wurden keine detaillierten Prüfeinträge aufgezeichnet."
+
+msgid "No discussion activity for this window yet."
+msgstr "Noch keine Diskussionsaktivität in diesem Zeitraum."
+
+msgid "No discussions yet. Start the first conversation!"
+msgstr "Noch keine Diskussionen. Starten Sie das erste Thema!"
+
+msgid "No entries match your search. You can add a missing composer to the catalog."
+msgstr "Keine Einträge passen zu Ihrer Suche. Sie können einen fehlenden Komponisten dem Katalog hinzufügen."
+
+msgid "No external OAuth providers are currently enabled on this server."
+msgstr "Auf diesem Server sind derzeit keine externen OAuth-Anbieter aktiviert."
+
+msgid "No external sign-in accounts connected."
+msgstr "Keine externen Anmeldekonten verknüpft."
+
+msgid "No forum categories have been created yet."
+msgstr "Es wurden noch keine Forenkategorien angelegt."
+
+msgid "No forum topics yet. Discussions start automatically when recordings are published."
+msgstr "Noch keine Forenthemen. Diskussionen entstehen automatisch, sobald Aufnahmen veröffentlicht werden."
+
+msgid "No matching recordings"
+msgstr "Keine passenden Aufnahmen"
+
+msgid "No messages exchanged with @%(username)s yet."
+msgstr "Noch keine Nachrichten mit @%(username)s ausgetauscht."
+
+msgid "No movements have been added to this recital yet."
+msgstr "Diesem Rezital wurden noch keine Sätze hinzugefügt."
+
+msgid "No musician found with username \"%(username)s\"."
+msgstr "Kein Musiker mit dem Benutzernamen „%(username)s“ gefunden."
+
+msgid "No musicians have marked this sample set as owned yet."
+msgstr "Noch kein Musiker hat dieses Sampleset als im Besitz markiert."
+
+msgid "No notifications yet"
+msgstr "Noch keine Benachrichtigungen"
+
+msgid "No owned sample sets listed."
+msgstr "Keine eigenen Samplesets aufgeführt."
+
+msgid "No passkeys registered yet."
+msgstr "Noch keine Passkeys registriert."
+
+msgid "No play activity recorded for this window yet."
+msgstr "Noch keine Wiedergaben in diesem Zeitraum erfasst."
+
+msgid "No public playlists yet"
+msgstr "Noch keine öffentlichen Wiedergabelisten"
+
+msgid "No public playlists yet."
+msgstr "Noch keine öffentlichen Wiedergabelisten."
+
+msgid "No published recordings have been tagged with this organ yet."
+msgstr "Dieser Orgel wurden noch keine veröffentlichten Aufnahmen zugeordnet."
+
+msgid "No published recordings yet."
+msgstr "Noch keine veröffentlichten Aufnahmen."
+
+msgid "No reactions recorded for this window yet."
+msgstr "Noch keine Reaktionen in diesem Zeitraum erfasst."
+
+msgid "No recitals published yet"
+msgstr "Noch keine Rezitale veröffentlicht"
+
+msgid "No recordings found for this view yet."
+msgstr "Für diese Ansicht wurden noch keine Aufnahmen gefunden."
+
+msgid "No sample sets are currently linked to your account."
+msgstr "Derzeit sind keine Samplesets mit Ihrem Konto verknüpft."
+
+msgid "No sample sets cataloged yet."
+msgstr "Noch keine Samplesets katalogisiert."
+
+msgid "No sample sets match your criteria"
+msgstr "Keine Samplesets entsprechen Ihren Kriterien"
+
+msgid "No specific sample set linked."
+msgstr "Kein bestimmtes Sampleset verknüpft."
+
+msgid "No topics in %(name)s yet."
+msgstr "Noch keine Themen in %(name)s."
+
+msgid "No topics matched \"%(q)s\" in this board."
+msgstr "Keine Themen zu „%(q)s“ in diesem Forenbereich gefunden."
+
+msgid "No virtual pipe organ console setup listed yet."
+msgstr "Noch kein Spieltisch einer virtuellen Pfeifenorgel angegeben."
+
+msgid "Non-profit supporter — %(tier_name)s"
+msgstr "Gemeinnütziger Unterstützer — %(tier_name)s"
+
+msgid "Not Enabled"
+msgstr "Nicht aktiviert"
+
+msgid "Notes"
+msgstr "Notizen"
+
+msgid "Notes & Metadata"
+msgstr "Notizen & Metadaten"
+
+msgid "Notice"
+msgstr "Hinweis"
+
+msgid "Notifications"
+msgstr "Benachrichtigungen"
+
+msgid "Notifications pagination"
+msgstr "Seitennavigation Benachrichtigungen"
+
+msgid "Number of manuals must be between 1 and 10."
+msgstr "Die Anzahl der Manuale muss zwischen 1 und 10 liegen."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Official Page"
+msgstr "Offizielle Seite"
+
+msgid "Official URL"
+msgstr "Offizielle URL"
+
+msgid "Only Curators and Administrators can merge duplicate sample sets."
+msgstr "Nur Kuratoren und Administratoren können doppelte Samplesets zusammenführen."
+
+msgid "Only Moderators and Site Administrators can curate free-text metadata."
+msgstr "Nur Moderatoren und Website-Administratoren können Freitext-Metadaten kuratieren."
+
+msgid "Only Sample Owners / Producers and Catalog Curators can add sample sets."
+msgstr "Nur Sampleset-Inhaber / Hersteller und Katalog-Kuratoren können Samplesets hinzufügen."
+
+msgid "Only Trust Level 1+ members can report content."
+msgstr "Nur Mitglieder ab Vertrauensstufe 1 können Inhalte melden."
+
+msgid "Only a superuser or site administrator may restore staff or moderator accounts."
+msgstr "Nur ein Superuser oder Website-Administrator darf Mitarbeiter- oder Moderatorenkonten wiederherstellen."
+
+msgid "Only the recital curator or a moderator may edit movements."
+msgstr "Nur der Kurator des Rezitals oder ein Moderator darf Sätze bearbeiten."
+
+msgid "Open"
+msgstr "Öffnen"
+
+msgid "Open Recording Page"
+msgstr "Aufnahmeseite öffnen"
+
+msgid "Open Sample Set Page"
+msgstr "Sampleset-Seite öffnen"
+
+msgid "Open Thread"
+msgstr "Thema öffnen"
+
+msgid "Open in Forum"
+msgstr "Im Forum öffnen"
+
+msgid "Optional JPEG, PNG, or WebP photo (max 8 MB)."
+msgstr "Optionales JPEG-, PNG- oder WebP-Foto (max. 8 MB)."
+
+msgid "Optional custom period or genre"
+msgstr "Optionale eigene Epoche oder Gattung"
+
+msgid "Optional feast day or occasion"
+msgstr "Optionaler Festtag oder Anlass"
+
+msgid "Optional moderation note (recorded in audit log)…"
+msgstr "Optionale Moderationsnotiz (wird im Audit-Protokoll gespeichert)…"
+
+msgid "Optional subject line"
+msgstr "Optionaler Betreff"
+
+msgid "Options"
+msgstr "Optionen"
+
+msgid "Or Current 2FA Code"
+msgstr "Oder aktueller 2FA-Code"
+
+msgid "Organ & Sample Sets"
+msgstr "Orgel & Samplesets"
+
+msgid "Organ / Sample Set"
+msgstr "Orgel / Sampleset"
+
+msgid "Organ Builder"
+msgstr "Orgelbauer"
+
+msgid "Organ Loft Restricted"
+msgstr "Zugang zur Orgelempore eingeschränkt"
+
+msgid "Organ Photo Gallery"
+msgstr "Orgel-Fotogalerie"
+
+msgid "Organ Sample Set"
+msgstr "Orgel-Sampleset"
+
+msgid "Organ: %(organ)s"
+msgstr "Orgel: %(organ)s"
+
+msgid "Organist"
+msgstr "Organist"
+
+msgid "Organist (Username)"
+msgstr "Organist (Benutzername)"
+
+msgid "Organists Owning"
+msgstr "Besitzende Organisten"
+
+msgid "Organists Who Own This Set"
+msgstr "Organisten, die dieses Sampleset besitzen"
+
+msgid "Owned Sample Sets"
+msgstr "Eigene Samplesets"
+
+msgid "Owners"
+msgstr "Besitzer"
+
+msgid "Page %(current)s of %(total)s"
+msgstr "Seite %(current)s von %(total)s"
+
+msgid "Page %(page_num)s of %(total_pages)s"
+msgstr "Seite %(page_num)s von %(total_pages)s"
+
+msgid "Page Not Found"
+msgstr "Seite nicht gefunden"
+
+msgid "Pagination"
+msgstr "Seitennavigation"
+
+msgid "Passkey"
+msgstr "Passkey"
+
+msgid "Passkey '%(name)s' has been removed."
+msgstr "Passkey „%(name)s“ wurde entfernt."
+
+msgid "Passkey Name"
+msgstr "Passkey-Name"
+
+msgid "Passkey registration session expired. Please try again."
+msgstr "Die Sitzung zur Passkey-Registrierung ist abgelaufen. Bitte versuchen Sie es erneut."
+
+msgid "Passkey registration was cancelled or timed out."
+msgstr "Die Passkey-Registrierung wurde abgebrochen oder hat das Zeitlimit überschritten."
+
+msgid "Passkey sign-in session expired. Please try again."
+msgstr "Die Sitzung zur Passkey-Anmeldung ist abgelaufen. Bitte versuchen Sie es erneut."
+
+msgid "Passkey sign-in was cancelled or timed out."
+msgstr "Die Passkey-Anmeldung wurde abgebrochen oder hat das Zeitlimit überschritten."
+
+msgid "Passkey verification failed. Please try again."
+msgstr "Die Passkey-Verifizierung ist fehlgeschlagen. Bitte versuchen Sie es erneut."
+
+msgid "Passkeys (WebAuthn / FIDO2)"
+msgstr "Passkeys (WebAuthn / FIDO2)"
+
+msgid "Passkeys are not supported in this browser."
+msgstr "Passkeys werden in diesem Browser nicht unterstützt."
+
+msgid "Password"
+msgstr "Passwort"
+
+msgid "Passwords do not match."
+msgstr "Die Passwörter stimmen nicht überein."
+
+msgid "Paste the Server URL below and your newly generated Personal Import Token into the extension."
+msgstr "Fügen Sie die untenstehende Server-URL und Ihr neu erstelltes persönliches Import-Token in die Erweiterung ein."
+
+msgid "Pedal Keys"
+msgstr "Pedaltasten"
+
+msgid "Pedalboard key count must be between 1 and 64."
+msgstr "Die Anzahl der Pedaltasten muss zwischen 1 und 64 liegen."
+
+msgid "Pending"
+msgstr "Ausstehend"
+
+msgid "Pending Moderation"
+msgstr "Wartet auf Moderation"
+
+msgid "Pending Moderator Review:"
+msgstr "Wartet auf Prüfung durch die Moderation:"
+
+msgid "Pending Review"
+msgstr "Wartet auf Prüfung"
+
+msgid "Performance Video"
+msgstr "Einspielungsvideo"
+
+msgid "Performed by"
+msgstr "Gespielt von"
+
+msgid "Performed by %(uploader)s"
+msgstr "Gespielt von %(uploader)s"
+
+msgid "Period"
+msgstr "Epoche"
+
+msgid "Period / Genre"
+msgstr "Epoche / Gattung"
+
+msgid "Period / Genre (Free-Text)"
+msgstr "Epoche / Gattung (Freitext)"
+
+msgid "Period / Style"
+msgstr "Epoche / Stil"
+
+msgid "Period / genre"
+msgstr "Epoche / Gattung"
+
+msgid "Period / genre (free-text)"
+msgstr "Epoche / Gattung (Freitext)"
+
+msgid "Periods & Styles"
+msgstr "Epochen & Stile"
+
+msgid "Permanent Account Deletion (GDPR)"
+msgstr "Dauerhafte Kontolöschung (DSGVO)"
+
+msgid "Permanently Delete My Account"
+msgstr "Mein Konto dauerhaft löschen"
+
+msgid "Permissions"
+msgstr "Berechtigungen"
+
+msgid "Personal Import Token created. Copy it now — for security it will not be shown again."
+msgstr "Persönliches Import-Token erstellt. Kopieren Sie es jetzt — aus Sicherheitsgründen wird es nicht erneut angezeigt."
+
+msgid "Photo Caption"
+msgstr "Bildunterschrift"
+
+msgid "Photo removed from gallery."
+msgstr "Foto aus der Galerie entfernt."
+
+msgid "Pin"
+msgstr "Anheften"
+
+msgid "Pinned"
+msgstr "Angeheftet"
+
+msgid "Platform Listening & Engagement Timeline"
+msgstr "Plattform-Zeitverlauf von Wiedergaben & Interaktionen"
+
+msgid "Platform-Wide Concert Hall Statistics"
+msgstr "Plattformweite Konzertsaal-Statistiken"
+
+msgid "Platform-Wide Statistics"
+msgstr "Plattformweite Statistiken"
+
+msgid "Platform-Wide Stats"
+msgstr "Plattform-Statistiken"
+
+msgid "Platform-wide usage statistics require Statistics Viewer, Moderator, or Admin access."
+msgstr "Für plattformweite Nutzungsstatistiken ist ein Zugang als Statistik-Betrachter, Moderator oder Admin erforderlich."
+
+msgid "Play"
+msgstr "Wiedergabe"
+
+msgid "Play %(title)s"
+msgstr "%(title)s abspielen"
+
+msgid "Play in Concert Hall Player"
+msgstr "Im Konzertsaal-Player abspielen"
+
+msgid "Play or pause"
+msgstr "Wiedergabe starten oder pausieren"
+
+msgid "Played by %(name)s"
+msgstr "Gespielt von %(name)s"
+
+msgid "Played by <a href=\"%(url)s\" data-boost=\"true\">%(name)s</a>"
+msgstr "Gespielt von <a href=\"%(url)s\" data-boost=\"true\">%(name)s</a>"
+
+msgid "Playlist"
+msgstr "Wiedergabeliste"
+
+msgid "Playlist \"%(title)s\" created."
+msgstr "Wiedergabeliste „%(title)s“ erstellt."
+
+msgid "Playlist Title *"
+msgstr "Titel der Wiedergabeliste *"
+
+msgid "Playlist not found."
+msgstr "Wiedergabeliste nicht gefunden."
+
+msgid "Playlist title"
+msgstr "Titel der Wiedergabeliste"
+
+msgid "Playlists"
+msgstr "Wiedergabelisten"
+
+msgid "Playlists (%(count)s)"
+msgstr "Wiedergabelisten (%(count)s)"
+
+msgid "Playlists pagination"
+msgstr "Seitennavigation Wiedergabelisten"
+
+msgid "Plays"
+msgstr "Wiedergaben"
+
+msgid "Plays (All Time)"
+msgstr "Wiedergaben (Gesamt)"
+
+msgid "Plays (Period)"
+msgstr "Wiedergaben (Zeitraum)"
+
+msgid "Please complete the anti-bot verification challenge."
+msgstr "Bitte schließen Sie die Anti-Bot-Überprüfung ab."
+
+msgid "Please complete the verification challenge."
+msgstr "Bitte schließen Sie die Sicherheitsüberprüfung ab."
+
+msgid "Please confirm your current password or a valid 2FA code to disable two-factor authentication."
+msgstr "Bitte bestätigen Sie Ihr aktuelles Passwort oder einen gültigen 2FA-Code, um die Zwei-Faktor-Authentifizierung zu deaktivieren."
+
+msgid "Please confirm your current password or a valid 2FA code to regenerate recovery codes."
+msgstr "Bitte bestätigen Sie Ihr aktuelles Passwort oder einen gültigen 2FA-Code, um neue Wiederherstellungscodes zu generieren."
+
+msgid "Please enter a plausible year between 1000 and 2100."
+msgstr "Bitte geben Sie ein plausibles Jahr zwischen 1000 und 2100 ein."
+
+msgid "Please enter a recipient username."
+msgstr "Bitte geben Sie den Benutzernamen eines Empfängers ein."
+
+msgid "Please enter a title for your recording."
+msgstr "Bitte geben Sie einen Titel für Ihre Aufnahme ein."
+
+msgid "Please provide a brief reason for flagging this recording."
+msgstr "Bitte geben Sie einen kurzen Grund für die Meldung dieser Aufnahme an."
+
+msgid "Please select a published recording to add."
+msgstr "Bitte wählen Sie eine veröffentlichte Aufnahme zum Hinzufügen aus."
+
+msgid "Please sign in to react."
+msgstr "Bitte melden Sie sich an, um zu reagieren."
+
+msgid "Position (optional)"
+msgstr "Position (optional)"
+
+msgid "Post First Comment"
+msgstr "Ersten Kommentar veröffentlichen"
+
+msgid "Post Reply"
+msgstr "Antwort veröffentlichen"
+
+msgid "Post deleted."
+msgstr "Beitrag gelöscht."
+
+msgid "Posts"
+msgstr "Beiträge"
+
+msgid "Prefer the command line or migrating a large local archive? Run the open-source Python CLI tool against this server:"
+msgstr "Bevorzugen Sie die Kommandozeile oder möchten Sie ein großes lokales Archiv migrieren? Führen Sie das Open-Source-Python-CLI-Werkzeug für diesen Server aus:"
+
+msgid "Prefix"
+msgstr "Präfix"
+
+msgid "Preparing upload…"
+msgstr "Upload wird vorbereitet…"
+
+msgid "Previous"
+msgstr "Zurück"
+
+msgid "Primary"
+msgstr "Hauptnavigation"
+
+msgid "Privacy & Storage Quota"
+msgstr "Datenschutz & Speicherkontingent"
+
+msgid "Privacy Controls"
+msgstr "Datenschutzeinstellungen"
+
+msgid "Private"
+msgstr "Privat"
+
+msgid "Private Musician Profile"
+msgstr "Privates Musikerprofil"
+
+msgid "Private conversations with fellow organists and builders."
+msgstr "Private Unterhaltungen mit anderen Organisten und Orgelbauern."
+
+msgid "Processing"
+msgstr "Verarbeitung läuft"
+
+msgid "Processing your audio recording…"
+msgstr "Ihre Audioaufnahme wird verarbeitet…"
+
+msgid "Produced by %(producer)s"
+msgstr "Hersteller: %(producer)s"
+
+msgid "Produced by <strong>%(producer)s</strong>"
+msgstr "Hersteller: <strong>%(producer)s</strong>"
+
+msgid "Producer"
+msgstr "Hersteller"
+
+msgid "Profile & Privacy Settings"
+msgstr "Profil- & Datenschutzeinstellungen"
+
+msgid "Profile & VPO Setup"
+msgstr "Profil & VPO-Spieltisch"
+
+msgid "Profile Avatar"
+msgstr "Profilbild"
+
+msgid "Profile Settings"
+msgstr "Profileinstellungen"
+
+msgid "Program Movements"
+msgstr "Sätze des Programms"
+
+msgid "Program Notes & Description"
+msgstr "Programmnotizen & Beschreibung"
+
+msgid "Program Notes (Markdown supported)"
+msgstr "Programmnotizen (Markdown unterstützt)"
+
+msgid "Program notes"
+msgstr "Programmnotizen"
+
+msgid "Program notes & performance commentary (Markdown supported)"
+msgstr "Programmnotizen & Interpretationskommentar (Markdown unterstützt)"
+
+msgid "Program notes, concert details, and registrations (Markdown supported)"
+msgstr "Programmnotizen, Konzertangaben und Registrierungen (Markdown unterstützt)"
+
+msgid "Promote Tag to Canonical Taxonomy"
+msgstr "Schlagwort in kanonische Taxonomie übernehmen"
+
+msgid "Promote to Canonical Catalog"
+msgstr "In kanonischen Katalog übernehmen"
+
+msgid "Promote to Catalog"
+msgstr "In Katalog übernehmen"
+
+msgid "Provider & Billing"
+msgstr "Anbieter & Abrechnung"
+
+msgid "Public"
+msgstr "Öffentlich"
+
+msgid "Public Playlists"
+msgstr "Öffentliche Wiedergabelisten"
+
+msgid "Public http(s) donation or membership page URL shown on /support/."
+msgstr "Öffentliche http(s)-URL der Spenden- oder Mitgliedschaftsseite, die unter /support/ angezeigt wird."
+
+msgid "Publish Topic"
+msgstr "Thema veröffentlichen"
+
+msgid "Publish at least one recording before adding movements."
+msgstr "Veröffentlichen Sie mindestens eine Aufnahme, bevor Sie Sätze hinzufügen."
+
+msgid "Published"
+msgstr "Veröffentlicht"
+
+msgid "Published %(pub_date)s"
+msgstr "Veröffentlicht am %(pub_date)s"
+
+msgid "Published Recording *"
+msgstr "Veröffentlichte Aufnahme *"
+
+msgid "Published Recordings"
+msgstr "Veröffentlichte Aufnahmen"
+
+msgid "Published Recordings (%(count)s)"
+msgstr "Veröffentlichte Aufnahmen (%(count)s)"
+
+msgid "Python CLI (cb-migrate)"
+msgstr "Python-CLI (cb-migrate)"
+
+msgid "Queue Async Check"
+msgstr "Asynchrone Prüfung einreihen"
+
+msgid "Quick browse:"
+msgstr "Schnellzugriff:"
+
+msgid "Quick-Start Migration Guide"
+msgstr "Schnellstart-Anleitung zur Migration"
+
+msgid "Ranks"
+msgstr "Pfeifenreihen"
+
+msgid "Rate limit exceeded."
+msgstr "Anfragelimit überschritten."
+
+msgid "Reaction"
+msgstr "Reaktion"
+
+msgid "Reaction & Vote Breakdown"
+msgstr "Aufschlüsselung nach Reaktionen & Stimmen"
+
+msgid "Reactions"
+msgstr "Reaktionen"
+
+msgid "Reactions / Votes"
+msgstr "Reaktionen / Stimmen"
+
+msgid "Read-only"
+msgstr "Nur lesend"
+
+msgid "Recent Activity History"
+msgstr "Aktueller Aktivitätsverlauf"
+
+msgid "Recent Consistency Check Runs"
+msgstr "Letzte Konsistenzprüfungen"
+
+msgid "Recent Forum Discussions"
+msgstr "Aktuelle Forendiskussionen"
+
+msgid "Recently Banned / Nuked Accounts (Reversible)"
+msgstr "Kürzlich gesperrte / spam-bereinigte Konten (widerrufbar)"
+
+msgid "Recipient Username"
+msgstr "Benutzername des Empfängers"
+
+msgid "Recital"
+msgstr "Rezital"
+
+msgid "Recital \"%(title)s\" created."
+msgstr "Rezital „%(title)s“ erstellt."
+
+msgid "Recital Title *"
+msgstr "Titel des Rezitals *"
+
+msgid "Recital not found."
+msgstr "Rezital nicht gefunden."
+
+msgid "Recital title"
+msgstr "Titel des Rezitals"
+
+msgid "Recitals"
+msgstr "Rezitale"
+
+msgid "Recitals & Albums"
+msgstr "Rezitale & Alben"
+
+msgid "Recitals & Multi-Movement Works"
+msgstr "Rezitale & mehrsätzige Werke"
+
+msgid "Recitals pagination"
+msgstr "Seitennavigation Rezitale"
+
+msgid "Recording"
+msgstr "Aufnahme"
+
+msgid "Recording \"%(title)s\" has been deleted."
+msgstr "Aufnahme „%(title)s“ wurde gelöscht."
+
+msgid "Recording Activity Timeline"
+msgstr "Aktivitäts-Zeitverlauf der Aufnahme"
+
+msgid "Recording Metadata"
+msgstr "Metadaten der Aufnahme"
+
+msgid "Recording Plays"
+msgstr "Aufnahmewiedergaben"
+
+msgid "Recording Title *"
+msgstr "Titel der Aufnahme *"
+
+msgid "Recording could not be found or is not published."
+msgstr "Die Aufnahme wurde nicht gefunden oder ist noch nicht veröffentlicht."
+
+msgid "Recording details updated."
+msgstr "Angaben zur Aufnahme aktualisiert."
+
+msgid "Recording is already in '%(status)s' state."
+msgstr "Die Aufnahme befindet sich bereits im Status „%(status)s“."
+
+msgid "Recording is not yet published."
+msgstr "Die Aufnahme ist noch nicht veröffentlicht."
+
+msgid "Recording not found."
+msgstr "Aufnahme nicht gefunden."
+
+msgid "Recordings"
+msgstr "Aufnahmen"
+
+msgid "Recordings Using This Sample Set"
+msgstr "Aufnahmen mit diesem Sampleset"
+
+msgid "Recordings on This Organ"
+msgstr "Aufnahmen auf dieser Orgel"
+
+msgid "Recordings, listening plays, owners, and reactions for your catalog sample sets."
+msgstr "Aufnahmen, Wiedergaben, Besitzer und Reaktionen für Ihre Samplesets im Katalog."
+
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+msgid "Regenerate Recovery Codes"
+msgstr "Wiederherstellungscodes neu generieren"
+
+msgid "Register"
+msgstr "Registrieren"
+
+msgid "Registered listener"
+msgstr "Registrierter Hörer"
+
+msgid "Registration Notes"
+msgstr "Registrierungsnotizen"
+
+msgid "Registration Notes (Markdown supported)"
+msgstr "Registrierungsnotizen (Markdown unterstützt)"
+
+msgid "Registration notes"
+msgstr "Registrierungsnotizen"
+
+msgid "Registrations Currently Closed"
+msgstr "Registrierungen derzeit geschlossen"
+
+msgid "Reject"
+msgstr "Ablehnen"
+
+msgid "Rejected"
+msgstr "Abgelehnt"
+
+msgid "Rejected %(target_type)s (%(target_id)s)."
+msgstr "%(target_type)s (%(target_id)s) abgelehnt."
+
+msgid "Remaining Storage Quota"
+msgstr "Verbleibendes Speicherkontingent"
+
+msgid "Remaining quota:"
+msgstr "Verbleibendes Kontingent:"
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Remove Photo"
+msgstr "Foto entfernen"
+
+msgid "Remove from playlist"
+msgstr "Aus Wiedergabeliste entfernen"
+
+msgid "Remove movement"
+msgstr "Satz entfernen"
+
+msgid "Remove tag from recordings after promoting"
+msgstr "Schlagwort nach der Übernahme aus Aufnahmen entfernen"
+
+msgid "Remove this photo from the gallery?"
+msgstr "Dieses Foto aus der Galerie entfernen?"
+
+msgid "Removed \"%(name)s\" from your owned sample sets."
+msgstr "„%(name)s“ wurde aus Ihren eigenen Samplesets entfernt."
+
+msgid "Renewing sponsorships include a %(days)s-day grace period so brief billing delays never interrupt your perks."
+msgstr "Verlängerte Förderungen beinhalten eine %(days)s-tägige Kulanzfrist, damit kurze Abrechnungsverzögerungen Ihre Vorteile niemals unterbrechen."
+
+msgid "Repair"
+msgstr "Reparatur"
+
+msgid "Repair Mode"
+msgstr "Reparaturmodus"
+
+msgid "Repaired"
+msgstr "Behoben"
+
+msgid "Repeat your password"
+msgstr "Passwort wiederholen"
+
+msgid "Repertoire"
+msgstr "Repertoire"
+
+msgid "Replies are disabled because this topic is locked."
+msgstr "Antworten sind deaktiviert, da dieses Thema gesperrt ist."
+
+msgid "Replies, comments, reactions, and direct messages will appear here."
+msgstr "Antworten, Kommentare, Reaktionen und Direktnachrichten erscheinen hier."
+
+msgid "Reply"
+msgstr "Antworten"
+
+msgid "Reply posted."
+msgstr "Antwort veröffentlicht."
+
+msgid "Reply sent to %(username)s."
+msgstr "Antwort an %(username)s gesendet."
+
+msgid "Reply to %(partner_name)s"
+msgstr "An %(partner_name)s antworten"
+
+msgid "Replying to %(author)s"
+msgstr "Antwort an %(author)s"
+
+msgid "Report"
+msgstr "Melden"
+
+msgid "Report / Flag Recording"
+msgstr "Aufnahme melden"
+
+msgid "Report post to moderators"
+msgstr "Beitrag der Moderation melden"
+
+msgid "Report submitted."
+msgstr "Meldung übermittelt."
+
+msgid "Reported by:"
+msgstr "Gemeldet von:"
+
+msgid "Resend Verification Email"
+msgstr "Bestätigungs-E-Mail erneut senden"
+
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+msgid "Reset All Filters"
+msgstr "Alle Filter zurücksetzen"
+
+msgid "Resolved by <strong>%(resolver)s</strong> on %(resolved_date)s UTC"
+msgstr "Erledigt von <strong>%(resolver)s</strong> am %(resolved_date)s UTC"
+
+msgid "Restore"
+msgstr "Wiederherstellen"
+
+msgid "Restore Account"
+msgstr "Konto wiederherstellen"
+
+msgid "Restored '%(username)s' (%(recordings)s recordings, %(posts)s posts, %(media_assets)s media assets)."
+msgstr "„%(username)s“ wiederhergestellt (%(recordings)s Aufnahmen, %(posts)s Beiträge, %(media_assets)s Mediendateien)."
+
+msgid "Return to Concert Hall"
+msgstr "Zurück zum Konzertsaal"
+
+msgid "Return to the Concert Hall"
+msgstr "Zurück zum Konzertsaal"
+
+msgid "Review TL0 holds, community reports, and spam actions with reversible protection."
+msgstr "Prüfen Sie Zurückhaltungen neuer Konten (Vertrauensstufe 0), Community-Meldungen und widerrufbare Spam-Maßnahmen."
+
+msgid "Review your profile, owned sample sets, and recordings, confirm your rights, and start migrating."
+msgstr "Überprüfen Sie Ihr Profil, Ihre eigenen Samplesets und Aufnahmen, bestätigen Sie Ihre Rechte und starten Sie die Migration."
+
+msgid "Revoke"
+msgstr "Widerrufen"
+
+msgid "Revoked"
+msgstr "Widerrufen"
+
+msgid "Rights Confirmation *:"
+msgstr "Rechtebestätigung *:"
+
+msgid "Role, Trust & Moderation"
+msgstr "Rolle, Vertrauensstufe & Moderation"
+
+msgid "Rolling 30-day highlights across verified listens, reactions, and forum discussions."
+msgstr "Höhepunkte der letzten 30 Tage nach verifizierten Wiedergaben, Reaktionen und Forendiskussionen."
+
+msgid "Run Check Now"
+msgstr "Prüfung jetzt ausführen"
+
+msgid "Run Consistency Check"
+msgstr "Konsistenzprüfung ausführen"
+
+msgid "Run ID:"
+msgstr "Durchlauf-ID:"
+
+msgid "SHA-256"
+msgstr "SHA-256"
+
+msgid "SHA-256 Verified"
+msgstr "SHA-256 verifiziert"
+
+msgid "Safe Spam Nuke"
+msgstr "Sichere Spam-Bereinigung"
+
+msgid "Safe Spam Nuke applied to '%(username)s': %(recordings)s recordings, %(posts)s posts soft-deleted; media retained for %(retention_days)s days."
+msgstr "Sichere Spam-Bereinigung auf „%(username)s“ angewendet: %(recordings)s Aufnahmen und %(posts)s Beiträge vorläufig gelöscht; Medien werden %(retention_days)s Tage aufbewahrt."
+
+msgid "Safe Spam Nuke executed on '%(username)s'. Media purge scheduled in %(retention_days)s days."
+msgstr "Sichere Spam-Bereinigung für „%(username)s“ ausgeführt. Endgültige Medienlöschung in %(retention_days)s Tagen geplant."
+
+msgid "Safe Spam Nuke will ban %(username)s and soft-delete all their content (reversible during retention window). Continue?"
+msgstr "Die sichere Spam-Bereinigung sperrt %(username)s und löscht alle zugehörigen Inhalte vorläufig (innerhalb der Aufbewahrungsfrist widerrufbar). Fortfahren?"
+
+msgid "Sample Set"
+msgstr "Sampleset"
+
+msgid "Sample Set Activity Timeline"
+msgstr "Aktivitäts-Zeitverlauf der Samplesets"
+
+msgid "Sample Set Producer"
+msgstr "Sampleset-Hersteller"
+
+msgid "Sample Set Reaction"
+msgstr "Sampleset-Reaktion"
+
+msgid "Sample Set Reaction Breakdown"
+msgstr "Aufschlüsselung der Sampleset-Reaktionen"
+
+msgid "Sample Set Threads"
+msgstr "Sampleset-Themen"
+
+msgid "Sample Set Usage Statistics"
+msgstr "Nutzungsstatistiken für Samplesets"
+
+msgid "Sample Set Usage Timeline"
+msgstr "Nutzungs-Zeitverlauf des Samplesets"
+
+msgid "Sample Sets"
+msgstr "Samplesets"
+
+msgid "Sample Sets Breakdown"
+msgstr "Aufschlüsselung der Samplesets"
+
+msgid "Sample Sets Directory"
+msgstr "Sampleset-Verzeichnis"
+
+msgid "Sample Sets Used (hold Ctrl/Cmd to select 0, 1, or multiple)"
+msgstr "Verwendete Samplesets (Strg/Cmd gedrückt halten für 0, 1 oder mehrere)"
+
+msgid "Sample recordings:"
+msgstr "Beispielaufnahmen:"
+
+msgid "Sample set \"%(name)s\" has been added to the catalog."
+msgstr "Sampleset „%(name)s“ wurde dem Katalog hinzugefügt."
+
+msgid "Sample set is pending moderation."
+msgstr "Das Sampleset wartet auf die Prüfung durch die Moderation."
+
+msgid "Sample set usage statistics are available to Sample Owners / Producers and authorized Statistics Viewers."
+msgstr "Nutzungsstatistiken für Samplesets stehen Sampleset-Inhabern / Herstellern sowie berechtigten Statistik-Betrachtern zur Verfügung."
+
+msgid "Sample sets"
+msgstr "Samplesets"
+
+msgid "Sample sets pagination"
+msgstr "Seitennavigation Samplesets"
+
+msgid "Sapphire"
+msgstr "Saphirblau"
+
+msgid "Save Changes"
+msgstr "Änderungen speichern"
+
+msgid "Save Your Two-Factor Recovery Codes"
+msgstr "Speichern Sie Ihre Zwei-Faktor-Wiederherstellungscodes"
+
+msgid "Scan the QR code below with your authenticator app and enter the 6-digit code to finish setup."
+msgstr "Scannen Sie den untenstehenden QR-Code mit Ihrer Authenticator-App und geben Sie den 6-stelligen Code ein, um die Einrichtung abzuschließen."
+
+msgid "Scan this QR code in your authenticator app (e.g. Aegis, Bitwarden, 1Password, Google Authenticator) or enter the secret manually:"
+msgstr "Scannen Sie diesen QR-Code in Ihrer Authenticator-App (z. B. Aegis, Bitwarden, 1Password, Google Authenticator) oder geben Sie den Schlüssel manuell ein:"
+
+msgid "Score / IMSLP"
+msgstr "Noten / IMSLP"
+
+msgid "Score URL"
+msgstr "Noten-URL"
+
+msgid "Score URL must be a valid http(s) URL."
+msgstr "Die Noten-URL muss eine gültige http(s)-Adresse sein."
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "Search Bach, Cavaillé-Coll, Rotterdam, Duruflé, Hauptwerk…"
+msgstr "Suche nach Bach, Cavaillé-Coll, Rotterdam, Duruflé, Hauptwerk…"
+
+msgid "Search Hall"
+msgstr "Konzertsaal durchsuchen"
+
+msgid "Search Recordings"
+msgstr "Aufnahmen durchsuchen"
+
+msgid "Search composer name, nationality, biography…"
+msgstr "Komponistenname, Nationalität, Biografie suchen…"
+
+msgid "Search composers"
+msgstr "Komponisten suchen"
+
+msgid "Search organ name, builder, producer, city, country…"
+msgstr "Orgelname, Orgelbauer, Hersteller, Stadt, Land suchen…"
+
+msgid "Search recordings and catalog"
+msgstr "Aufnahmen und Katalog durchsuchen"
+
+msgid "Search results pagination"
+msgstr "Seitennavigation Suchergebnisse"
+
+msgid "Search sample sets"
+msgstr "Samplesets durchsuchen"
+
+msgid "Search summary, target ID, action…"
+msgstr "Zusammenfassung, Ziel-ID, Aktion suchen…"
+
+msgid "Search the Concert Hall"
+msgstr "Konzertsaal durchsuchen"
+
+msgid "Search works, organs, organists…"
+msgstr "Werke, Orgeln, Organisten suchen…"
+
+msgid "Season"
+msgstr "Liturgische Zeit"
+
+msgid "Security Settings"
+msgstr "Sicherheitseinstellungen"
+
+msgid "Security Settings (2FA & Passkeys)"
+msgstr "Sicherheitseinstellungen (2FA & Passkeys)"
+
+msgid "Select a recording"
+msgstr "Aufnahme auswählen"
+
+msgid "Select language"
+msgstr "Sprache auswählen"
+
+msgid "Select the virtual pipe organ sample sets you own or perform on."
+msgstr "Wählen Sie die Samplesets virtueller Pfeifenorgeln aus, die Sie besitzen oder auf denen Sie spielen."
+
+msgid "Selected Check Run Breakdown"
+msgstr "Aufschlüsselung des ausgewählten Prüflaufs"
+
+msgid "Selected playlist could not be found."
+msgstr "Die ausgewählte Wiedergabeliste konnte nicht gefunden werden."
+
+msgid "Semi-Dry"
+msgstr "Halbtrocken"
+
+msgid "Send Direct Message"
+msgstr "Direktnachricht senden"
+
+msgid "Send Message"
+msgstr "Nachricht senden"
+
+msgid "Send Reply"
+msgstr "Antwort senden"
+
+msgid "Send a private Markdown message to another musician."
+msgstr "Senden Sie eine private Markdown-Nachricht an einen anderen Musiker."
+
+msgid "Set Reactions"
+msgstr "Sampleset-Reaktionen"
+
+msgid "Set Up Authenticator App (2FA)"
+msgstr "Authenticator-App einrichten (2FA)"
+
+msgid "Share a question, organ registration tip, VPO setup guide, or musical reflection."
+msgstr "Teilen Sie eine Frage, einen Registrierungstipp, eine VPO-Anleitung oder musikalische Gedanken."
+
+msgid "Share background on the piece, recording setup, or interpretation…"
+msgstr "Teilen Sie Hintergründe zum Werk, zur Aufnahmetechnik oder zur Interpretation…"
+
+msgid "Short label shown inside the supporter badge (e.g. Principal 8' Supporter)."
+msgstr "Kurze Bezeichnung im Unterstützer-Abzeichen (z. B. Principal 8' Unterstützer)."
+
+msgid "Shortest First"
+msgstr "Kürzeste zuerst"
+
+msgid "Showing activity for: <strong>%(period)s</strong>"
+msgstr "Aktivität für Zeitraum: <strong>%(period)s</strong>"
+
+msgid "Shown Once"
+msgstr "Einmalig angezeigt"
+
+msgid "Sign In"
+msgstr "Anmelden"
+
+msgid "Sign In to Existing Account"
+msgstr "Mit bestehendem Konto anmelden"
+
+msgid "Sign in quickly and securely using Touch ID, Face ID, Windows Hello, or a hardware security key."
+msgstr "Melden Sie sich schnell und sicher mit Touch ID, Face ID, Windows Hello oder einem Hardware-Sicherheitsschlüssel an."
+
+msgid "Sign in to react"
+msgstr "Zum Reagieren anmelden"
+
+msgid "Sign in to start a discussion"
+msgstr "Zum Starten einer Diskussion anmelden"
+
+msgid "Sign in to view musician profiles"
+msgstr "Zum Ansehen von Musikerprofilen anmelden"
+
+msgid "Sign in to your legacy Contrebombarde account in the same browser."
+msgstr "Melden Sie sich im selben Browser bei Ihrem alten Contrebombarde-Konto an."
+
+msgid "Sign in with a Passkey"
+msgstr "Mit einem Passkey anmelden"
+
+msgid "Signed in with a recovery code. You have %(count)d unused recovery code(s) remaining."
+msgstr "Mit einem Wiederherstellungscode angemeldet. Sie haben noch %(count)d ungenutzte(n) Wiederherstellungscode(s)."
+
+msgid "Soft-Deleted Recording:"
+msgstr "Vorläufig gelöschte Aufnahme:"
+
+msgid "Soft-delete this recording? Media files will be scheduled for delayed purge."
+msgstr "Diese Aufnahme vorläufig löschen? Die Mediendateien werden zur verzögerten Löschung vorgemerkt."
+
+msgid "Soft-delete this topic?"
+msgstr "Dieses Thema vorläufig löschen?"
+
+msgid "Software Version"
+msgstr "Softwareversion"
+
+msgid "Sort By"
+msgstr "Sortieren nach"
+
+msgid "Sort Name"
+msgstr "Sortiername"
+
+msgid "Sort Name (optional, e.g. Bach, Johann Sebastian)"
+msgstr "Sortiername (optional, z. B. Bach, Johann Sebastian)"
+
+msgid "Sort sample sets"
+msgstr "Samplesets sortieren"
+
+msgid "Sort: Most Reacted"
+msgstr "Sortierung: Meiste Reaktionen"
+
+msgid "Sort: Name (A–Z)"
+msgstr "Sortierung: Name (A–Z)"
+
+msgid "Sort: Newest Added"
+msgstr "Sortierung: Zuletzt hinzugefügt"
+
+msgid "Spelling variants:"
+msgstr "Schreibvarianten:"
+
+msgid "Sponsorship Provider"
+msgstr "Förderanbieter"
+
+msgid "Sponsorship Providers"
+msgstr "Förderanbieter"
+
+msgid "Sponsorship Webhook Event"
+msgstr "Förderungs-Webhook-Ereignis"
+
+msgid "Sponsorship Webhook Events"
+msgstr "Förderungs-Webhook-Ereignisse"
+
+msgid "Sponsorships & Supporter Tiers"
+msgstr "Förderungen & Unterstützer-Stufen"
+
+msgid "Staff Sign In"
+msgstr "Mitarbeiter-Anmeldung"
+
+msgid "Staff or administrator access is required."
+msgstr "Mitarbeiter- oder Administratorrechte sind erforderlich."
+
+msgid "Staff or site administrator access is required."
+msgstr "Mitarbeiter- oder Website-Administratorrechte sind erforderlich."
+
+msgid "Start a New Discussion"
+msgstr "Neue Diskussion starten"
+
+msgid "Start a Topic"
+msgstr "Thema erstellen"
+
+msgid "Start a private conversation with another musician in the Concert Hall."
+msgstr "Starten Sie eine private Unterhaltung mit einem anderen Musiker im Konzertsaal."
+
+msgid "Start the conversation"
+msgstr "Unterhaltung beginnen"
+
+msgid "Started by %(author)s"
+msgstr "Erstellt von %(author)s"
+
+msgid "Started by <a href=\"/accounts/u/%(username)s/\" data-boost=\"true\">%(author)s</a>"
+msgstr "Erstellt von <a href=\"/accounts/u/%(username)s/\" data-boost=\"true\">%(author)s</a>"
+
+msgid "Statistics Viewer"
+msgstr "Statistik-Betrachter"
+
+msgid "Statistics sections"
+msgstr "Statistikbereiche"
+
+msgid "Stats"
+msgstr "Statistiken"
+
+msgid "Stats & History"
+msgstr "Statistiken & Verlauf"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Stay up to date on replies, recording comments, reactions, and direct messages."
+msgstr "Bleiben Sie über Antworten, Aufnahmekommentare, Reaktionen und Direktnachrichten auf dem Laufenden."
+
+msgid "Stops"
+msgstr "Register"
+
+msgid "Stops, divisions, couplers (Markdown supported)"
+msgstr "Register, Werke, Koppeln (Markdown unterstützt)"
+
+msgid "Storage Quota"
+msgstr "Speicherkontingent"
+
+msgid "Storage Quota Breakdown"
+msgstr "Aufschlüsselung des Speicherkontingents"
+
+msgid "Storage service is temporarily unavailable. Please try again."
+msgstr "Der Speicherdienst ist vorübergehend nicht verfügbar. Bitte versuchen Sie es erneut."
+
+msgid "Stream unavailable"
+msgstr "Stream nicht verfügbar"
+
+msgid "Subject"
+msgstr "Betreff"
+
+msgid "Submission rejected by anti-spam filter."
+msgstr "Eingabe durch den Anti-Spam-Filter abgelehnt."
+
+msgid "Submit Report"
+msgstr "Meldung absenden"
+
+msgid "Summary"
+msgstr "Zusammenfassung"
+
+msgid "Summary &amp; Details"
+msgstr "Zusammenfassung &amp; Details"
+
+msgid "Summary metrics"
+msgstr "Übersichtskennzahlen"
+
+msgid "Support"
+msgstr "Unterstützen"
+
+msgid "Support %(site_name)s"
+msgstr "%(site_name)s unterstützen"
+
+msgid "Support %(site_name)s — Non-Profit Community Sponsorship"
+msgstr "%(site_name)s unterstützen — Gemeinnützige Community-Förderung"
+
+msgid "Support & Unlock Bonus Storage"
+msgstr "Unterstützen & Bonus-Speicherplatz freischalten"
+
+msgid "Support via %(name)s"
+msgstr "Über %(name)s unterstützen"
+
+msgid "Supporter & Tier"
+msgstr "Unterstützer & Stufe"
+
+msgid "Supporter Bonus Quota"
+msgstr "Unterstützer-Bonuskontingent"
+
+msgid "Supporter Tier"
+msgstr "Unterstützer-Stufe"
+
+msgid "Supporter Tiers"
+msgstr "Unterstützer-Stufen"
+
+msgid "Supporter badge: %(label)s"
+msgstr "Unterstützer-Abzeichen: %(label)s"
+
+msgid "Supporter tiers have not been published yet. Please check back soon."
+msgstr "Unterstützer-Stufen wurden noch nicht veröffentlicht. Bitte schauen Sie bald wieder vorbei."
+
+msgid "Supports Markdown: <code>**bold**</code>, <code>*italic*</code>, <code>&gt; quote</code>, lists, fenced code blocks, and tables."
+msgstr "Unterstützt Markdown: <code>**fett**</code>, <code>*kursiv*</code>, <code>&gt; Zitat</code>, Listen, Codeblöcke und Tabellen."
+
+msgid "Supports composite organs combining multiple sample sets, or leave unselected for real pipe organs."
+msgstr "Unterstützt kombinierte Orgeln aus mehreren Samplesets, oder leer lassen für reale Pfeifenorgeln."
+
+msgid "Supports standard Markdown (bold, italics, lists, blockquotes, links)."
+msgstr "Unterstützt Standard-Markdown (Fettdruck, Kursiv, Listen, Zitate, Links)."
+
+msgid "Surround"
+msgstr "Surround"
+
+msgid "Suspended"
+msgstr "Gesperrt"
+
+msgid "Synced to your public organist profile"
+msgstr "Mit Ihrem öffentlichen Organistenprofil synchronisiert"
+
+msgid "System Consistency"
+msgstr "Systemkonsistenz"
+
+msgid "System Consistency &amp; Integrity"
+msgstr "Systemkonsistenz &amp; Datenintegrität"
+
+msgid "TOTP QR Code"
+msgstr "TOTP-QR-Code"
+
+msgid "Tags"
+msgstr "Schlagwörter"
+
+msgid "Tags:"
+msgstr "Schlagwörter:"
+
+msgid "Target"
+msgstr "Ziel"
+
+msgid "Target ID:"
+msgstr "Ziel-ID:"
+
+msgid "Target Server URL"
+msgstr "Ziel-Server-URL"
+
+msgid "Target Taxonomy"
+msgstr "Ziel-Taxonomie"
+
+msgid "Target tag name (e.g. Baroque)…"
+msgstr "Name des Ziel-Schlagworts (z. B. Barock)…"
+
+msgid "Tell fellow organists about your musical background..."
+msgstr "Erzählen Sie anderen Organisten von Ihrem musikalischen Hintergrund..."
+
+msgid "Thank you for helping keep the virtual pipe organ concert hall running! Your %(tier_name)s sponsorship grants +%(bonus_gb)s GiB of bonus storage quota and displays your supporter badge across your profile, recordings, and forum posts."
+msgstr "Vielen Dank, dass Sie helfen, den Konzertsaal für virtuelle Pfeifenorgeln am Laufen zu halten! Ihre Förderung der Stufe %(tier_name)s gewährt +%(bonus_gb)s GiB zusätzliches Speicherkontingent und zeigt Ihr Unterstützer-Abzeichen in Ihrem Profil, bei Ihren Aufnahmen und in Ihren Forenbeiträgen an."
+
+msgid "Thank you for supporting %(site)s!"
+msgstr "Vielen Dank für Ihre Unterstützung von %(site)s!"
+
+msgid "Thank you — your report has been queued for moderators."
+msgstr "Vielen Dank — Ihre Meldung wurde der Moderation vorgelegt."
+
+msgid "Thank you. Your report has been sent to the moderators."
+msgstr "Vielen Dank. Ihre Meldung wurde an die Moderation übermittelt."
+
+msgid "That account no longer exists."
+msgstr "Dieses Konto existiert nicht mehr."
+
+msgid "That authenticator code was already used. Wait for the next 30-second code or use a recovery code."
+msgstr "Dieser Authenticator-Code wurde bereits verwendet. Warten Sie auf den nächsten 30-Sekunden-Code oder verwenden Sie einen Wiederherstellungscode."
+
+msgid "That external account is already connected to your profile."
+msgstr "Dieses externe Konto ist bereits mit Ihrem Profil verknüpft."
+
+msgid "That external account is already linked to a different user."
+msgstr "Dieses externe Konto ist bereits mit einem anderen Benutzer verknüpft."
+
+msgid "That external sign-in provider is not configured."
+msgstr "Dieser externe Anmeldeanbieter ist nicht konfiguriert."
+
+msgid "That post was already deleted."
+msgstr "Dieser Beitrag wurde bereits gelöscht."
+
+msgid "That username is already taken."
+msgstr "Dieser Benutzername ist bereits vergeben."
+
+msgid "The Concert Hall could not understand that request. Please check the address or form data and try again."
+msgstr "Der Konzertsaal konnte diese Anfrage nicht verarbeiten. Bitte überprüfen Sie die Adresse oder die Formulardaten und versuchen Sie es erneut."
+
+msgid "The Concert Hall is currently undergoing scheduled maintenance. Please check back in a few minutes."
+msgstr "Der Konzertsaal wird derzeit planmäßig gewartet. Bitte schauen Sie in wenigen Minuten wieder vorbei."
+
+msgid "The Concert Hall is quiet"
+msgstr "Im Konzertsaal herrscht Stille"
+
+msgid "The post you are replying to could not be found."
+msgstr "Der Beitrag, auf den Sie antworten möchten, wurde nicht gefunden."
+
+msgid "The uploaded audio appears to be silent or below the minimum audible level."
+msgstr "Die hochgeladene Audiodatei scheint stumm zu sein oder liegt unter dem hörbaren Mindestpegel."
+
+msgid "The uploaded audio duration is outside the supported range."
+msgstr "Die Dauer der hochgeladenen Audiodatei liegt außerhalb des unterstützten Bereichs."
+
+msgid "The uploaded audio file exceeds the allowed size limit."
+msgstr "Die hochgeladene Audiodatei überschreitet die zulässige Größenbeschränkung."
+
+msgid "The uploaded file could not be decoded as a valid audio recording. Please re-export and try again."
+msgstr "Die hochgeladene Datei konnte nicht als gültige Audioaufnahme dekodiert werden. Bitte exportieren Sie sie erneut und versuchen Sie es noch einmal."
+
+msgid "The uploaded file could not be processed as valid audio."
+msgstr "Die hochgeladene Datei konnte nicht als gültige Audiodatei verarbeitet werden."
+
+msgid "The uploaded file could not be processed as valid audio. Please verify the file and try uploading again."
+msgstr "Die hochgeladene Datei konnte nicht als gültige Audiodatei verarbeitet werden. Bitte überprüfen Sie die Datei und versuchen Sie das Hochladen erneut."
+
+msgid "There are currently no uncurated free-text entries in this category across active recordings."
+msgstr "Derzeit gibt es in dieser Kategorie keine unkuratierten Freitexteinträge bei aktiven Aufnahmen."
+
+msgid "There are no moderation items matching the \"%(filter)s\" filter."
+msgstr "Es gibt keine Moderationseinträge für den Filter „%(filter)s“."
+
+msgid "This account has been deleted."
+msgstr "Dieses Konto wurde gelöscht."
+
+msgid "This account has been suspended."
+msgstr "Dieses Konto wurde gesperrt."
+
+msgid "This account has been suspended. Contact the moderators if you believe this is an error."
+msgstr "Dieses Konto wurde gesperrt. Wenden Sie sich an die Moderation, falls Sie dies für einen Irrtum halten."
+
+msgid "This account is inactive or awaiting moderator approval."
+msgstr "Dieses Konto ist inaktiv oder wartet auf die Freigabe durch die Moderation."
+
+msgid "This account is no longer available to receive direct messages."
+msgstr "Dieses Konto kann keine Direktnachrichten mehr empfangen."
+
+msgid "This account is unavailable."
+msgstr "Dieses Konto ist nicht verfügbar."
+
+msgid "This account is unavailable. Please sign in again."
+msgstr "Dieses Konto ist nicht verfügbar. Bitte melden Sie sich erneut an."
+
+msgid "This action is irreversible. Please read carefully before continuing."
+msgstr "Diese Aktion ist unwiderruflich. Bitte lesen Sie die Hinweise sorgfältig, bevor Sie fortfahren."
+
+msgid "This check run is queued or currently running in the background worker. Refresh this page shortly to see the report."
+msgstr "Dieser Prüflauf ist in der Warteschlange oder wird derzeit im Hintergrund-Worker ausgeführt. Aktualisieren Sie diese Seite in Kürze, um den Bericht anzuzeigen."
+
+msgid "This discussion thread is locked."
+msgstr "Dieses Diskussionsthema ist gesperrt."
+
+msgid "This email verification link is invalid."
+msgstr "Dieser E-Mail-Bestätigungslink ist ungültig."
+
+msgid "This musician account has been permanently removed."
+msgstr "Dieses Musikerkonto wurde dauerhaft entfernt."
+
+msgid "This playlist has no tracks yet. Add recordings from any recording detail page or below."
+msgstr "Diese Wiedergabeliste enthält noch keine Titel. Fügen Sie Aufnahmen über eine beliebige Aufnahmeseite oder unten hinzu."
+
+msgid "This sample set is currently awaiting moderator approval and is only visible to its contributor and curators."
+msgstr "Dieses Sampleset wartet derzeit auf die Freigabe durch die Moderation und ist nur für den Einreicher und Kuratoren sichtbar."
+
+msgid "This sample set is freely available (freeware / open-source / demo)"
+msgstr "Dieses Sampleset ist kostenlos verfügbar (Freeware / Open Source / Demo)"
+
+msgid "This topic is currently <strong>soft-deleted</strong> (visible only to moderators)."
+msgstr "Dieses Thema ist derzeit <strong>vorläufig gelöscht</strong> (nur für Moderatoren sichtbar)."
+
+msgid "This upload exceeds your remaining storage quota."
+msgstr "Dieser Upload überschreitet Ihr verbleibendes Speicherkontingent."
+
+msgid "This username is reserved. Please choose another."
+msgstr "Dieser Benutzername ist reserviert. Bitte wählen Sie einen anderen."
+
+msgid "This verification link has already been used."
+msgstr "Dieser Bestätigungslink wurde bereits verwendet."
+
+msgid "This verification link has expired. You can request a new one from Security Settings."
+msgstr "Dieser Bestätigungslink ist abgelaufen. Sie können in den Sicherheitseinstellungen einen neuen anfordern."
+
+msgid "Tier Identity & Badge"
+msgstr "Stufen-Identität & Abzeichen"
+
+msgid "Time range"
+msgstr "Zeitraum"
+
+msgid "Timeline"
+msgstr "Zeitverlauf"
+
+msgid "Timestamp"
+msgstr "Zeitstempel"
+
+msgid "Timestamp (UTC)"
+msgstr "Zeitstempel (UTC)"
+
+msgid "Tip: Use the same email address as your Virtual Pipe Organ account when contributing so your supporter badge and bonus storage activate automatically."
+msgstr "Tipp: Verwenden Sie bei Ihrem Beitrag dieselbe E-Mail-Adresse wie für Ihr Virtual Pipe Organ-Konto, damit Ihr Unterstützer-Abzeichen und der Bonus-Speicherplatz automatisch aktiviert werden."
+
+msgid "Tip: Use the same email address as your account (<strong>%(email)s</strong>) when contributing so your supporter badge and bonus storage activate automatically."
+msgstr "Tipp: Verwenden Sie bei Ihrem Beitrag dieselbe E-Mail-Adresse wie für Ihr Konto (<strong>%(email)s</strong>), damit Ihr Unterstützer-Abzeichen und der Bonus-Speicherplatz automatisch aktiviert werden."
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Title must be 250 characters or fewer."
+msgstr "Der Titel darf höchstens 250 Zeichen lang sein."
+
+msgid "Title, BWV, Cavaillé-Coll, Duruflé…"
+msgstr "Titel, BWV, Cavaillé-Coll, Duruflé…"
+
+msgid "To respect musician privacy, profiles on Virtual Pipe Organ are visible to signed-in community members by default."
+msgstr "Zum Schutz der Privatsphäre der Musiker sind Profile auf Virtual Pipe Organ standardmäßig nur für angemeldete Community-Mitglieder sichtbar."
+
+msgid "Toggle chart series"
+msgstr "Diagrammreihen umschalten"
+
+msgid "Toggle navigation"
+msgstr "Navigation umschalten"
+
+msgid "Token \"%(label)s\" is shown only once. Copy it now and store it safely until your migration completes."
+msgstr "Das Token „%(label)s“ wird nur einmal angezeigt. Kopieren Sie es jetzt und bewahren Sie es sicher auf, bis Ihre Migration abgeschlossen ist."
+
+msgid "Token Label"
+msgstr "Token-Bezeichnung"
+
+msgid "Tokens are stored only as SHA-256 hashes and can be revoked at any time."
+msgstr "Tokens werden ausschließlich als SHA-256-Hashes gespeichert und können jederzeit widerrufen werden."
+
+msgid "Too many composer submissions recently. Please try again in a little while."
+msgstr "Zu viele Komponisten-Einreichungen in kurzer Zeit. Bitte versuchen Sie es später erneut."
+
+msgid "Too many reactions in a short time. Please slow down."
+msgstr "Zu viele Reaktionen in kurzer Zeit. Bitte warten Sie einen Moment."
+
+msgid "Too many registration attempts from your network. Please try again later."
+msgstr "Zu viele Registrierungsversuche aus Ihrem Netzwerk. Bitte versuchen Sie es später erneut."
+
+msgid "Too many sign-in attempts. Please wait a few minutes and try again."
+msgstr "Zu viele Anmeldeversuche. Bitte warten Sie einige Minuten und versuchen Sie es erneut."
+
+msgid "Too many sign-in attempts. Please wait a few minutes."
+msgstr "Zu viele Anmeldeversuche. Bitte warten Sie einige Minuten."
+
+msgid "Too many two-factor attempts. Please wait a few minutes and try again."
+msgstr "Zu viele Zwei-Faktor-Versuche. Bitte warten Sie einige Minuten und versuchen Sie es erneut."
+
+msgid "Too many verification attempts. Please wait a few minutes and try again."
+msgstr "Zu viele Verifizierungsversuche. Bitte warten Sie einige Minuten und versuchen Sie es erneut."
+
+msgid "Top Recordings"
+msgstr "Top-Aufnahmen"
+
+msgid "Top Sample Sets"
+msgstr "Top-Samplesets"
+
+msgid "Topic"
+msgstr "Thema"
+
+msgid "Topic Title"
+msgstr "Thementitel"
+
+msgid "Topic locked."
+msgstr "Thema gesperrt."
+
+msgid "Topic not found."
+msgstr "Thema nicht gefunden."
+
+msgid "Topic pinned."
+msgstr "Thema angeheftet."
+
+msgid "Topic restored."
+msgstr "Thema wiederhergestellt."
+
+msgid "Topic soft-deleted."
+msgstr "Thema vorläufig gelöscht."
+
+msgid "Topic title cannot consist solely of external links."
+msgstr "Der Thementitel darf nicht ausschließlich aus externen Links bestehen."
+
+msgid "Topic unlocked."
+msgstr "Thema entsperrt."
+
+msgid "Topic unpinned."
+msgstr "Anheftung des Themas aufgehoben."
+
+msgid "Total Available Quota"
+msgstr "Gesamtes verfügbares Kontingent"
+
+msgid "Track removed from playlist."
+msgstr "Titel aus der Wiedergabeliste entfernt."
+
+msgid "Tracks"
+msgstr "Titel"
+
+msgid "Transcoding Opus/AAC streams, extracting waveform peaks, measuring EBU R128 loudness, and verifying lossless cold archive. This page will refresh automatically when ready."
+msgstr "Opus-/AAC-Streams werden kodiert, Wellenform-Spitzenwerte ermittelt, EBU-R128-Lautheit gemessen und das verlustfreie Kaltarchiv verifiziert. Diese Seite aktualisiert sich automatisch, sobald alles bereit ist."
+
+msgid "Transparency & Fair-Storage Promise"
+msgstr "Transparenz & Faires Speicherplatz-Versprechen"
+
+msgid "Trigger"
+msgstr "Auslöser"
+
+msgid "Trigger:"
+msgstr "Auslöser:"
+
+msgid "Triggered by:"
+msgstr "Ausgelöst von:"
+
+msgid "True Peak"
+msgstr "True Peak"
+
+msgid "Trust Level 1 or higher is required to flag content."
+msgstr "Zum Melden von Inhalten ist mindestens Vertrauensstufe 1 erforderlich."
+
+msgid "Try adjusting or resetting your search filters, or contribute a missing organ to the catalog."
+msgstr "Passen Sie Ihre Suchfilter an, setzen Sie sie zurück oder tragen Sie eine fehlende Orgel in den Katalog ein."
+
+msgid "Try broadening your keywords or clearing one of the filters."
+msgstr "Versuchen Sie allgemeinere Suchbegriffe oder entfernen Sie einen der Filter."
+
+msgid "Two-Factor Authentication (Authenticator App)"
+msgstr "Zwei-Faktor-Authentifizierung (Authenticator-App)"
+
+msgid "Two-Factor Verification"
+msgstr "Zwei-Faktor-Verifizierung"
+
+msgid "Two-factor authentication has been disabled."
+msgstr "Die Zwei-Faktor-Authentifizierung wurde deaktiviert."
+
+msgid "Two-factor authentication is not currently enabled."
+msgstr "Die Zwei-Faktor-Authentifizierung ist derzeit nicht aktiviert."
+
+msgid "Two-factor authentication is now enabled. Store your recovery codes somewhere safe."
+msgstr "Die Zwei-Faktor-Authentifizierung ist jetzt aktiviert. Bewahren Sie Ihre Wiederherstellungscodes an einem sicheren Ort auf."
+
+msgid "Two-factor authenticator setup was cancelled."
+msgstr "Die Einrichtung der Zwei-Faktor-Authentifizierung wurde abgebrochen."
+
+msgid "Type \"DELETE\" to confirm"
+msgstr "Zur Bestätigung „DELETE“ eingeben"
+
+msgid "Unable to authenticate with the provided credentials."
+msgstr "Anmeldung mit den angegebenen Zugangsdaten nicht möglich."
+
+msgid "Unable to complete external sign-in."
+msgstr "Die externe Anmeldung konnte nicht abgeschlossen werden."
+
+msgid "Unable to create topic right now."
+msgstr "Thema kann derzeit nicht erstellt werden."
+
+msgid "Unable to post reply."
+msgstr "Antwort konnte nicht veröffentlicht werden."
+
+msgid "Unblock User"
+msgstr "Benutzer entsperren"
+
+msgid "Unknown moderation action."
+msgstr "Unbekannte Moderationsaktion."
+
+msgid "Unlock"
+msgstr "Entsperren"
+
+msgid "Unpin"
+msgstr "Lösen"
+
+msgid "Unread"
+msgstr "Ungelesen"
+
+msgid "Unsupported audio file extension."
+msgstr "Nicht unterstützte Dateiendung für Audiodateien."
+
+msgid "Unsupported audio format. Please select a WAV, FLAC, AIFF, MP3, OGG, Opus, M4A, or AAC file."
+msgstr "Nicht unterstütztes Audioformat. Bitte wählen Sie eine WAV-, FLAC-, AIFF-, MP3-, OGG-, Opus-, M4A- oder AAC-Datei."
+
+msgid "Unverified (Optional)"
+msgstr "Nicht verifiziert (optional)"
+
+msgid "Up to 5 MB. Organists can download and study your performance."
+msgstr "Bis zu 5 MB. Organisten können Ihre Einspielung herunterladen und studieren."
+
+msgid "Update specifications, Markdown description, or upload additional console and facade photographs."
+msgstr "Aktualisieren Sie Instrumentendaten und Markdown-Beschreibung oder laden Sie weitere Fotos von Spieltisch und Prospekt hoch."
+
+msgid "Upload & Process Recording"
+msgstr "Aufnahme hochladen & verarbeiten"
+
+msgid "Upload Console / Organ Photo"
+msgstr "Spieltisch- / Orgelfoto hochladen"
+
+msgid "Upload Recording"
+msgstr "Aufnahme hochladen"
+
+msgid "Upload Studio"
+msgstr "Upload-Studio"
+
+msgid "Upload completion rate limit reached. Please wait before retrying."
+msgstr "Limit für abgeschlossene Uploads erreicht. Bitte warten Sie, bevor Sie es erneut versuchen."
+
+msgid "Upload rate limit reached. Please wait before uploading again."
+msgstr "Upload-Limit erreicht. Bitte warten Sie, bevor Sie erneut hochladen."
+
+msgid "Uploaded %(created_date)s"
+msgstr "Hochgeladen am %(created_date)s"
+
+msgid "Uploaded audio file was not found in storage. Please retry."
+msgstr "Die hochgeladene Audiodatei wurde im Speicher nicht gefunden. Bitte versuchen Sie es erneut."
+
+msgid "Uploaded file exceeds maximum size (%(max_mb)s MB)."
+msgstr "Die hochgeladene Datei überschreitet die maximale Größe (%(max_mb)s MB)."
+
+msgid "Uploaded file exceeds your remaining storage quota."
+msgstr "Die hochgeladene Datei überschreitet Ihr verbleibendes Speicherkontingent."
+
+msgid "Uploaded object key does not match this recording."
+msgstr "Der hochgeladene Objektschlüssel stimmt nicht mit dieser Aufnahme überein."
+
+msgid "Uploading"
+msgstr "Wird hochgeladen"
+
+msgid "Usage Statistics & Timelines"
+msgstr "Nutzungsstatistiken & Zeitverläufe"
+
+msgid "Usage Stats"
+msgstr "Nutzungsstatistiken"
+
+msgid "Usage metrics across all active virtual pipe organ sample sets."
+msgstr "Nutzungskennzahlen aller aktiven Samplesets virtueller Pfeifenorgeln."
+
+msgid "Usage metrics for sample sets you created or maintain."
+msgstr "Nutzungskennzahlen für Samplesets, die Sie erstellt haben oder betreuen."
+
+msgid "Used %(used)s of %(total)s (%(pct)s%%)"
+msgstr "Belegt: %(used)s von %(total)s (%(pct)s %%)"
+
+msgid "Used: %(used)s of %(quota)s (%(pct)s%%) — Remaining: %(remaining)s"
+msgstr "Belegt: %(used)s von %(quota)s (%(pct)s %%) — Verbleibend: %(remaining)s"
+
+msgid "User Sponsorship"
+msgstr "Benutzer-Förderung"
+
+msgid "User Sponsorships"
+msgstr "Benutzer-Förderungen"
+
+msgid "Username"
+msgstr "Benutzername"
+
+msgid "Username must be 3–30 characters, start with a letter or number, and contain only letters, numbers, dots, underscores, or hyphens."
+msgstr "Der Benutzername muss 3–30 Zeichen lang sein, mit einem Buchstaben oder einer Ziffer beginnen und darf nur Buchstaben, Ziffern, Punkte, Unterstriche oder Bindestriche enthalten."
+
+msgid "Username or Email"
+msgstr "Benutzername oder E-Mail"
+
+msgid "Username or email address"
+msgstr "Benutzername oder E-Mail-Adresse"
+
+msgid "VPO"
+msgstr "VPO"
+
+msgid "VPO Console & Audio Setup"
+msgstr "VPO-Spieltisch & Audio-Ausstattung"
+
+msgid "VPO Software"
+msgstr "VPO-Software"
+
+msgid "VPO software"
+msgstr "VPO-Software"
+
+msgid "VPO software version"
+msgstr "VPO-Softwareversion"
+
+msgid "Verified"
+msgstr "Verifiziert"
+
+msgid "Verified Email"
+msgstr "Verifizierte E-Mail"
+
+msgid "Verified lossless FLAC cold archive"
+msgstr "Verifiziertes verlustfreies FLAC-Kaltarchiv"
+
+msgid "Verified lossless FLAC stored in Cold Archive"
+msgstr "Verifiziertes verlustfreies FLAC im Kaltarchiv gespeichert"
+
+msgid "Verify & Sign In"
+msgstr "Verifizieren & Anmelden"
+
+msgid "Verify SHA-256 media file checksums (detects bit-rot/tampering; slower on large libraries)"
+msgstr "SHA-256-Prüfsummen der Mediendateien verifizieren (erkennt Datenkorruption/Manipulation; bei großen Bibliotheken langsamer)"
+
+msgid "Verify database health, media storage files, pipeline invariants, denormalized counters, search index sync, and backup heartbeats."
+msgstr "Überprüfen Sie Datenbankzustand, Medienspeicherdateien, Pipeline-Invarianten, denormalisierte Zähler, Suchindex-Synchronisation und Backup-Heartbeats."
+
+msgid "Verifying browser…"
+msgstr "Browser wird überprüft…"
+
+msgid "View %(title)s"
+msgstr "%(title)s ansehen"
+
+msgid "View Audit Log"
+msgstr "Audit-Protokoll anzeigen"
+
+msgid "View My Music Stats"
+msgstr "Statistiken meiner Musik ansehen"
+
+msgid "View Profile"
+msgstr "Profil ansehen"
+
+msgid "View Public Profile"
+msgstr "Öffentliches Profil ansehen"
+
+msgid "View Sample Set"
+msgstr "Sampleset ansehen"
+
+msgid "View Supporter Perks"
+msgstr "Unterstützer-Vorteile ansehen"
+
+msgid "View all notifications"
+msgstr "Alle Benachrichtigungen anzeigen"
+
+msgid "View recording"
+msgstr "Aufnahme ansehen"
+
+msgid "Virtual Pipe Organ Concert Hall"
+msgstr "Konzertsaal für virtuelle Pfeifenorgeln"
+
+msgid "Virtual Pipe Organ Concert Hall & Archive"
+msgstr "Konzertsaal & Archiv für virtuelle Pfeifenorgeln"
+
+msgid "Virtual Pipe Organ Concert Hall & Community"
+msgstr "Konzertsaal & Community für virtuelle Pfeifenorgeln"
+
+msgid "Virtual Pipe Organ Sample Sets"
+msgstr "Samplesets virtueller Pfeifenorgeln"
+
+msgid "Virtual pipe organ console, audio interface, speakers/headphones, VPO software"
+msgstr "VPO-Spieltisch, Audio-Interface, Lautsprecher/Kopfhörer, VPO-Software"
+
+msgid "Visible to moderators only."
+msgstr "Nur für Moderatoren sichtbar."
+
+msgid "Visible to public guests (unauthenticated visitors)"
+msgstr "Für öffentliche Gäste sichtbar (nicht angemeldete Besucher)"
+
+msgid "Visible to signed-in musicians"
+msgstr "Für angemeldete Musiker sichtbar"
+
+msgid "Visit Forum"
+msgstr "Forum besuchen"
+
+msgid "Volume"
+msgstr "Lautstärke"
+
+msgid "Warn"
+msgstr "Warnung"
+
+msgid "Ways to Contribute"
+msgstr "Möglichkeiten zur Unterstützung"
+
+msgid "We could not find that recording, sample set, or page in the Concert Hall. It may have been moved or removed."
+msgstr "Wir konnten diese Aufnahme, dieses Sampleset oder diese Seite im Konzertsaal nicht finden. Möglicherweise wurde der Inhalt verschoben oder entfernt."
+
+msgid "We generated a verification token, but outgoing email delivery failed. Please try again later or contact an administrator."
+msgstr "Wir haben ein Bestätigungs-Token erstellt, aber der E-Mail-Versand ist fehlgeschlagen. Bitte versuchen Sie es später erneut oder wenden Sie sich an die Administration."
+
+msgid "Website"
+msgstr "Website"
+
+msgid "Website URL"
+msgstr "Website-URL"
+
+msgid "Welcome back, %(name)s."
+msgstr "Willkommen zurück, %(name)s."
+
+msgid "Welcome to the Concert Hall, %(username)s!"
+msgstr "Willkommen im Konzertsaal, %(username)s!"
+
+msgid "Welcome to the Concert Hall, %(username)s! We sent an optional verification link to your email address."
+msgstr "Willkommen im Konzertsaal, %(username)s! Wir haben einen optionalen Bestätigungslink an Ihre E-Mail-Adresse gesendet."
+
+msgid "Wet"
+msgstr "Hallig"
+
+msgid "What connects these recordings? (Markdown supported)"
+msgstr "Was verbindet diese Aufnahmen? (Markdown unterstützt)"
+
+msgid "What happens when you merge:"
+msgstr "Was beim Zusammenführen geschieht:"
+
+msgid "What will happen immediately:"
+msgstr "Was unmittelbar geschieht:"
+
+msgid "With MIDI"
+msgstr "Mit MIDI"
+
+msgid "Write a reply in Markdown…"
+msgstr "Antwort in Markdown schreiben…"
+
+msgid "Write the first comment (Markdown supported)..."
+msgstr "Schreiben Sie den ersten Kommentar (Markdown unterstützt)..."
+
+msgid "Write your message here… Markdown formatting is supported."
+msgstr "Schreiben Sie Ihre Nachricht hier… Markdown-Formatierung wird unterstützt."
+
+msgid "Write your post in Markdown (**bold**, *italic*, > quotes, lists, tables)…"
+msgstr "Schreiben Sie Ihren Beitrag in Markdown (**fett**, *kursiv*, > Zitate, Listen, Tabellen)…"
+
+msgid "Write your reply in Markdown…"
+msgstr "Schreiben Sie Ihre Antwort in Markdown…"
+
+msgid "Write your reply… Markdown formatting is supported."
+msgstr "Schreiben Sie Ihre Antwort… Markdown-Formatierung wird unterstützt."
+
+msgid "Year Built"
+msgstr "Baujahr"
+
+msgid "You"
+msgstr "Sie"
+
+msgid "You already have %(max)d active import tokens. Please revoke an unused token first."
+msgstr "Sie haben bereits %(max)d aktive Import-Tokens. Bitte widerrufen Sie zuerst ein ungenutztes Token."
+
+msgid "You are not authorized to view usage statistics for this sample set."
+msgstr "Sie sind nicht berechtigt, Nutzungsstatistiken für dieses Sampleset einzusehen."
+
+msgid "You are reacting too quickly. Please wait a moment."
+msgstr "Sie reagieren zu schnell. Bitte warten Sie einen Moment."
+
+msgid "You can only add tracks to your own playlists."
+msgstr "Sie können nur Ihren eigenen Wiedergabelisten Titel hinzufügen."
+
+msgid "You can only remove tracks from your own playlists."
+msgstr "Sie können nur aus Ihren eigenen Wiedergabelisten Titel entfernen."
+
+msgid "You can only view statistics for your own recordings unless you have Statistics Viewer access."
+msgstr "Sie können Statistiken nur für Ihre eigenen Aufnahmen einsehen, sofern Sie keinen Zugang als Statistik-Betrachter besitzen."
+
+msgid "You cannot block yourself."
+msgstr "Sie können sich nicht selbst blockieren."
+
+msgid "You cannot disconnect your only remaining sign-in method. Set a password or add a passkey first."
+msgstr "Sie können Ihre einzige verbleibende Anmeldemethode nicht trennen. Legen Sie zuerst ein Passwort fest oder fügen Sie einen Passkey hinzu."
+
+msgid "You cannot merge a sample set into itself."
+msgstr "Ein Sampleset kann nicht mit sich selbst zusammengeführt werden."
+
+msgid "You cannot open a direct message thread with yourself."
+msgstr "Sie können keine Direktnachrichten-Unterhaltung mit sich selbst beginnen."
+
+msgid "You cannot remove your only remaining sign-in method. Set a password or add another passkey/OAuth account first."
+msgstr "Sie können Ihre einzige verbleibende Anmeldemethode nicht entfernen. Legen Sie zuerst ein Passwort fest oder fügen Sie einen weiteren Passkey bzw. ein OAuth-Konto hinzu."
+
+msgid "You cannot send new direct messages to this user."
+msgstr "Sie können diesem Benutzer keine neuen Direktnachrichten senden."
+
+msgid "You do not currently have an active supporter tier. Supporting the platform is completely optional — all concert hall listening, uploading, and community features remain free for every organist."
+msgstr "Sie haben derzeit keine aktive Unterstützer-Stufe. Die Unterstützung der Plattform ist vollkommen freiwillig — alle Funktionen zum Anhören im Konzertsaal, zum Hochladen und für die Community bleiben für jeden Organisten kostenlos."
+
+msgid "You do not have permission to delete this post."
+msgstr "Sie haben keine Berechtigung, diesen Beitrag zu löschen."
+
+msgid "You do not have permission to delete this recording."
+msgstr "Sie haben keine Berechtigung, diese Aufnahme zu löschen."
+
+msgid "You do not have permission to edit this recording."
+msgstr "Sie haben keine Berechtigung, diese Aufnahme zu bearbeiten."
+
+msgid "You do not have permission to edit this sample set."
+msgstr "Sie haben keine Berechtigung, dieses Sampleset zu bearbeiten."
+
+msgid "You do not have permission to spam-nuke this privileged account."
+msgstr "Sie haben keine Berechtigung, eine Spam-Bereinigung für dieses privilegierte Konto durchzuführen."
+
+msgid "You do not have permission to view this page or perform that action. If you believe this is a mistake, please sign in with an authorized account."
+msgstr "Sie haben keine Berechtigung, diese Seite anzuzeigen oder diese Aktion auszuführen. Wenn Sie dies für einen Fehler halten, melden Sie sich bitte mit einem autorisierten Konto an."
+
+msgid "You don't have any playlists yet."
+msgstr "Sie haben noch keine Wiedergabelisten."
+
+msgid "You have added several sample sets recently. Please wait a little while before adding another."
+msgstr "Sie haben kürzlich mehrere Samplesets hinzugefügt. Bitte warten Sie eine Weile, bevor Sie ein weiteres eintragen."
+
+msgid "You have been signed out."
+msgstr "Sie wurden abgemeldet."
+
+msgid "You have blocked %(name)s."
+msgstr "Sie haben %(name)s blockiert."
+
+msgid "You have blocked this musician. Direct messages between you are disabled until you unblock them."
+msgstr "Sie haben diesen Musiker blockiert. Direktnachrichten zwischen Ihnen sind deaktiviert, bis Sie die Sperre aufheben."
+
+msgid "You have blocked this user. Unblock them on their profile to resume messaging."
+msgstr "Sie haben diesen Benutzer blockiert. Heben Sie die Sperre auf dessen Profil auf, um wieder Nachrichten auszutauschen."
+
+msgid "You have created too many import tokens recently. Please wait before creating another."
+msgstr "Sie haben kürzlich zu viele Import-Tokens erstellt. Bitte warten Sie, bevor Sie ein weiteres erstellen."
+
+msgid "You have created too many playlists recently. Please wait before creating another."
+msgstr "Sie haben kürzlich zu viele Wiedergabelisten erstellt. Bitte warten Sie, bevor Sie eine weitere erstellen."
+
+msgid "You have created too many recitals recently. Please wait before creating another."
+msgstr "Sie haben kürzlich zu viele Rezitale erstellt. Bitte warten Sie, bevor Sie ein weiteres erstellen."
+
+msgid "You have made too many sample set edits recently. Please wait before trying again."
+msgstr "Sie haben kürzlich zu viele Sampleset-Bearbeitungen vorgenommen. Bitte warten Sie, bevor Sie es erneut versuchen."
+
+msgid "You have no unread notifications right now."
+msgstr "Sie haben derzeit keine ungelesenen Benachrichtigungen."
+
+msgid "You have not created any Personal Import Tokens yet."
+msgstr "Sie haben noch keine persönlichen Import-Tokens erstellt."
+
+msgid "You have requested too many verification emails recently. Please try again later."
+msgstr "Sie haben in letzter Zeit zu viele Bestätigungs-E-Mails angefordert. Bitte versuchen Sie es später erneut."
+
+msgid "You have started too many discussions recently. Please wait a little while."
+msgstr "Sie haben kürzlich zu viele Diskussionen gestartet. Bitte warten Sie einen Moment."
+
+msgid "You have submitted too many reports recently. Please try later."
+msgstr "Sie haben kürzlich zu viele Meldungen eingereicht. Bitte versuchen Sie es später erneut."
+
+msgid "You have submitted too many reports recently. Please wait before flagging again."
+msgstr "Sie haben kürzlich zu viele Meldungen eingereicht. Bitte warten Sie, bevor Sie erneut etwas melden."
+
+msgid "You have unblocked %(name)s."
+msgstr "Sie haben die Sperre für %(name)s aufgehoben."
+
+msgid "You must confirm that you have the rights to publish this recording."
+msgstr "Sie müssen bestätigen, dass Sie über die Rechte zur Veröffentlichung dieser Aufnahme verfügen."
+
+msgid "You must type \"DELETE\" in all caps to confirm account deletion."
+msgstr "Sie müssen „DELETE“ in Großbuchstaben eingeben, um die Kontolöschung zu bestätigen."
+
+msgid "You:"
+msgstr "Sie:"
+
+msgid "YouTube Channel"
+msgstr "YouTube-Kanal"
+
+msgid "YouTube Channel URL"
+msgstr "YouTube-Kanal-URL"
+
+msgid "YouTube URL"
+msgstr "YouTube-URL"
+
+msgid "YouTube URL must be a valid http(s) URL."
+msgstr "Die YouTube-URL muss eine gültige http(s)-Adresse sein."
+
+msgid "YouTube Video URL"
+msgstr "YouTube-Video-URL"
+
+msgid "Your %(tier)s supporter tier is now active (+%(gb)s GiB bonus storage quota)."
+msgstr "Ihre Unterstützer-Stufe %(tier)s ist jetzt aktiv (+%(gb)s GiB zusätzliches Speicherkontingent)."
+
+msgid "Your Current Tier"
+msgstr "Ihre aktuelle Stufe"
+
+msgid "Your New Personal Import Token"
+msgstr "Ihr neues persönliches Import-Token"
+
+msgid "Your Personal Import Tokens"
+msgstr "Ihre persönlichen Import-Tokens"
+
+msgid "Your Reply (Markdown supported)"
+msgstr "Ihre Antwort (Markdown unterstützt)"
+
+msgid "Your Supporter Status & Storage Quota"
+msgstr "Ihr Unterstützer-Status & Speicherkontingent"
+
+msgid "Your account cannot create import tokens."
+msgstr "Mit Ihrem Konto können keine Import-Tokens erstellt werden."
+
+msgid "Your account cannot upload recordings."
+msgstr "Mit Ihrem Konto können keine Aufnahmen hochgeladen werden."
+
+msgid "Your account cannot use the migration importer."
+msgstr "Mit Ihrem Konto kann der Migrations-Importer nicht verwendet werden."
+
+msgid "Your account credentials, email, avatar, biography, and VPO console setup will be permanently erased."
+msgstr "Ihre Zugangsdaten, E-Mail-Adresse, Ihr Profilbild, Ihre Biografie und Ihre VPO-Spieltisch-Angaben werden dauerhaft gelöscht."
+
+msgid "Your account has been created and is awaiting moderator approval. You will be able to sign in once approved."
+msgstr "Ihr Konto wurde erstellt und wartet auf die Freigabe durch die Moderation. Nach der Freigabe können Sie sich anmelden."
+
+msgid "Your account has been permanently deleted, your recordings and media files have been queued for erasure, and your forum posts have been anonymized."
+msgstr "Ihr Konto wurde dauerhaft gelöscht, Ihre Aufnahmen und Mediendateien wurden zur Löschung vorgemerkt und Ihre Forenbeiträge wurden anonymisiert."
+
+msgid "Your account is currently suspended from uploading recordings."
+msgstr "Ihr Konto ist derzeit für das Hochladen von Aufnahmen gesperrt."
+
+msgid "Your account is protected by a TOTP authenticator app. You currently have %(count)s unused recovery code(s)."
+msgstr "Ihr Konto ist durch eine TOTP-Authenticator-App geschützt. Sie haben derzeit %(count)s ungenutzte(n) Wiederherstellungscode(s)."
+
+msgid "Your comment is awaiting moderator approval."
+msgstr "Ihr Kommentar wartet auf die Freigabe durch die Moderation."
+
+msgid "Your email address has been verified."
+msgstr "Ihre E-Mail-Adresse wurde verifiziert."
+
+msgid "Your email address is already verified."
+msgstr "Ihre E-Mail-Adresse ist bereits verifiziert."
+
+msgid "Your external provider did not share an email address."
+msgstr "Ihr externer Anbieter hat keine E-Mail-Adresse übermittelt."
+
+msgid "Your external sign-in session is invalid or has expired. Please try again."
+msgstr "Ihre externe Anmeldesitzung ist ungültig oder abgelaufen. Bitte versuchen Sie es erneut."
+
+msgid "Your first posts may briefly wait for moderator approval."
+msgstr "Ihre ersten Beiträge warten möglicherweise kurz auf die Freigabe durch die Moderation."
+
+msgid "Your forum posts will remain visible for thread continuity but will be anonymized under <strong>[deleted]</strong>."
+msgstr "Ihre Forenbeiträge bleiben für den Zusammenhang der Diskussionen sichtbar, werden jedoch unter <strong>[gelöscht]</strong> anonymisiert."
+
+msgid "Your message has been held for moderator review before delivery."
+msgstr "Ihre Nachricht wurde vor der Zustellung zur Prüfung durch die Moderation zurückgehalten."
+
+msgid "Your password"
+msgstr "Ihr Passwort"
+
+msgid "Your profile settings have been saved."
+msgstr "Ihre Profileinstellungen wurden gespeichert."
+
+msgid "Your two-factor verification session has expired. Please sign in again."
+msgstr "Ihre Sitzung zur Zwei-Faktor-Verifizierung ist abgelaufen. Bitte melden Sie sich erneut an."
+
+msgid "[deleted comment]"
+msgstr "[gelöschter Kommentar]"
+
+msgid "and more…"
+msgstr "und mehr…"
+
+msgid "baroque, toccata, bach, chorale, pedal"
+msgstr "barock, tokkata, bach, choral, pedal"
+
+msgid "baroque, toccata, bach, pedal"
+msgstr "barock, tokkata, bach, pedal"
+
+msgid "by"
+msgstr "von"
+
+msgid "by %(author)s"
+msgstr "von %(author)s"
+
+msgid "e.g. 3-manual MIDI console, Hauptwerk 8 / GrandOrgue, RME Babyface, Sennheiser HD800S..."
+msgstr "z. B. 3-manualiger MIDI-Spieltisch, Hauptwerk 8 / GrandOrgue, RME Babyface, Sennheiser HD800S..."
+
+msgid "e.g. Advent Chorale Preludes"
+msgstr "z. B. Advents-Choralvorspiele"
+
+msgid "e.g. BWV 565, Op. 42 No. 5"
+msgstr "z. B. BWV 565, Op. 42 Nr. 5"
+
+msgid "e.g. Browser Extension or Laptop CLI"
+msgstr "z. B. Browser-Erweiterung oder Laptop-CLI"
+
+msgid "e.g. Complete Bach Trio Sonatas — St. Bavo"
+msgstr "z. B. Sämtliche Bach-Triosonaten — St. Bavo"
+
+msgid "e.g. Hauptwerk VIII 8.1"
+msgstr "z. B. Hauptwerk VIII 8.1"
+
+msgid "e.g. I. Allegro, II. Adagio, III. Vivace"
+msgstr "z. B. I. Allegro, II. Adagio, III. Vivace"
+
+msgid "e.g. Leipzig, Germany"
+msgstr "z. B. Leipzig, Deutschland"
+
+msgid "e.g. MacBook Touch ID or YubiKey"
+msgstr "z. B. MacBook Touch ID oder YubiKey"
+
+msgid "e.g. Recommended registration for Bach BWV 542 on Silbermann?"
+msgstr "z. B. Empfohlene Registrierung für Bach BWV 542 auf Silbermann?"
+
+msgid "e.g. Registration notes for BWV 582"
+msgstr "z. B. Registrierungsnotizen zu BWV 582"
+
+msgid "e.g. Toccata and Fugue in D Minor"
+msgstr "z. B. Toccata und Fuge d-Moll"
+
+msgid "e.g. bach_fan_1685"
+msgstr "z. B. bach_fan_1685"
+
+msgid "e.g. bachfan"
+msgstr "z. B. bachfan"
+
+msgid "e.g. johann_bach"
+msgstr "z. B. johann_bach"
+
+msgid "e.g., 1685"
+msgstr "z. B. 1685"
+
+msgid "e.g., 1750"
+msgstr "z. B. 1750"
+
+msgid "e.g., 1885"
+msgstr "z. B. 1885"
+
+msgid "e.g., 3"
+msgstr "z. B. 3"
+
+msgid "e.g., 30"
+msgstr "z. B. 30"
+
+msgid "e.g., 50"
+msgstr "z. B. 50"
+
+msgid "e.g., 64"
+msgstr "z. B. 64"
+
+msgid "e.g., Abbaye aux Hommes, Caen"
+msgstr "z. B. Abbaye aux Hommes, Caen"
+
+msgid "e.g., Aristide Cavaillé-Coll, Arp Schnitger"
+msgstr "z. B. Aristide Cavaillé-Coll, Arp Schnitger"
+
+msgid "e.g., Bach, Johann Sebastian (leave blank to auto-fill)"
+msgstr "z. B. Bach, Johann Sebastian (leer lassen zum automatischen Ausfüllen)"
+
+msgid "e.g., Console view, Case facade, Principal pipes…"
+msgstr "z. B. Spieltischansicht, Orgelprospekt, Prinzipalpfeifen…"
+
+msgid "e.g., France, Germany, Netherlands"
+msgstr "z. B. Frankreich, Deutschland, Niederlande"
+
+msgid "e.g., German, French, Dutch"
+msgstr "z. B. Deutsch, Französisch, Niederländisch"
+
+msgid "e.g., Johann Sebastian Bach"
+msgstr "z. B. Johann Sebastian Bach"
+
+msgid "e.g., Sonus Paradisi, Piotr Grabowski"
+msgstr "z. B. Sonus Paradisi, Piotr Grabowski"
+
+msgid "e.g., St. Etienne Caen"
+msgstr "z. B. St. Etienne Caen"
+
+msgid "from"
+msgstr "von"
+
+msgid "https://example.org"
+msgstr "https://example.org"
+
+msgid "https://example.org/sample-set"
+msgstr "https://example.org/sample-set"
+
+msgid "https://youtube.com/@yourchannel"
+msgstr "https://youtube.com/@ihrkanal"
+
+msgid "matching “%(query)s”"
+msgstr "passend zu „%(query)s“"
+
+msgid "of %(total)s total · Max %(max_mb)s MB / file"
+msgstr "von insgesamt %(total)s · Max. %(max_mb)s MB / Datei"
+
+msgid "system"
+msgstr "System"
+
+msgid "you@example.com"
+msgstr "sie@example.com"
+
+msgid "— Choose a published recording —"
+msgstr "— Veröffentlichte Aufnahme auswählen —"
+
+msgid "— None / General —"
+msgstr "— Keine / Allgemein —"
+
+msgid "— Select Acoustics —"
+msgstr "— Akustik auswählen —"
+
+msgid "— Select Composer or use free-text —"
+msgstr "— Komponist auswählen oder Freitext nutzen —"
+
+msgid "— Select Period / Genre —"
+msgstr "— Epoche / Gattung auswählen —"
+
+msgid "— Select Platform —"
+msgstr "— Plattform auswählen —"
+
+msgid "— Select a recording —"
+msgstr "— Aufnahme auswählen —"
+
+msgid "— Select existing catalog entry —"
+msgstr "— Bestehenden Katalogeintrag auswählen —"
+
+msgid "%(count)s recording currently transcoding"
+msgid_plural "%(count)s recordings currently transcoding"
+msgstr[0] "%(count)s Aufnahme wird derzeit transkodiert"
+msgstr[1] "%(count)s Aufnahmen werden derzeit transkodiert"
+
+msgid "%(counter)s Stop"
+msgid_plural "%(counter)s Stops"
+msgstr[0] "%(counter)s Register"
+msgstr[1] "%(counter)s Register"
+
+msgid "%(counter)s comment"
+msgid_plural "%(counter)s comments"
+msgstr[0] "%(counter)s Kommentar"
+msgstr[1] "%(counter)s Kommentare"
+
+msgid "%(counter)s message"
+msgid_plural "%(counter)s messages"
+msgstr[0] "%(counter)s Nachricht"
+msgstr[1] "%(counter)s Nachrichten"
+
+msgid "%(counter)s movement"
+msgid_plural "%(counter)s movements"
+msgstr[0] "%(counter)s Satz"
+msgstr[1] "%(counter)s Sätze"
+
+msgid "%(counter)s owner"
+msgid_plural "%(counter)s owners"
+msgstr[0] "%(counter)s Besitzer"
+msgstr[1] "%(counter)s Besitzer"
+
+msgid "%(counter)s photo"
+msgid_plural "%(counter)s photos"
+msgstr[0] "%(counter)s Foto"
+msgstr[1] "%(counter)s Fotos"
+
+msgid "%(counter)s play"
+msgid_plural "%(counter)s plays"
+msgstr[0] "%(counter)s Wiedergabe"
+msgstr[1] "%(counter)s Wiedergaben"
+
+msgid "%(counter)s post"
+msgid_plural "%(counter)s posts"
+msgstr[0] "%(counter)s Beitrag"
+msgstr[1] "%(counter)s Beiträge"
+
+msgid "%(counter)s reaction"
+msgid_plural "%(counter)s reactions"
+msgstr[0] "%(counter)s Reaktion"
+msgstr[1] "%(counter)s Reaktionen"
+
+msgid "%(counter)s rec"
+msgid_plural "%(counter)s recs"
+msgstr[0] "%(counter)s Aufn."
+msgstr[1] "%(counter)s Aufn."
+
+msgid "%(counter)s recording"
+msgid_plural "%(counter)s recordings"
+msgstr[0] "%(counter)s Aufnahme"
+msgstr[1] "%(counter)s Aufnahmen"
+
+msgid "%(counter)s recording found"
+msgid_plural "%(counter)s recordings found"
+msgstr[0] "%(counter)s Aufnahme gefunden"
+msgstr[1] "%(counter)s Aufnahmen gefunden"
+
+msgid "%(counter)s stop"
+msgid_plural "%(counter)s stops"
+msgstr[0] "%(counter)s Register"
+msgstr[1] "%(counter)s Register"
+
+msgid "%(counter)s track"
+msgid_plural "%(counter)s tracks"
+msgstr[0] "%(counter)s Titel"
+msgstr[1] "%(counter)s Titel"
+
+msgid "<strong>%(counter)s</strong> post"
+msgid_plural "<strong>%(counter)s</strong> posts"
+msgstr[0] "<strong>%(counter)s</strong> Beitrag"
+msgstr[1] "<strong>%(counter)s</strong> Beiträge"
+
+msgid "<strong>%(counter)s</strong> topic"
+msgid_plural "<strong>%(counter)s</strong> topics"
+msgstr[0] "<strong>%(counter)s</strong> Thema"
+msgstr[1] "<strong>%(counter)s</strong> Themen"
+
+msgid "Browse %(counter)s organ and classical repertoire composer."
+msgid_plural "Browse %(counter)s organ and classical repertoire composers."
+msgstr[0] "Durchsuchen Sie %(counter)s Komponisten für Orgel- und klassisches Repertoire."
+msgstr[1] "Durchsuchen Sie %(counter)s Komponisten für Orgel- und klassisches Repertoire."
+
+msgid "Explore %(counter)s cataloged pipe organ sample set by builder, producer, acoustics, and VPO platform."
+msgid_plural "Explore %(counter)s cataloged pipe organ sample sets by builder, producer, acoustics, and VPO platform."
+msgstr[0] "Entdecken Sie %(counter)s katalogisiertes Pfeifenorgel-Sampleset nach Orgelbauer, Hersteller, Akustik und VPO-Plattform."
+msgstr[1] "Entdecken Sie %(counter)s katalogisierte Pfeifenorgel-Samplesets nach Orgelbauer, Hersteller, Akustik und VPO-Plattform."
+
+msgid "Inspect %(count_items)s detail item"
+msgid_plural "Inspect %(count_items)s detail items"
+msgstr[0] "%(count_items)s Detaileintrag ansehen"
+msgstr[1] "%(count_items)s Detaileinträge ansehen"
+
+msgid "Join the conversation in the <a href=\"%(url)s\" data-boost=\"true\">linked Forum Thread (%(counter)s post)</a>."
+msgid_plural "Join the conversation in the <a href=\"%(url)s\" data-boost=\"true\">linked Forum Thread (%(counter)s posts)</a>."
+msgstr[0] "Beteiligen Sie sich an der Diskussion im <a href=\"%(url)s\" data-boost=\"true\">verknüpften Forenthema (%(counter)s Beitrag)</a>."
+msgstr[1] "Beteiligen Sie sich an der Diskussion im <a href=\"%(url)s\" data-boost=\"true\">verknüpften Forenthema (%(counter)s Beiträge)</a>."
+
+msgid "Marked %(count)d notification as read."
+msgid_plural "Marked %(count)d notifications as read."
+msgstr[0] "%(count)d Benachrichtigung als gelesen markiert."
+msgstr[1] "%(count)d Benachrichtigungen als gelesen markiert."
+
+msgid "There is currently %(counter)s queued or running consistency check job in the background worker."
+msgid_plural "There are currently %(counter)s queued or running consistency check jobs in the background worker."
+msgstr[0] "Derzeit befindet sich %(counter)s eingereihter oder laufender Konsistenzprüfungs-Auftrag im Hintergrund-Worker."
+msgstr[1] "Derzeit befinden sich %(counter)s eingereihte oder laufende Konsistenzprüfungs-Aufträge im Hintergrund-Worker."
+
+msgid "and %(counter)s more organist."
+msgid_plural "and %(counter)s more organists."
+msgstr[0] "und %(counter)s weiterer Organist."
+msgstr[1] "und %(counter)s weitere Organisten."

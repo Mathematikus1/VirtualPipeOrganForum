@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load core_tags %}
+
+{% block title %}{% if is_edit %}{% blocktrans trimmed with name=sample_set.name %}Edit {{ name }}{% endblocktrans %}{% else %}{% trans "Add Sample Set" %}{% endif %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-container vpo-page" style="max-width: 860px;">
+  <p class="vpo-meta-text" style="margin: 0 0 0.75rem;">
+    {% if is_edit %}
+      <a href="{{ sample_set.get_absolute_url }}" data-boost="true">&larr; {% blocktrans trimmed with name=sample_set.name %}Back to {{ name }}{% endblocktrans %}</a>
+    {% else %}
+      <a href="{% url 'catalog:sample_set_list' %}" data-boost="true">&larr; {% trans "Back to Sample Sets" %}</a>
+    {% endif %}
+  </p>
+
+  <div class="vpo-page-header">
+    <div>
+      <h1 class="vpo-page-title">{% if is_edit %}{% trans "Edit Sample Set" %}{% else %}{% trans "Add a Virtual Pipe Organ Sample Set" %}{% endif %}</h1>
+      <p class="vpo-page-subtitle">
+        {% if is_edit %}
+          {% trans "Update specifications, Markdown description, or upload additional console and facade photographs." %}
+        {% else %}
+          {% trans "Contribute an organ sample set to the community directory so organists can tag recordings and share setups." %}
+        {% endif %}
+      </p>
+    </div>
+  </div>
+
+  <div class="vpo-card">
+    <form method="post" enctype="multipart/form-data" class="vpo-form">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="vpo-alert vpo-alert-error" role="alert">
+          <div>{{ form.non_field_errors }}</div>
+        </div>
+      {% endif %}
+
+      <div class="vpo-grid vpo-grid-2">
+        <div class="vpo-field">
+          <label for="{{ form.name.id_for_label }}" class="vpo-label">{{ form.name.label }} *</label>
+          {{ form.name }}
+          {% if form.name.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.name.errors|join:", " }}</span>{% endif %}
+        </div>
+
+        <div class="vpo-field">
+          <label for="{{ form.producer.id_for_label }}" class="vpo-label">{{ form.producer.label }} *</label>
+          {{ form.producer }}
+          {% if form.producer.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.producer.errors|join:", " }}</span>{% endif %}
+        </div>
+
+        <div class="vpo-field">
+          <label for="{{ form.organ_builder.id_for_label }}" class="vpo-label">{{ form.organ_builder.label }}</label>
+          {{ form.organ_builder }}
+          {% if form.organ_builder.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.organ_builder.errors|join:", " }}</span>{% endif %}
+        </div>
+
+        <div class="vpo-field">
+          <label for="{{ form.year_built.id_for_label }}" class="vpo-label">{{ form.year_built.label }}</label>
+          {{ form.year_built }}
+          {% if form.year_built.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.year_built.errors|join:", " }}</span>{% endif %}
+        </div>
+
+        <div class="vpo-field">
+          <label for="{{ form.location.id_for_label }}" class="vpo-label">{{ form.location.label }}</label>
+          {{ form.location }}
+          {% if form.location.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.location.errors|join:", " }}</span>{% endif %}
+        </div>
+
+        <div class="vpo-field">
+          <label for="{{ form.country.id_for_label }}" class="vpo-label">{{ form.country.label }}</label>
+          {{ form.country }}
+          {% if form.country.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.country.errors|join:", " }}</span>{% endif %}
+        </div>
+      </div>
+
+      <hr style="border: none; border-top: 1px solid var(--vpo-border); margin: 0.25rem 0;">
+
+      <div class="vpo-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+        <div class="vpo-field">
+          <label for="{{ form.manuals.id_for_label }}" class="vpo-label">{{ form.manuals.label }}</label>
+          {{ form.manuals }}
+          {% if form.manuals.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.manuals.errors|join:", " }}</span>{% endif %}
+        </div>
+
+        <div class="vpo-field">
+          <label for="{{ form.pedal_keys.id_for_label }}" class="vpo-label">{{ form.pedal_keys.label }}</label>
+          {{ form.pedal_keys }}
+          {% if form.pedal_keys.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.pedal_keys.errors|join:", " }}</span>{% endif %}
+        </div>
+
+        <div class="vpo-field">
+          <label for="{{ form.stops.id_for_label }}" class="vpo-label">{{ form.stops.label }}</label>
+          {{ form.stops }}
+          {% if form.stops.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.stops.errors|join:", " }}</span>{% endif %}
+        </div>
+
+        <div class="vpo-field">
+          <label for="{{ form.ranks.id_for_label }}" class="vpo-label">{{ form.ranks.label }}</label>
+          {{ form.ranks }}
+          {% if form.ranks.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.ranks.errors|join:", " }}</span>{% endif %}
+        </div>
+      </div>
+
+      <div class="vpo-grid vpo-grid-2">
+        <div class="vpo-field">
+          <label for="{{ form.acoustics.id_for_label }}" class="vpo-label">{{ form.acoustics.label }}</label>
+          {{ form.acoustics }}
+          {% if form.acoustics.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.acoustics.errors|join:", " }}</span>{% endif %}
+        </div>
+
+        <div class="vpo-field">
+          <label for="{{ form.official_url.id_for_label }}" class="vpo-label">{{ form.official_url.label }}</label>
+          {{ form.official_url }}
+          {% if form.official_url.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.official_url.errors|join:", " }}</span>{% endif %}
+        </div>
+      </div>
+
+      <div class="vpo-field">
+        <span class="vpo-label">{{ form.compatible_software.label }}</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.65rem 1.25rem; padding: 0.65rem 0.85rem; border: 1px solid var(--vpo-border); border-radius: var(--vpo-radius-sm); background: var(--vpo-bg);">
+          {% for checkbox in form.compatible_software %}
+            <label style="display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; font-size: 0.92rem;">
+              {{ checkbox.tag }} {{ checkbox.choice_label }}
+            </label>
+          {% empty %}
+            <span class="vpo-meta-text">{% trans "No VPO software entries configured yet." %}</span>
+          {% endfor %}
+        </div>
+        {% if form.compatible_software.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.compatible_software.errors|join:", " }}</span>{% endif %}
+      </div>
+
+      <div class="vpo-field">
+        <label style="display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: 600; font-size: 0.92rem;">
+          {{ form.is_free }}
+          <span>{% trans "This sample set is freely available (freeware / open-source / demo)" %}</span>
+        </label>
+        {% if form.is_free.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.is_free.errors|join:", " }}</span>{% endif %}
+      </div>
+
+      <div class="vpo-field">
+        <label for="{{ form.description.id_for_label }}" class="vpo-label">{{ form.description.label }}</label>
+        {{ form.description }}
+        <span class="vpo-help">{% trans "Markdown supported (headings, lists, tables, links)." %}</span>
+        {% if form.description.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.description.errors|join:", " }}</span>{% endif %}
+      </div>
+
+      <hr style="border: none; border-top: 1px solid var(--vpo-border); margin: 0.25rem 0;">
+
+      <div class="vpo-grid vpo-grid-2">
+        <div class="vpo-field">
+          <label for="{{ form.photo.id_for_label }}" class="vpo-label">{{ form.photo.label }}</label>
+          {{ form.photo }}
+          <span class="vpo-help">{{ form.photo.help_text }}</span>
+          {% if form.photo.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.photo.errors|join:", " }}</span>{% endif %}
+        </div>
+
+        <div class="vpo-field">
+          <label for="{{ form.photo_caption.id_for_label }}" class="vpo-label">{{ form.photo_caption.label }}</label>
+          {{ form.photo_caption }}
+          {% if form.photo_caption.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.photo_caption.errors|join:", " }}</span>{% endif %}
+        </div>
+      </div>
+
+      <div class="vpo-btn-group" style="margin-top: 0.5rem;">
+        <button type="submit" class="vpo-btn vpo-btn-primary">
+          {% if is_edit %}{% trans "Save Changes" %}{% else %}{% trans "Add Sample Set" %}{% endif %}
+        </button>
+        {% if is_edit %}
+          <a href="{{ sample_set.get_absolute_url }}" class="vpo-btn vpo-btn-ghost" data-boost="true">{% trans "Cancel" %}</a>
+        {% else %}
+          <a href="{% url 'catalog:sample_set_list' %}" class="vpo-btn vpo-btn-ghost" data-boost="true">{% trans "Cancel" %}</a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+
+  {% if is_edit and existing_photos %}
+    <section class="vpo-section">
+      <h2 class="vpo-section-title">{% blocktrans trimmed with count=existing_photos|length %}Existing Gallery Photos ({{ count }}){% endblocktrans %}</h2>
+      {% trans "Remove this photo from the gallery?" as confirm_remove_photo_msg %}
+      <div class="vpo-grid vpo-grid-3">
+        {% for photo in existing_photos %}
+          <div class="vpo-card" style="padding: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem;">
+            {% if photo and photo.image %}
+              <img
+                src="{{ photo.image.url }}"
+                alt="{{ photo.caption|default:sample_set.name }}"
+                style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--vpo-radius-sm); border: 1px solid var(--vpo-border);"
+              >
+            {% endif %}
+            {% if photo.caption %}
+              <p class="vpo-meta-text" style="margin: 0; font-size: 0.82rem;">{{ photo.caption }}</p>
+            {% endif %}
+            <form method="post" action="{% url 'catalog:sample_set_edit' sample_set.slug %}" style="margin-top: auto;">
+              {% csrf_token %}
+              <input type="hidden" name="delete_photo_id" value="{{ photo.id }}">
+              <button
+                type="submit"
+                class="vpo-btn vpo-btn-outline vpo-btn-xs"
+                onclick="return confirm('{{ confirm_remove_photo_msg|escapejs }}');"
+              >
+                {% trans "Remove Photo" %}
+              </button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

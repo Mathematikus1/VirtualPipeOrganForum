@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% load core_tags i18n %}
+
+{% block title %}{% blocktrans trimmed with partner_name=partner.display_name %}Conversation with {{ partner_name }}{% endblocktrans %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-container vpo-page" style="max-width: 860px;">
+  <div class="vpo-page-header">
+    <div>
+      <h1 class="vpo-page-title">{{ partner.display_name }}</h1>
+      <p class="vpo-page-subtitle">
+        {% trans "Direct message conversation with" %}
+        <a href="/accounts/u/{{ partner.username }}/" data-boost="true">@{{ partner.username }}</a>
+      </p>
+    </div>
+    <div class="vpo-btn-group">
+      <a href="/accounts/u/{{ partner.username }}/" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">
+        {% trans "View Profile" %}
+      </a>
+      <a href="{% url 'interactions:dm_inbox' %}" class="vpo-btn vpo-btn-ghost vpo-btn-sm" data-boost="true">
+        &larr; {% trans "All Messages" %}
+      </a>
+    </div>
+  </div>
+
+  {% if thread_messages %}
+    <div class="vpo-stack" style="margin-bottom: 1.75rem;">
+      {% for msg in thread_messages %}
+        {% if msg.sender_id == user.id %}
+          <article class="vpo-card" style="background: var(--vpo-surface-warm); border-left: 3px solid var(--vpo-gold);">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.5rem; flex-wrap: wrap;">
+              <div>
+                <strong>{% trans "You" %}</strong>
+                <span class="vpo-meta-text">(@{{ user.username }})</span>
+              </div>
+              <time class="vpo-meta-text" datetime="{{ msg.created_at|date:'c' }}">
+                {{ msg.created_at|date:"M j, Y · H:i" }} UTC
+              </time>
+            </div>
+            {% if msg.subject %}
+              <p style="margin: 0 0 0.45rem; font-weight: 600;">{{ msg.subject }}</p>
+            {% endif %}
+            <div class="vpo-prose">
+              {{ msg.body_markdown|markdown_html }}
+            </div>
+          </article>
+        {% else %}
+          <article class="vpo-card" style="border-left: 3px solid var(--vpo-burgundy);">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.5rem; flex-wrap: wrap;">
+              <div>
+                <a href="/accounts/u/{{ partner.username }}/" data-boost="true"><strong>{{ partner.display_name }}</strong></a>
+                <span class="vpo-meta-text">(@{{ partner.username }})</span>
+              </div>
+              <time class="vpo-meta-text" datetime="{{ msg.created_at|date:'c' }}">
+                {{ msg.created_at|date:"M j, Y · H:i" }} UTC
+              </time>
+            </div>
+            {% if msg.subject %}
+              <p style="margin: 0 0 0.45rem; font-weight: 600;">{{ msg.subject }}</p>
+            {% endif %}
+            <div class="vpo-prose">
+              {{ msg.body_markdown|markdown_html }}
+            </div>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="vpo-card vpo-empty-state" style="margin-bottom: 1.5rem;">
+      <h2 class="vpo-card-title">{% trans "Start the conversation" %}</h2>
+      <p class="vpo-meta-text">{% blocktrans trimmed with username=partner.username %}No messages exchanged with @{{ username }} yet.{% endblocktrans %}</p>
+    </div>
+  {% endif %}
+
+  {% if block_notice %}
+    <div class="vpo-alert vpo-alert-warning" role="status">
+      <span>{{ block_notice }}</span>
+    </div>
+  {% endif %}
+
+  {% if can_reply %}
+    <section class="vpo-card" aria-label="{% trans 'Reply' %}">
+      <h2 class="vpo-card-title" style="margin-bottom: 0.75rem;">{% blocktrans trimmed with partner_name=partner.display_name %}Reply to {{ partner_name }}{% endblocktrans %}</h2>
+
+      {% if form_error %}
+        <div class="vpo-alert vpo-alert-error" role="alert">
+          <span>{{ form_error }}</span>
+        </div>
+      {% endif %}
+
+      <form method="post" action="{% url 'interactions:dm_thread' partner.username %}" class="vpo-form">
+        {% csrf_token %}
+
+        <div class="vpo-field">
+          <label for="id_reply_subject" class="vpo-label">{% trans "Subject" %} <span class="vpo-meta-text">{% trans "(optional)" %}</span></label>
+          <input
+            type="text"
+            id="id_reply_subject"
+            name="subject"
+            class="vpo-input"
+            value="{{ draft_subject }}"
+            maxlength="200"
+            placeholder="{% trans 'Optional subject line' %}"
+          >
+        </div>
+
+        <div class="vpo-field">
+          <label for="id_reply_body" class="vpo-label">{% trans "Message" %}</label>
+          <textarea
+            id="id_reply_body"
+            name="body_markdown"
+            class="vpo-textarea"
+            rows="5"
+            placeholder="{% trans 'Write your reply… Markdown formatting is supported.' %}"
+            required
+          >{{ draft_body }}</textarea>
+          <span class="vpo-help">{% trans "Markdown formatting is sanitized and rendered automatically." %}</span>
+        </div>
+
+        <div class="vpo-btn-group">
+          <button type="submit" class="vpo-btn vpo-btn-primary">{% trans "Send Reply" %}</button>
+        </div>
+      </form>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

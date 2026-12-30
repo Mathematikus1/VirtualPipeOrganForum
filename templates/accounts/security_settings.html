@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Security Settings" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<section style="max-width: 880px; margin: 1.5rem auto;">
+  <div class="card vpo-card" style="margin-bottom: 1.5rem;">
+    <header style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+      <div>
+        <h1 style="margin: 0;">{% trans "Account Security" %}</h1>
+        <p class="muted" style="margin: 0.25rem 0 0;">{% trans "Manage email verification, two-factor authentication (TOTP), passkeys, and connected sign-in providers." %}</p>
+      </div>
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <a href="{% url 'accounts:profile_edit' %}" class="btn vpo-btn vpo-btn-outline vpo-btn-sm">{% trans "Profile Settings" %}</a>
+        <a href="{% url 'accounts:profile' user.username %}" class="btn vpo-btn vpo-btn-ghost vpo-btn-sm">{% trans "View Profile" %}</a>
+      </div>
+    </header>
+  </div>
+
+  {% if fresh_recovery_codes %}
+    <div class="card vpo-card vpo-alert-warning" role="region" aria-label="{% trans 'New Recovery Codes' %}" style="margin-bottom: 1.5rem; border: 2px solid var(--accent-gold, #c9a227);">
+      <h2 style="margin-top: 0;">{% trans "Save Your Two-Factor Recovery Codes" %}</h2>
+      <p>{% trans "Each recovery code can be used once if you lose access to your authenticator app. These codes will not be shown again." %}</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.5rem; margin: 1rem 0;">
+        {% for code in fresh_recovery_codes %}
+          <code style="display: block; padding: 0.45rem 0.65rem; border-radius: 6px; text-align: center; font-weight: 600; background: rgba(0,0,0,0.08);">{{ code }}</code>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- 1. Email Verification -->
+  <div class="card vpo-card" style="margin-bottom: 1.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+      <div>
+        <h2 style="margin: 0 0 0.35rem;">{% trans "Email Verification" %}</h2>
+        <p class="muted" style="margin: 0;">
+          {{ user.email }}
+          {% if user.email_verified %}
+            <span class="badge vpo-badge vpo-badge-status-approved">{% trans "Verified" %}</span>
+          {% else %}
+            <span class="badge vpo-badge vpo-badge-neutral">{% trans "Unverified (Optional)" %}</span>
+          {% endif %}
+        </p>
+      </div>
+      {% if not user.email_verified %}
+        <form method="post" action="{% url 'accounts:send_verification_email' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-primary vpo-btn vpo-btn-outline vpo-btn-sm">{% trans "Resend Verification Email" %}</button>
+        </form>
+      {% endif %}
+    </div>
+    <p class="muted" style="margin: 0.75rem 0 0; font-size: 0.9rem;">
+      {% trans "Email verification never blocks signing in or uploading recordings, and helps protect your account when linking external OAuth providers." %}
+    </p>
+  </div>
+
+  <!-- 2. Two-Factor Authentication (TOTP) -->
+  <div class="card vpo-card" style="margin-bottom: 1.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
+      <h2 style="margin: 0;">{% trans "Two-Factor Authentication (Authenticator App)" %}</h2>
+      {% if has_totp %}
+        <span class="badge vpo-badge vpo-badge-status-approved">{% trans "Enabled" %}</span>
+      {% else %}
+        <span class="badge vpo-badge vpo-badge-neutral">{% trans "Not Enabled" %}</span>
+      {% endif %}
+    </div>
+
+    {% if has_totp %}
+      <p class="muted">
+        {% blocktrans trimmed with count=remaining_recovery_codes %}Your account is protected by a TOTP authenticator app. You currently have {{ count }} unused recovery code(s).{% endblocktrans %}
+      </p>
+
+      <div class="grid-2 vpo-grid-2" style="gap: 1.25rem; margin-top: 1rem;">
+        <form method="post" action="{% url 'accounts:totp_regenerate_codes' %}" class="vpo-form" style="padding: 1rem; border: 1px solid var(--border, rgba(128,128,128,0.25)); border-radius: 8px;">
+          {% csrf_token %}
+          <h3 style="margin-top: 0;">{% trans "Regenerate Recovery Codes" %}</h3>
+          <p class="muted" style="font-size: 0.9rem;">{% trans "Invalidates all previous recovery codes and creates 10 fresh single-use codes." %}</p>
+          {% if has_usable_password %}
+            <div class="form-group vpo-field">
+              <label for="id_regen_password">{% trans "Current Password" %}</label>
+              <input type="password" id="id_regen_password" name="current_password" class="vpo-input" autocomplete="current-password">
+            </div>
+          {% endif %}
+          <div class="form-group vpo-field">
+            <label for="id_regen_totp">{% trans "Or Current 2FA Code" %}</label>
+            <input type="text" id="id_regen_totp" name="totp_code" class="vpo-input" autocomplete="one-time-code" placeholder="{% trans '123456' %}">
+          </div>
+          <button type="submit" class="btn vpo-btn vpo-btn-outline vpo-btn-sm">{% trans "Regenerate Recovery Codes" %}</button>
+        </form>
+
+        <form method="post" action="{% url 'accounts:totp_disable' %}" class="vpo-form" style="padding: 1rem; border: 1px solid var(--border, rgba(128,128,128,0.25)); border-radius: 8px;">
+          {% csrf_token %}
+          <h3 style="margin-top: 0;">{% trans "Disable Two-Factor Authentication" %}</h3>
+          <p class="muted" style="font-size: 0.9rem;">{% trans "Confirm with your current password or a valid 2FA code to turn off TOTP." %}</p>
+          {% if has_usable_password %}
+            <div class="form-group vpo-field">
+              <label for="id_disable_password">{% trans "Current Password" %}</label>
+              <input type="password" id="id_disable_password" name="current_password" class="vpo-input" autocomplete="current-password">
+            </div>
+          {% endif %}
+          <div class="form-group vpo-field">
+            <label for="id_disable_totp">{% trans "Or Current 2FA Code" %}</label>
+            <input type="text" id="id_disable_totp" name="totp_code" class="vpo-input" autocomplete="one-time-code" placeholder="{% trans '123456' %}">
+          </div>
+          <button type="submit" class="btn btn-danger vpo-btn vpo-btn-danger vpo-btn-sm">{% trans "Disable 2FA" %}</button>
+        </form>
+      </div>
+    {% elif pending_totp_device %}
+      <p>{% trans "Scan this QR code in your authenticator app (e.g. Aegis, Bitwarden, 1Password, Google Authenticator) or enter the secret manually:" %}</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; margin: 1rem 0;">
+        {% if pending_totp_qr_uri %}
+          <div style="background: #ffffff; padding: 0.75rem; border-radius: 8px; display: inline-block;">
+            <img src="{{ pending_totp_qr_uri }}" alt="{% trans 'TOTP QR Code' %}" style="display: block; max-width: 220px; height: auto;">
+          </div>
+        {% endif %}
+        <div style="flex: 1; min-width: 240px;">
+          <p style="margin-top: 0;"><strong>{% trans "Manual Setup Key:" %}</strong></p>
+          <code style="display: inline-block; padding: 0.4rem 0.75rem; border-radius: 6px; font-size: 1rem; letter-spacing: 0.08em; background: rgba(0,0,0,0.08);">{{ pending_totp_secret }}</code>
+
+          <form method="post" action="{% url 'accounts:totp_setup' %}" class="vpo-form" style="margin-top: 1rem;">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="confirm">
+            <div class="form-group vpo-field">
+              <label for="id_confirm_totp_code">{% trans "Enter 6-Digit Verification Code" %}</label>
+              <input type="text" id="id_confirm_totp_code" name="code" class="vpo-input" inputmode="numeric" autocomplete="one-time-code" placeholder="123456" required>
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary vpo-btn vpo-btn-primary vpo-btn-sm">{% trans "Activate 2FA" %}</button>
+            </div>
+          </form>
+
+          <form method="post" action="{% url 'accounts:totp_setup' %}" style="margin-top: 0.5rem;">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="cancel">
+            <button type="submit" class="btn vpo-btn vpo-btn-ghost vpo-btn-xs">{% trans "Cancel Setup" %}</button>
+          </form>
+        </div>
+      </div>
+    {% else %}
+      <p class="muted">{% trans "Add an extra layer of protection with a time-based one-time password (TOTP) app and single-use recovery codes." %}</p>
+      <form method="post" action="{% url 'accounts:totp_setup' %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="start">
+        <button type="submit" class="btn btn-primary vpo-btn vpo-btn-primary vpo-btn-sm">{% trans "Set Up Authenticator App (2FA)" %}</button>
+      </form>
+    {% endif %}
+  </div>
+
+  <!-- 3. Passkeys (WebAuthn / FIDO2) -->
+  <div class="card vpo-card" style="margin-bottom: 1.5rem;">
+    <h2 style="margin-top: 0;">{% trans "Passkeys (WebAuthn / FIDO2)" %}</h2>
+    <p class="muted">{% trans "Sign in quickly and securely using Touch ID, Face ID, Windows Hello, or a hardware security key." %}</p>
+
+    <div id="vpo-passkey-register-status" class="vpo-alert" role="status" hidden style="margin-bottom: 1rem;"></div>
+
+    <form
+      id="vpo-passkey-register-form"
+      class="vpo-form"
+      data-options-url="{% url 'accounts:passkey_register_options' %}"
+      data-verify-url="{% url 'accounts:passkey_register_verify' %}"
+      data-unsupported-msg="{% trans 'Passkeys are not supported in this browser.' %}"
+      data-prompt-msg="{% trans 'Follow your browser or device prompt to register this passkey...' %}"
+      data-cancelled-msg="{% trans 'Passkey registration was cancelled or timed out.' %}"
+      style="display: flex; gap: 0.75rem; align-items: flex-end; flex-wrap: wrap; margin-bottom: 1.25rem;"
+    >
+      {% csrf_token %}
+      <div class="form-group vpo-field" style="flex: 1; min-width: 220px; margin-bottom: 0;">
+        <label for="id_passkey_name">{% trans "Passkey Name" %}</label>
+        <input type="text" id="id_passkey_name" name="passkey_name" class="vpo-input" maxlength="120" placeholder="{% trans 'e.g. MacBook Touch ID or YubiKey' %}" required>
+      </div>
+      <button type="submit" class="btn btn-primary vpo-btn vpo-btn-primary vpo-btn-sm">{% trans "Add Passkey" %}</button>
+    </form>
+
+    {% if passkey_items %}
+      <ul style="list-style: none; padding: 0; margin: 0;">
+        {% for item in passkey_items %}
+          <li style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; padding: 0.75rem 0; border-top: 1px solid var(--border, rgba(128,128,128,0.2));">
+            <div>
+              <strong>{{ item.obj.name }}</strong>
+              <div class="muted" style="font-size: 0.85rem;">
+                {% blocktrans trimmed with created=item.obj.created_at|date:"M j, Y" %}Added {{ created }}{% endblocktrans %}
+                {% if item.obj.last_used_at %}
+                  · {% blocktrans trimmed with used=item.obj.last_used_at|date:"M j, Y H:i" %}Last used {{ used }}{% endblocktrans %}
+                {% endif %}
+              </div>
+            </div>
+            <form method="post" action="{% url 'accounts:passkey_delete' item.obj.id %}">
+              {% csrf_token %}
+              <button
+                type="submit"
+                class="btn btn-danger vpo-btn vpo-btn-danger vpo-btn-xs"
+                {% if not item.can_remove %}disabled title="{% trans 'Cannot remove your only sign-in method' %}"{% endif %}
+              >{% trans "Remove" %}</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted" style="margin-bottom: 0;">{% trans "No passkeys registered yet." %}</p>
+    {% endif %}
+  </div>
+
+  <!-- 4. Connected OAuth / SSO Accounts -->
+  <div class="card vpo-card">
+    <h2 style="margin-top: 0;">{% trans "Connected External Sign-In Accounts" %}</h2>
+    <p class="muted">{% trans "Connect Google, GitHub, or an OpenID Connect provider to sign in without typing your password." %}</p>
+
+    {% if social_items %}
+      <ul style="list-style: none; padding: 0; margin: 0 0 1rem;">
+        {% for item in social_items %}
+          <li style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; padding: 0.75rem 0; border-top: 1px solid var(--border, rgba(128,128,128,0.2));">
+            <div>
+              <strong>{{ item.obj.get_provider_display }}</strong>
+              {% if item.obj.email or item.obj.display_name %}
+                <span class="muted"> — {{ item.obj.email|default:item.obj.display_name }}</span>
+              {% endif %}
+            </div>
+            <form method="post" action="{% url 'accounts:oauth_disconnect' item.obj.id %}">
+              {% csrf_token %}
+              <button
+                type="submit"
+                class="btn btn-danger vpo-btn vpo-btn-danger vpo-btn-xs"
+                {% if not item.can_remove %}disabled title="{% trans 'Cannot disconnect your only sign-in method' %}"{% endif %}
+              >{% trans "Disconnect" %}</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">{% trans "No external sign-in accounts connected." %}</p>
+    {% endif %}
+
+    {% if available_oauth_providers %}
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem;">
+        {% for provider in available_oauth_providers %}
+          <form
+            method="post"
+            action="{% url 'accounts:oauth_start' provider.id %}"
+            style="display: inline;"
+            data-no-boost="true"
+          >
+            {% csrf_token %}
+            <button
+              type="submit"
+              class="btn vpo-btn vpo-btn-outline vpo-btn-sm"
+            >{% blocktrans trimmed with label=provider.label %}Connect {{ label }}{% endblocktrans %}</button>
+          </form>
+        {% endfor %}
+      </div>
+    {% elif not oauth_providers %}
+      <p class="muted" style="font-size: 0.85rem; margin-bottom: 0;">{% trans "No external OAuth providers are currently enabled on this server." %}</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/webauthn.js' %}" defer></script>
+{% endblock %}

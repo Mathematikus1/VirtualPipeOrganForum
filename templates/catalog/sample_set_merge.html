@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load core_tags %}
+
+{% block title %}{% blocktrans trimmed with name=source.name %}Merge Duplicate: {{ name }}{% endblocktrans %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-container vpo-page" style="max-width: 780px;">
+  <p class="vpo-meta-text" style="margin: 0 0 0.75rem;">
+    <a href="{{ source.get_absolute_url }}" data-boost="true">&larr; {% blocktrans trimmed with name=source.name %}Back to {{ name }}{% endblocktrans %}</a>
+  </p>
+
+  <div class="vpo-page-header">
+    <div>
+      <h1 class="vpo-page-title">{% trans "Merge Duplicate Sample Set" %}</h1>
+      <p class="vpo-page-subtitle">{% trans "Curator deduplication tool — consolidate linked data into a single canonical entry." %}</p>
+    </div>
+  </div>
+
+  <div class="vpo-callout" role="note" style="margin-bottom: 1.25rem;">
+    <strong>{% trans "What happens when you merge:" %}</strong>
+    {% blocktrans trimmed with name=source.name producer=source.producer %}
+      All linked recordings, gallery photos, organ owners, and community reactions on
+      <strong>{{ name }} ({{ producer }})</strong> will be transferred to the target sample set.
+      This duplicate entry will then be soft-deleted, and the action will be permanently recorded in the Audit Log.
+    {% endblocktrans %}
+  </div>
+
+  <div class="vpo-card" style="margin-bottom: 1.25rem;">
+    <h2 class="vpo-card-title">{% trans "Duplicate Source Entry" %}</h2>
+    <p style="margin: 0 0 0.75rem;">
+      <strong>{{ source.name }}</strong>
+      &middot; {{ source.producer }}
+      {% if source.organ_builder %} &middot; {{ source.organ_builder }}{% endif %}
+      {% if source.location_display %} &middot; {{ source.location_display }}{% endif %}
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+      <span class="vpo-badge vpo-badge-neutral">{% blocktrans trimmed count counter=source_recordings_count %}{{ counter }} recording{% plural %}{{ counter }} recordings{% endblocktrans %}</span>
+      <span class="vpo-badge vpo-badge-neutral">{% blocktrans trimmed count counter=source_photos_count %}{{ counter }} photo{% plural %}{{ counter }} photos{% endblocktrans %}</span>
+      <span class="vpo-badge vpo-badge-neutral">{% blocktrans trimmed count counter=source_owners_count %}{{ counter }} owner{% plural %}{{ counter }} owners{% endblocktrans %}</span>
+      <span class="vpo-badge vpo-badge-neutral">{% blocktrans trimmed count counter=source_reactions_count %}{{ counter }} reaction{% plural %}{{ counter }} reactions{% endblocktrans %}</span>
+    </div>
+  </div>
+
+  <div class="vpo-card">
+    <form method="post" class="vpo-form">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="vpo-alert vpo-alert-error" role="alert">
+          <div>{{ form.non_field_errors }}</div>
+        </div>
+      {% endif %}
+
+      <div class="vpo-field">
+        <label for="{{ form.target.id_for_label }}" class="vpo-label">{{ form.target.label }} *</label>
+        {{ form.target }}
+        <span class="vpo-help">{{ form.target.help_text }}</span>
+        {% if form.target.errors %}
+          <span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.target.errors|join:", " }}</span>
+        {% endif %}
+      </div>
+
+      <div class="vpo-field">
+        <label style="display: inline-flex; align-items: flex-start; gap: 0.55rem; cursor: pointer; font-size: 0.92rem;">
+          {{ form.confirm_merge }}
+          <span>{{ form.confirm_merge.label }}</span>
+        </label>
+        {% if form.confirm_merge.errors %}
+          <span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.confirm_merge.errors|join:", " }}</span>
+        {% endif %}
+      </div>
+
+      <div class="vpo-btn-group" style="margin-top: 0.5rem;">
+        {% blocktrans trimmed with name=source.name asvar confirm_merge_msg %}Merge {{ name }} into the selected target and soft-delete this duplicate?{% endblocktrans %}
+        <button
+          type="submit"
+          class="vpo-btn vpo-btn-danger"
+          onclick="return confirm('{{ confirm_merge_msg|escapejs }}');"
+        >
+          {% trans "Merge & Soft-Delete Duplicate" %}
+        </button>
+        <a href="{{ source.get_absolute_url }}" class="vpo-btn vpo-btn-ghost" data-boost="true">{% trans "Cancel" %}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

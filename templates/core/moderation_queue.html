@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% load core_tags i18n %}
+
+{% block title %}{% trans "Moderation Queue" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-container vpo-page">
+  <div class="vpo-page-header">
+    <div>
+      <h1 class="vpo-page-title">{% trans "Moderation Queue" %}</h1>
+      <p class="vpo-page-subtitle">{% trans "Review TL0 holds, community reports, and spam actions with reversible protection." %}</p>
+    </div>
+    <div class="vpo-page-actions">
+      {% if is_moderator %}
+        <a href="{% url 'catalog:freetext_curation' %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Free-Text Curation" %}</a>
+      {% endif %}
+      {% if user.is_staff or user.is_superuser %}
+        <a href="{% url 'core:audit_log' %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "View Audit Log" %}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="vpo-tabs" role="tablist">
+    <a href="?status=pending" class="vpo-tab{% if status_filter == 'pending' %} is-active{% endif %}" data-boost="true">
+      {% trans "Pending" %} <span class="vpo-badge vpo-badge-gold">{{ counts.pending }}</span>
+    </a>
+    <a href="?status=approved" class="vpo-tab{% if status_filter == 'approved' %} is-active{% endif %}" data-boost="true">
+      {% trans "Approved" %} <span class="vpo-badge">{{ counts.approved }}</span>
+    </a>
+    <a href="?status=rejected" class="vpo-tab{% if status_filter == 'rejected' %} is-active{% endif %}" data-boost="true">
+      {% trans "Rejected" %} <span class="vpo-badge">{{ counts.rejected }}</span>
+    </a>
+    <a href="?status=all" class="vpo-tab{% if status_filter == 'all' %} is-active{% endif %}" data-boost="true">
+      {% trans "All" %}
+    </a>
+  </div>
+
+  {% if enriched_items %}
+    <div class="vpo-stack">
+      {% for entry in enriched_items %}
+        {% with item=entry.item %}
+        <article class="vpo-card vpo-mod-card">
+          <div class="vpo-mod-card-head">
+            <div class="vpo-mod-badges">
+              <span class="vpo-badge vpo-badge-status-{{ item.status }}">{{ item.get_status_display }}</span>
+              <span class="vpo-badge vpo-badge-neutral">{{ item.get_target_type_display }}</span>
+              <span class="vpo-badge vpo-badge-outline">{{ item.get_reason_display }}</span>
+            </div>
+            <time class="vpo-meta-text" datetime="{{ item.created_at|date:'c' }}">
+              {{ item.created_at|date:"Y-m-d H:i" }} UTC
+            </time>
+          </div>
+
+          <div class="vpo-mod-body">
+            <h2 class="vpo-card-title">
+              {% if entry.target_url %}
+                <a href="{{ entry.target_url }}" data-boost="true">{{ entry.target_label }}</a>
+              {% else %}
+                {{ entry.target_label }}
+              {% endif %}
+            </h2>
+            <p class="vpo-meta-text">
+              {% trans "Target ID:" %} <code>{{ item.target_id }}</code>
+              {% if entry.target_owner %}
+                &middot; {% trans "Author:" %}
+                <a href="/accounts/u/{{ entry.target_owner.username }}/" data-boost="true">
+                  <strong>{{ entry.target_owner.username }}</strong>
+                </a>
+                (TL{{ entry.target_owner.trust_level|default:0 }})
+              {% endif %}
+              {% if item.reported_by %}
+                &middot; {% trans "Reported by:" %} <strong>{{ item.reported_by.username }}</strong>
+              {% endif %}
+            </p>
+
+            {% if item.details %}
+              <div class="vpo-callout">
+                {{ item.details|linebreaksbr }}
+              </div>
+            {% endif %}
+
+            {% if item.resolved_by %}
+              <p class="vpo-meta-text vpo-mod-resolution">
+                {% blocktrans trimmed with resolver=item.resolved_by.username resolved_date=item.resolved_at|date:"Y-m-d H:i" %}Resolved by <strong>{{ resolver }}</strong> on {{ resolved_date }} UTC{% endblocktrans %}
+                {% if item.resolution_note %} &mdash; "{{ item.resolution_note }}"{% endif %}
+              </p>
+            {% endif %}
+          </div>
+
+          {% if item.status == "pending" %}
+            <form action="{% url 'core:moderation_resolve' item.id %}" method="post" class="vpo-mod-actions">
+              {% csrf_token %}
+              <input
+                type="text"
+                name="resolution_note"
+                class="vpo-input vpo-input-sm"
+                placeholder="{% trans 'Optional moderation note (recorded in audit log)…' %}"
+              >
+              <div class="vpo-btn-group">
+                <button type="submit" name="action" value="approve" class="vpo-btn vpo-btn-success vpo-btn-sm">
+                  {% trans "Approve" %}
+                </button>
+                <button type="submit" name="action" value="reject" class="vpo-btn vpo-btn-outline vpo-btn-sm">
+                  {% trans "Reject" %}
+                </button>
+                {% if entry.can_nuke_owner %}
+                  {% blocktrans trimmed with username=entry.target_owner.username asvar nuke_confirm %}Safe Spam Nuke will ban {{ username }} and soft-delete all their content (reversible during retention window). Continue?{% endblocktrans %}
+                  <button
+                    type="submit"
+                    name="action"
+                    value="nuke"
+                    class="vpo-btn vpo-btn-danger vpo-btn-sm"
+                    onclick="return confirm('{{ nuke_confirm|escapejs }}');"
+                  >
+                    {% trans "Safe Spam Nuke" %}
+                  </button>
+                {% endif %}
+              </div>
+            </form>
+          {% endif %}
+        </article>
+        {% endwith %}
+      {% endfor %}
+    </div>
+
+    {% if page_obj.has_other_pages %}
+      <nav class="vpo-pagination" aria-label="{% trans 'Pagination' %}">
+        {% if page_obj.has_previous %}
+          <a href="?status={{ status_filter }}&page={{ page_obj.previous_page_number }}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">&larr; {% trans "Previous" %}</a>
+        {% endif %}
+        <span class="vpo-meta-text">{% blocktrans trimmed with current=page_obj.number total=page_obj.paginator.num_pages %}Page {{ current }} of {{ total }}{% endblocktrans %}</span>
+        {% if page_obj.has_next %}
+          <a href="?status={{ status_filter }}&page={{ page_obj.next_page_number }}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Next" %} &rarr;</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="vpo-card vpo-empty-state">
+      <h2>{% trans "All clear in the choir loft" %}</h2>
+      <p class="vpo-meta-text">{% blocktrans trimmed with filter=status_filter %}There are no moderation items matching the "{{ filter }}" filter.{% endblocktrans %}</p>
+    </div>
+  {% endif %}
+
+  {% if banned_users %}
+    <section class="vpo-section">
+      <h2 class="vpo-section-title">{% trans "Recently Banned / Nuked Accounts (Reversible)" %}</h2>
+      <div class="vpo-table-wrap">
+        <table class="vpo-table">
+          <thead>
+            <tr>
+              <th>{% trans "Username" %}</th>
+              <th>{% trans "Email" %}</th>
+              <th>{% trans "Deleted At" %}</th>
+              <th>{% trans "Action" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for u in banned_users %}
+              <tr>
+                <td><strong>{{ u.username }}</strong></td>
+                <td>{{ u.email }}</td>
+                <td>{{ u.deleted_at|date:"Y-m-d H:i"|default:"—" }}</td>
+                <td>
+                  <form action="{% url 'core:moderation_restore_user' u.pk %}" method="post" class="vpo-inline-form">
+                    {% csrf_token %}
+                    <button type="submit" class="vpo-btn vpo-btn-outline vpo-btn-xs">{% trans "Restore Account" %}</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

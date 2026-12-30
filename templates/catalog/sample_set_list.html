@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load core_tags %}
+
+{% block title %}{% trans "Sample Sets Directory" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-container vpo-page">
+  <div class="vpo-tabs" role="navigation" aria-label="{% trans 'Catalog sections' %}">
+    <a href="{% url 'catalog:sample_set_list' %}" class="vpo-tab is-active" data-boost="true">
+      {% trans "Sample Sets" %} <span class="vpo-badge vpo-badge-burgundy">{{ total_count }}</span>
+    </a>
+    <a href="{% url 'catalog:composer_list' %}" class="vpo-tab" data-boost="true">
+      {% trans "Composers" %}
+    </a>
+    {% if is_moderator %}
+      <a href="{% url 'catalog:freetext_curation' %}" class="vpo-tab" data-boost="true">
+        {% trans "Free-Text Curation" %}
+      </a>
+    {% endif %}
+  </div>
+
+  <div class="vpo-page-header">
+    <div>
+      <h1 class="vpo-page-title">{% trans "Virtual Pipe Organ Sample Sets" %}</h1>
+      <p class="vpo-page-subtitle">
+        {% blocktrans trimmed count counter=total_count %}Explore {{ counter }} cataloged pipe organ sample set by builder, producer, acoustics, and VPO platform.{% plural %}Explore {{ counter }} cataloged pipe organ sample sets by builder, producer, acoustics, and VPO platform.{% endblocktrans %}
+      </p>
+    </div>
+    {% if can_create_sample_set %}
+      <div class="vpo-btn-group">
+        <a href="{% url 'catalog:sample_set_create' %}" class="vpo-btn vpo-btn-primary vpo-btn-sm" data-boost="true">+ {% trans "Add Sample Set" %}</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <form method="get" action="{% url 'catalog:sample_set_list' %}" class="vpo-card" style="margin-bottom: 1.5rem;">
+    <div class="vpo-filter-bar" style="margin-bottom: 0.75rem;">
+      <input
+        type="search"
+        name="q"
+        value="{{ q }}"
+        class="vpo-input"
+        placeholder="{% trans 'Search organ name, builder, producer, city, country…' %}"
+        aria-label="{% trans 'Search sample sets' %}"
+        style="flex: 2 1 260px;"
+      >
+
+      <select name="producer" class="vpo-select" aria-label="{% trans 'Filter by producer' %}">
+        <option value="">{% trans "All Producers" %}</option>
+        {% for prod in producers %}
+          <option value="{{ prod }}"{% if producer == prod %} selected{% endif %}>{{ prod }}</option>
+        {% endfor %}
+      </select>
+
+      <select name="acoustics" class="vpo-select" aria-label="{% trans 'Filter by acoustics' %}">
+        <option value="">{% trans "All Acoustics" %}</option>
+        {% for val, label in acoustics_choices %}
+          <option value="{{ val }}"{% if acoustics == val %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="vpo-filter-bar" style="margin-bottom: 0;">
+      <select name="software" class="vpo-select" aria-label="{% trans 'Filter by compatible VPO software' %}">
+        <option value="">{% trans "All VPO Software" %}</option>
+        {% for sw in software_list %}
+          <option value="{{ sw.slug }}"{% if software == sw.slug %} selected{% endif %}>{{ sw.name }}</option>
+        {% endfor %}
+      </select>
+
+      <select name="is_free" class="vpo-select" aria-label="{% trans 'Filter by pricing' %}">
+        <option value="">{% trans "Free & Commercial" %}</option>
+        <option value="1"{% if is_free == "1" %} selected{% endif %}>{% trans "Free Sample Sets Only" %}</option>
+        <option value="0"{% if is_free == "0" %} selected{% endif %}>{% trans "Commercial Sample Sets Only" %}</option>
+      </select>
+
+      <select name="sort" class="vpo-select" aria-label="{% trans 'Sort sample sets' %}">
+        <option value="name"{% if sort == "name" %} selected{% endif %}>{% trans "Sort: Name (A–Z)" %}</option>
+        <option value="newest"{% if sort == "newest" %} selected{% endif %}>{% trans "Sort: Newest Added" %}</option>
+        <option value="most_reacted"{% if sort == "most_reacted" %} selected{% endif %}>{% trans "Sort: Most Reacted" %}</option>
+      </select>
+
+      <div class="vpo-btn-group">
+        <button type="submit" class="vpo-btn vpo-btn-primary vpo-btn-sm">{% trans "Filter" %}</button>
+        {% if has_active_filters %}
+          <a href="{% url 'catalog:sample_set_list' %}" class="vpo-btn vpo-btn-ghost vpo-btn-sm" data-boost="true">{% trans "Reset" %}</a>
+        {% endif %}
+      </div>
+    </div>
+  </form>
+
+  {% if sample_sets %}
+    <div class="vpo-grid vpo-grid-3">
+      {% for ss in sample_sets %}
+        <article class="vpo-card vpo-card-hover" style="display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+          <a href="{{ ss.get_absolute_url }}" data-boost="true" style="display: block; text-decoration: none; background: var(--vpo-surface-warm); aspect-ratio: 16 / 10; overflow: hidden; position: relative; border-bottom: 1px solid var(--vpo-border);">
+            {% with photo=ss.primary_photo %}
+              {% if photo and photo.image %}
+                <img
+                  src="{{ photo.image.url }}"
+                  alt="{{ photo.caption|default:ss.name }}"
+                  loading="lazy"
+                  style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                >
+              {% else %}
+                <div style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem; color: var(--vpo-ink-muted); padding: 1rem; text-align: center;">
+                  <span style="font-size: 2rem; color: var(--vpo-gold);" aria-hidden="true">&#9836;</span>
+                  <span style="font-size: 0.82rem; font-family: var(--vpo-font-serif);">{{ ss.organ_builder|default:ss.producer }}</span>
+                </div>
+              {% endif %}
+            {% endwith %}
+
+            <div style="position: absolute; top: 0.6rem; left: 0.6rem; display: flex; gap: 0.35rem; flex-wrap: wrap;">
+              <span class="vpo-badge vpo-badge-neutral">{{ ss.get_acoustics_display }}</span>
+              {% if ss.is_free %}
+                <span class="vpo-badge vpo-badge-status-approved">{% trans "Free" %}</span>
+              {% endif %}
+              {% if ss.is_pending_mod %}
+                <span class="vpo-badge vpo-badge-status-pending">{% trans "Pending Review" %}</span>
+              {% endif %}
+            </div>
+          </a>
+
+          <div style="padding: 1.05rem 1.15rem; display: flex; flex-direction: column; flex: 1 1 auto; gap: 0.5rem;">
+            <div>
+              <h2 class="vpo-card-title" style="margin-bottom: 0.2rem;">
+                <a href="{{ ss.get_absolute_url }}" data-boost="true">{{ ss.name }}</a>
+              </h2>
+              <p class="vpo-meta-text" style="margin: 0;">
+                <strong>{{ ss.producer }}</strong>
+                {% if ss.organ_builder %} &middot; {{ ss.organ_builder }}{% endif %}
+              </p>
+              {% if ss.location_display or ss.year_built %}
+                <p class="vpo-meta-text" style="margin: 0.15rem 0 0; font-size: 0.82rem;">
+                  {{ ss.location_display }}{% if ss.location_display and ss.year_built %} &middot; {% endif %}{% if ss.year_built %}{{ ss.year_built }}{% endif %}
+                </p>
+              {% endif %}
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.2rem;">
+              {% if ss.manuals %}
+                <span class="vpo-badge vpo-badge-outline">{% blocktrans trimmed with manuals=ss.manuals %}{{ manuals }} Man.{% endblocktrans %}</span>
+              {% endif %}
+              {% if ss.stops %}
+                <span class="vpo-badge vpo-badge-outline">{% blocktrans trimmed count counter=ss.stops %}{{ counter }} Stop{% plural %}{{ counter }} Stops{% endblocktrans %}</span>
+              {% endif %}
+              {% for sw in ss.compatible_software.all %}
+                <span class="vpo-badge">{{ sw.name }}</span>
+              {% endfor %}
+            </div>
+
+            <div style="margin-top: auto; padding-top: 0.65rem; border-top: 1px solid var(--vpo-border); display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem; color: var(--vpo-ink-muted);">
+              <span>{% blocktrans trimmed count counter=ss.owner_count %}{{ counter }} owner{% plural %}{{ counter }} owners{% endblocktrans %}</span>
+              <span>{% blocktrans trimmed count counter=ss.reaction_count %}{{ counter }} reaction{% plural %}{{ counter }} reactions{% endblocktrans %}</span>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    {% if page_obj.has_other_pages %}
+      <nav class="vpo-pagination" aria-label="{% trans 'Sample sets pagination' %}">
+        {% if page_obj.has_previous %}
+          <a href="?{% if filter_querystring %}{{ filter_querystring }}&{% endif %}page={{ page_obj.previous_page_number }}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">&larr; {% trans "Previous" %}</a>
+        {% endif %}
+        <span class="vpo-meta-text">{% blocktrans trimmed with page_num=page_obj.number total_pages=page_obj.paginator.num_pages %}Page {{ page_num }} of {{ total_pages }}{% endblocktrans %}</span>
+        {% if page_obj.has_next %}
+          <a href="?{% if filter_querystring %}{{ filter_querystring }}&{% endif %}page={{ page_obj.next_page_number }}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Next" %} &rarr;</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="vpo-card vpo-empty-state">
+      <h2>{% trans "No sample sets match your criteria" %}</h2>
+      <p class="vpo-meta-text">
+        {% if has_active_filters %}
+          {% trans "Try adjusting or resetting your search filters, or contribute a missing organ to the catalog." %}
+        {% else %}
+          {% trans "Be the first to catalog a Virtual Pipe Organ sample set for the community." %}
+        {% endif %}
+      </p>
+      <div class="vpo-btn-group" style="margin-top: 0.75rem;">
+        {% if has_active_filters %}
+          <a href="{% url 'catalog:sample_set_list' %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Clear Filters" %}</a>
+        {% endif %}
+        {% if can_create_sample_set %}
+          <a href="{% url 'catalog:sample_set_create' %}" class="vpo-btn vpo-btn-primary vpo-btn-sm" data-boost="true">+ {% trans "Add Sample Set" %}</a>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

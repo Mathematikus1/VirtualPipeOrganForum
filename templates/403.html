@@ -1,0 +1,117 @@
+{% load i18n %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% trans "403 Access Denied" %} — Virtual Pipe Organ</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background-color: #faf8f5;
+      color: #1c1917;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .vpo-error-card {
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      border: 1px solid #e5dfd5;
+      border-top: 4px solid #7c2d36;
+      border-radius: 14px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(28, 25, 23, 0.08);
+    }
+    .vpo-error-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #f7ebed;
+      color: #7c2d36;
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+    }
+    .vpo-error-code {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: #fbf4e6;
+      color: #966b2f;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-family: "Georgia", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: #1c1917;
+    }
+    p {
+      margin: 0 0 1.5rem;
+      color: #57534e;
+      font-size: 0.98rem;
+    }
+    .vpo-error-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .vpo-error-btn {
+      display: inline-block;
+      padding: 0.62rem 1.25rem;
+      border-radius: 8px;
+      background: #7c2d36;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+    }
+    .vpo-error-btn:hover { background: #64222a; }
+    .vpo-error-btn-outline {
+      background: transparent;
+      color: #7c2d36;
+      border: 1px solid #d4cbc0;
+    }
+    .vpo-error-btn-outline:hover { background: #f4f0e8; }
+    .vpo-error-footer {
+      margin-top: 1.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid #efeae0;
+      font-size: 0.84rem;
+      color: #78716c;
+    }
+  </style>
+</head>
+<body>
+  <main class="vpo-error-card" role="main">
+    <div class="vpo-error-mark" aria-hidden="true">&#9836;</div>
+    <div><span class="vpo-error-code">HTTP 403</span></div>
+    <h1>{% trans "Organ Loft Restricted" %}</h1>
+    <p>
+      {% trans "You do not have permission to view this page or perform that action. If you believe this is a mistake, please sign in with an authorized account." %}
+    </p>
+    <div class="vpo-error-actions">
+      <a href="/" class="vpo-error-btn">{% trans "Return to the Concert Hall" %}</a>
+      <a href="/accounts/login/" class="vpo-error-btn vpo-error-btn-outline">{% trans "Sign In" %}</a>
+    </div>
+    <div class="vpo-error-footer">Virtual Pipe Organ &middot; {% trans "Virtual Pipe Organ Concert Hall" %}</div>
+  </main>
+</body>
+</html>

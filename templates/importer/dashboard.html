@@ -1,0 +1,294 @@
+{% extends "base.html" %}
+{% load i18n core_tags %}
+
+{% block title %}{% trans "Import from Contrebombarde" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-page">
+  <div class="vpo-container" style="max-width: 1020px;">
+    <div class="vpo-page-header">
+      <div>
+        <h1 class="vpo-page-title">{% trans "Import from Contrebombarde" %}</h1>
+        <p class="vpo-page-subtitle">
+          {% trans "Migrate your musician profile, owned sample sets, and recordings using a short-lived Personal Import Token." %}
+        </p>
+      </div>
+      <div class="vpo-btn-group">
+        <a href="{% url 'recordings:upload_page' %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Upload Studio" %}</a>
+        <a href="{% url 'accounts:profile_edit' %}" class="vpo-btn vpo-btn-ghost vpo-btn-sm" data-boost="true">{% trans "Edit Profile" %}</a>
+      </div>
+    </div>
+
+    <!-- Migration Stats -->
+    <div class="vpo-grid vpo-grid-3" style="margin-bottom: 1.5rem;">
+      <div class="vpo-card">
+        <div class="vpo-meta-text">{% trans "Imported Recordings" %}</div>
+        <div style="font-family: var(--vpo-font-serif); font-size: 1.85rem; font-weight: 700; margin-top: 0.2rem;">
+          {{ imported_count }}
+        </div>
+        {% if imported_processing_count > 0 %}
+          <div class="vpo-help" style="margin-top: 0.25rem;">
+            {% blocktrans trimmed count count=imported_processing_count %}{{ count }} recording currently transcoding{% plural %}{{ count }} recordings currently transcoding{% endblocktrans %}
+          </div>
+        {% else %}
+          <div class="vpo-help" style="margin-top: 0.25rem;">{% trans "Duplicates are skipped automatically" %}</div>
+        {% endif %}
+      </div>
+
+      <div class="vpo-card">
+        <div class="vpo-meta-text">{% trans "Owned Sample Sets" %}</div>
+        <div style="font-family: var(--vpo-font-serif); font-size: 1.85rem; font-weight: 700; margin-top: 0.2rem;">
+          {{ owned_sample_sets_count }}
+        </div>
+        <div class="vpo-help" style="margin-top: 0.25rem;">{% trans "Synced to your public organist profile" %}</div>
+      </div>
+
+      <div class="vpo-card">
+        <div class="vpo-meta-text">{% trans "Remaining Storage Quota" %}</div>
+        <div style="font-family: var(--vpo-font-serif); font-size: 1.85rem; font-weight: 700; margin-top: 0.2rem;">
+          {{ remaining_quota_bytes|filesize_fmt }}
+        </div>
+        <div class="vpo-help" style="margin-top: 0.25rem;">
+          {% blocktrans trimmed with total=storage_quota_bytes|filesize_fmt max_mb=max_upload_mb %}of {{ total }} total · Max {{ max_mb }} MB / file{% endblocktrans %}
+        </div>
+      </div>
+    </div>
+
+    <!-- One-Time Newly Created Token Box -->
+    {% if new_token %}
+      <section class="vpo-card" aria-live="polite" style="margin-bottom: 1.5rem; border: 2px solid var(--vpo-gold); background: var(--vpo-gold-soft);">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+          <div>
+            <h2 class="vpo-card-title" style="color: var(--vpo-ink); margin-bottom: 0.25rem;">
+              {% trans "Your New Personal Import Token" %}
+            </h2>
+            <p class="vpo-meta-text" style="margin: 0;">
+              {% blocktrans trimmed with label=new_token_name|default:"Contrebombarde Migration" %}Token "{{ label }}" is shown only once. Copy it now and store it safely until your migration completes.{% endblocktrans %}
+            </p>
+          </div>
+          <span class="vpo-badge vpo-badge-gold">{% trans "Shown Once" %}</span>
+        </div>
+
+        <div style="display: flex; gap: 0.6rem; align-items: center; margin-top: 0.9rem; flex-wrap: wrap;">
+          <input
+            id="vpo-new-import-token"
+            type="text"
+            readonly
+            value="{{ new_token }}"
+            aria-label="{% trans 'Newly created Personal Import Token' %}"
+            class="vpo-input vpo-mono"
+            style="flex: 1 1 320px; background: var(--vpo-surface); font-weight: 600;"
+            onclick="this.select();"
+          >
+          <button
+            type="button"
+            class="vpo-btn vpo-btn-primary"
+            data-copied-label="{% trans 'Copied!' %}"
+            onclick="(function(btn){ var el=document.getElementById('vpo-new-import-token'); if(!el) return; el.select(); var txt=el.value; var orig=btn.textContent; var done=function(){ btn.textContent=btn.getAttribute('data-copied-label')||'Copied!'; setTimeout(function(){ btn.textContent=orig; }, 1800); }; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ try{ document.execCommand('copy'); }catch(e){} done(); }); } else { try{ document.execCommand('copy'); }catch(e){} done(); } })(this);"
+          >
+            {% trans "Copy Token" %}
+          </button>
+        </div>
+      </section>
+    {% endif %}
+
+    <!-- Create Token & Quick-Start Grid -->
+    <div class="vpo-grid vpo-grid-2" style="align-items: start; margin-bottom: 2rem;">
+      <!-- Generate Token Form -->
+      <section class="vpo-card">
+        <h2 class="vpo-card-title">{% trans "Generate Personal Import Token" %}</h2>
+        <p class="vpo-meta-text" style="margin-top: 0; margin-bottom: 1rem;">
+          {% trans "Tokens are stored only as SHA-256 hashes and can be revoked at any time." %}
+        </p>
+
+        <form method="post" action="{% url 'importer:token_create' %}" class="vpo-form" data-no-boost="true">
+          {% csrf_token %}
+          <div class="vpo-field">
+            <label for="id_token_name" class="vpo-label">{% trans "Token Label" %}</label>
+            <input
+              id="id_token_name"
+              type="text"
+              name="name"
+              maxlength="120"
+              value="{% trans 'Contrebombarde Migration' %}"
+              placeholder="{% trans 'e.g. Browser Extension or Laptop CLI' %}"
+              class="vpo-input"
+              required
+            >
+          </div>
+
+          <div class="vpo-field">
+            <label for="id_token_ttl" class="vpo-label">{% trans "Expiration" %}</label>
+            <select id="id_token_ttl" name="ttl_hours" class="vpo-select">
+              {% for hours, label in ttl_choices %}
+                <option value="{{ hours }}"{% if hours == 24 %} selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+            <span class="vpo-help">{% trans "Choose the shortest window needed to finish migrating your library." %}</span>
+          </div>
+
+          <div>
+            <button type="submit" class="vpo-btn vpo-btn-primary">{% trans "Generate Import Token" %}</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Quick-Start Tabs: Browser Extension & Python CLI -->
+      <section class="vpo-card">
+        <h2 class="vpo-card-title">{% trans "Quick-Start Migration Guide" %}</h2>
+
+        <div class="vpo-tabs" role="tablist" aria-label="{% trans 'Migration methods' %}" style="margin-top: 0.5rem;">
+          <button
+            type="button"
+            role="tab"
+            id="vpo-tab-ext"
+            class="vpo-tab is-active"
+            aria-selected="true"
+            aria-controls="vpo-panel-ext"
+            data-import-tab="ext"
+            style="background: transparent; border-top: 0; border-left: 0; border-right: 0; cursor: pointer;"
+            onclick="document.getElementById('vpo-tab-ext').classList.add('is-active');document.getElementById('vpo-tab-ext').setAttribute('aria-selected','true');document.getElementById('vpo-tab-cli').classList.remove('is-active');document.getElementById('vpo-tab-cli').setAttribute('aria-selected','false');document.getElementById('vpo-panel-ext').classList.remove('is-hidden');document.getElementById('vpo-panel-cli').classList.add('is-hidden');"
+          >
+            {% trans "Browser Extension (Chrome / Edge / Firefox)" %}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="vpo-tab-cli"
+            class="vpo-tab"
+            aria-selected="false"
+            aria-controls="vpo-panel-cli"
+            data-import-tab="cli"
+            style="background: transparent; border-top: 0; border-left: 0; border-right: 0; cursor: pointer;"
+            onclick="document.getElementById('vpo-tab-cli').classList.add('is-active');document.getElementById('vpo-tab-cli').setAttribute('aria-selected','true');document.getElementById('vpo-tab-ext').classList.remove('is-active');document.getElementById('vpo-tab-ext').setAttribute('aria-selected','false');document.getElementById('vpo-panel-cli').classList.remove('is-hidden');document.getElementById('vpo-panel-ext').classList.add('is-hidden');"
+          >
+            {% trans "Python CLI (cb-migrate)" %}
+          </button>
+        </div>
+
+        <!-- Tab 1: Browser Extension -->
+        <div id="vpo-panel-ext" role="tabpanel" aria-labelledby="vpo-tab-ext">
+          <ol style="margin: 0 0 0.9rem; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.92rem;">
+            <li>{% trans "Install and open the Contrebombarde Migration browser extension in Chrome, Edge, or Firefox." %}</li>
+            <li>{% trans "Sign in to your legacy Contrebombarde account in the same browser." %}</li>
+            <li>{% trans "Paste the Server URL below and your newly generated Personal Import Token into the extension." %}</li>
+            <li>{% trans "Review your profile, owned sample sets, and recordings, confirm your rights, and start migrating." %}</li>
+          </ol>
+
+          <div class="vpo-field">
+            <label for="vpo-server-url" class="vpo-label">{% trans "Target Server URL" %}</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <input
+                id="vpo-server-url"
+                type="text"
+                readonly
+                value="{{ server_url }}"
+                class="vpo-input vpo-mono"
+                onclick="this.select();"
+              >
+              <button
+                type="button"
+                class="vpo-btn vpo-btn-outline vpo-btn-sm vpo-nowrap"
+                data-copied-label="{% trans 'Copied!' %}"
+                onclick="(function(btn){ var el=document.getElementById('vpo-server-url'); if(!el) return; el.select(); var txt=el.value; var orig=btn.textContent; var done=function(){ btn.textContent=btn.getAttribute('data-copied-label')||'Copied!'; setTimeout(function(){ btn.textContent=orig; }, 1800); }; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ try{ document.execCommand('copy'); }catch(e){} done(); }); } else { try{ document.execCommand('copy'); }catch(e){} done(); } })(this);"
+              >
+                {% trans "Copy URL" %}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Python CLI -->
+        <div id="vpo-panel-cli" role="tabpanel" aria-labelledby="vpo-tab-cli" class="is-hidden">
+          <p class="vpo-meta-text" style="margin-top: 0; margin-bottom: 0.75rem;">
+            {% trans "Prefer the command line or migrating a large local archive? Run the open-source Python CLI tool against this server:" %}
+          </p>
+          <pre id="vpo-cli-snippet" style="margin: 0 0 0.75rem;"><code>cb-migrate \
+  --server "{{ server_url }}" \
+  --token "cbimp_YOUR_PERSONAL_TOKEN" \
+  --profile --recordings</code></pre>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+            <span class="vpo-help">{% trans "Add --dry-run first to preview without uploading." %}</span>
+            <button
+              type="button"
+              class="vpo-btn vpo-btn-outline vpo-btn-sm"
+              data-copy-text='cb-migrate --server "{{ server_url }}" --token "cbimp_YOUR_PERSONAL_TOKEN" --profile --recordings'
+              data-copied-label="{% trans 'Copied!' %}"
+              onclick="(function(btn){ var txt=btn.getAttribute('data-copy-text'); if(!txt) return; var orig=btn.textContent; var done=function(){ btn.textContent=btn.getAttribute('data-copied-label')||'Copied!'; setTimeout(function(){ btn.textContent=orig; }, 1800); }; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(); }); } else { var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(); } })(this);"
+            >
+              {% trans "Copy Command" %}
+            </button>
+          </div>
+        </div>
+
+        <div class="vpo-callout" style="margin-top: 1rem; margin-bottom: 0;">
+          {% trans "Imported recordings preserve their original publication dates, are transcoded in the background queue, and avoid flooding the forum with duplicate discussion threads." %}
+        </div>
+      </section>
+    </div>
+
+    <!-- Active & Recent Tokens Table -->
+    <section class="vpo-section" style="margin-top: 0;">
+      <h2 class="vpo-section-title">{% trans "Your Personal Import Tokens" %}</h2>
+
+      <div class="vpo-table-wrap">
+        <table class="vpo-table">
+          <thead>
+            <tr>
+              <th>{% trans "Label" %}</th>
+              <th>{% trans "Prefix" %}</th>
+              <th>{% trans "Status" %}</th>
+              <th>{% trans "Created" %}</th>
+              <th>{% trans "Expires" %}</th>
+              <th>{% trans "Last Used" %}</th>
+              <th style="text-align: right;">{% trans "Action" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for tok in tokens %}
+              <tr>
+                <td><strong>{{ tok.name }}</strong></td>
+                <td><code class="vpo-mono">{{ tok.token_prefix }}…</code></td>
+                <td>
+                  {% if tok.is_revoked %}
+                    <span class="vpo-badge vpo-badge-status-rejected">{% trans "Revoked" %}</span>
+                  {% elif tok.is_expired %}
+                    <span class="vpo-badge vpo-badge-neutral">{% trans "Expired" %}</span>
+                  {% else %}
+                    <span class="vpo-badge vpo-badge-status-approved">{% trans "Active" %}</span>
+                  {% endif %}
+                </td>
+                <td class="vpo-nowrap vpo-meta-text">{{ tok.created_at|date:"Y-m-d H:i" }}</td>
+                <td class="vpo-nowrap vpo-meta-text">{{ tok.expires_at|date:"Y-m-d H:i" }}</td>
+                <td class="vpo-nowrap vpo-meta-text">
+                  {% if tok.last_used_at %}
+                    {{ tok.last_used_at|date:"Y-m-d H:i" }}
+                  {% else %}
+                    {% trans "Never" %}
+                  {% endif %}
+                </td>
+                <td style="text-align: right;">
+                  {% if tok.is_active %}
+                    <form method="post" action="{% url 'importer:token_revoke' tok.pk %}" class="vpo-inline-form" data-no-boost="true">
+                      {% csrf_token %}
+                      <button type="submit" class="vpo-btn vpo-btn-danger vpo-btn-xs">{% trans "Revoke" %}</button>
+                    </form>
+                  {% else %}
+                    <span class="vpo-meta-text">—</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="7" class="vpo-empty-cell">
+                  {% trans "You have not created any Personal Import Tokens yet." %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load core_tags %}
+
+{% block title %}{% trans "Concert Hall Charts" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-page">
+  <div class="vpo-container">
+    <div class="vpo-page-header">
+      <div>
+        <h1 class="vpo-page-title">{% trans "Concert Hall Charts" %}</h1>
+        <p class="vpo-page-subtitle">
+          {% if period == "all" %}
+            {% trans "All-time community favorites across listens, reactions, and forum discussions." %}
+          {% else %}
+            {% trans "Rolling 30-day highlights across verified listens, reactions, and forum discussions." %}
+          {% endif %}
+        </p>
+      </div>
+
+      <div class="vpo-btn-group">
+        <a
+          href="{% url 'recordings:charts' %}?period=month"
+          class="vpo-btn vpo-btn-sm {% if period == 'month' %}vpo-btn-primary{% else %}vpo-btn-outline{% endif %}"
+          data-boost="true"
+        >{% trans "Last 30 Days" %}</a>
+        <a
+          href="{% url 'recordings:charts' %}?period=all"
+          class="vpo-btn vpo-btn-sm {% if period == 'all' %}vpo-btn-primary{% else %}vpo-btn-outline{% endif %}"
+          data-boost="true"
+        >{% trans "All-Time" %}</a>
+      </div>
+    </div>
+
+    <div class="vpo-grid vpo-grid-3" style="align-items: start;">
+      <!-- Most Played -->
+      <section class="vpo-card">
+        <h2 class="vpo-section-title" style="margin-bottom: 1rem;">{% trans "Most Played" %}</h2>
+        {% if most_played %}
+          <div class="vpo-stack" style="gap: 0.85rem;">
+            {% for row in most_played %}
+              <div style="display: flex; flex-direction: column; gap: 0.35rem;">
+                <div style="display: flex; align-items: center; gap: 0.65rem;">
+                  <span class="vpo-mono" style="font-weight: 700; color: var(--vpo-gold); width: 1.5rem; text-align: right; flex-shrink: 0;">#{{ row.rank }}</span>
+                  {% if row.recording.primary_stream_url %}
+                    <button
+                      type="button"
+                      class="vpo-play-btn"
+                      style="width: 2rem; height: 2rem; font-size: 0.8rem;"
+                      data-play-track="{{ row.recording.id }}"
+                      data-track-id="{{ row.recording.id }}"
+                      data-track-json="{{ row.recording.player_payload_json }}"
+                      aria-label="{% blocktrans trimmed with title=row.recording.title %}Play {{ title }}{% endblocktrans %}"
+                    >&#9654;</button>
+                  {% endif %}
+                  <div style="min-width: 0; flex: 1;">
+                    <a href="{{ row.recording.get_absolute_url }}" data-boost="true" style="font-weight: 600; color: var(--vpo-ink); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                      {{ row.recording.title }}
+                    </a>
+                    <div class="vpo-meta-text" style="font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                      {% if row.recording.composer_display %}{{ row.recording.composer_display }} &middot; {% endif %}{{ row.recording.uploader.display_name }}
+                    </div>
+                  </div>
+                  <span class="vpo-badge vpo-badge-neutral vpo-nowrap">{{ row.metric }}</span>
+                </div>
+                <div class="vpo-chart-bar-wrap">
+                  <div class="vpo-chart-bar" style="width: {{ row.percent }}%;"></div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="vpo-meta-text">{% trans "No play activity recorded for this window yet." %}</p>
+        {% endif %}
+      </section>
+
+      <!-- Most Reacted -->
+      <section class="vpo-card">
+        <h2 class="vpo-section-title" style="margin-bottom: 1rem;">{% trans "Most Reacted" %}</h2>
+        {% if most_reacted %}
+          <div class="vpo-stack" style="gap: 0.85rem;">
+            {% for row in most_reacted %}
+              <div style="display: flex; flex-direction: column; gap: 0.35rem;">
+                <div style="display: flex; align-items: center; gap: 0.65rem;">
+                  <span class="vpo-mono" style="font-weight: 700; color: var(--vpo-gold); width: 1.5rem; text-align: right; flex-shrink: 0;">#{{ row.rank }}</span>
+                  {% if row.recording.primary_stream_url %}
+                    <button
+                      type="button"
+                      class="vpo-play-btn"
+                      style="width: 2rem; height: 2rem; font-size: 0.8rem;"
+                      data-play-track="{{ row.recording.id }}"
+                      data-track-id="{{ row.recording.id }}"
+                      data-track-json="{{ row.recording.player_payload_json }}"
+                      aria-label="{% blocktrans trimmed with title=row.recording.title %}Play {{ title }}{% endblocktrans %}"
+                    >&#9654;</button>
+                  {% endif %}
+                  <div style="min-width: 0; flex: 1;">
+                    <a href="{{ row.recording.get_absolute_url }}" data-boost="true" style="font-weight: 600; color: var(--vpo-ink); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                      {{ row.recording.title }}
+                    </a>
+                    <div class="vpo-meta-text" style="font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                      {% if row.recording.composer_display %}{{ row.recording.composer_display }} &middot; {% endif %}{{ row.recording.uploader.display_name }}
+                    </div>
+                  </div>
+                  <span class="vpo-badge vpo-badge-neutral vpo-nowrap">{{ row.metric }}</span>
+                </div>
+                <div class="vpo-chart-bar-wrap">
+                  <div class="vpo-chart-bar" style="width: {{ row.percent }}%;"></div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="vpo-meta-text">{% trans "No reactions recorded for this window yet." %}</p>
+        {% endif %}
+      </section>
+
+      <!-- Most Discussed -->
+      <section class="vpo-card">
+        <h2 class="vpo-section-title" style="margin-bottom: 1rem;">{% trans "Most Discussed" %}</h2>
+        {% if most_discussed %}
+          <div class="vpo-stack" style="gap: 0.85rem;">
+            {% for row in most_discussed %}
+              <div style="display: flex; flex-direction: column; gap: 0.35rem;">
+                <div style="display: flex; align-items: center; gap: 0.65rem;">
+                  <span class="vpo-mono" style="font-weight: 700; color: var(--vpo-gold); width: 1.5rem; text-align: right; flex-shrink: 0;">#{{ row.rank }}</span>
+                  {% if row.recording.primary_stream_url %}
+                    <button
+                      type="button"
+                      class="vpo-play-btn"
+                      style="width: 2rem; height: 2rem; font-size: 0.8rem;"
+                      data-play-track="{{ row.recording.id }}"
+                      data-track-id="{{ row.recording.id }}"
+                      data-track-json="{{ row.recording.player_payload_json }}"
+                      aria-label="{% blocktrans trimmed with title=row.recording.title %}Play {{ title }}{% endblocktrans %}"
+                    >&#9654;</button>
+                  {% endif %}
+                  <div style="min-width: 0; flex: 1;">
+                    <a href="{{ row.recording.get_absolute_url }}" data-boost="true" style="font-weight: 600; color: var(--vpo-ink); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                      {{ row.recording.title }}
+                    </a>
+                    <div class="vpo-meta-text" style="font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                      {% if row.recording.composer_display %}{{ row.recording.composer_display }} &middot; {% endif %}{{ row.recording.uploader.display_name }}
+                    </div>
+                  </div>
+                  <span class="vpo-badge vpo-badge-neutral vpo-nowrap">{{ row.metric }}</span>
+                </div>
+                <div class="vpo-chart-bar-wrap">
+                  <div class="vpo-chart-bar" style="width: {{ row.percent }}%;"></div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="vpo-meta-text">{% trans "No discussion activity for this window yet." %}</p>
+        {% endif %}
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}

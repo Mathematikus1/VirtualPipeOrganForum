@@ -1,0 +1,407 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static core_tags interaction_tags sponsorship_tags %}
+
+{% block title %}{{ recording.title }}{% if recording.composer_display %} — {{ recording.composer_display }}{% endif %} | {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-page">
+  <div class="vpo-container">
+
+    <!-- Status Banners (Processing / Pending Moderation / Failed / Deleted) -->
+    {% if recording.status == "processing" or recording.status == "uploading" %}
+      <div
+        id="vpo-processing-banner"
+        class="vpo-alert vpo-alert-warning"
+        role="status"
+        data-status-url="{{ job_status_url }}"
+        style="margin-bottom: 1.25rem;"
+      >
+        <div>
+          <strong>{% trans "Processing your audio recording…" %}</strong>
+          <div id="vpo-processing-label" class="vpo-meta-text" style="color: inherit;">
+            {% trans "Transcoding Opus/AAC streams, extracting waveform peaks, measuring EBU R128 loudness, and verifying lossless cold archive. This page will refresh automatically when ready." %}
+          </div>
+        </div>
+        <button type="button" class="vpo-btn vpo-btn-outline vpo-btn-xs" onclick="window.location.reload()">{% trans "Refresh" %}</button>
+      </div>
+    {% elif recording.status == "pending_mod" %}
+      <div class="vpo-alert vpo-alert-info" role="status" style="margin-bottom: 1.25rem;">
+        <span><strong>{% trans "Pending Moderator Review:" %}</strong> {% trans "Audio transcoding succeeded and your recording is awaiting moderator approval before appearing publicly." %}</span>
+      </div>
+    {% elif recording.status == "failed" %}
+      <div class="vpo-alert vpo-alert-error" role="alert" style="margin-bottom: 1.25rem;">
+        <div>
+          <strong>{% trans "Audio Processing Failed" %}</strong>
+          {% if latest_job_error %}
+            {% if user.is_staff or user.is_superuser %}
+              <pre style="margin-top: 0.5rem; font-size: 0.8rem; max-height: 160px;">{{ latest_job_error }}</pre>
+            {% else %}
+              <div class="vpo-meta-text" style="color: inherit;">{{ latest_job_error }}</div>
+            {% endif %}
+          {% else %}
+            <div class="vpo-meta-text" style="color: inherit;">{% trans "The uploaded file could not be processed as valid audio." %}</div>
+          {% endif %}
+        </div>
+      </div>
+    {% elif recording.status == "deleted" %}
+      <div class="vpo-alert vpo-alert-error" role="alert" style="margin-bottom: 1.25rem;">
+        <span><strong>{% trans "Soft-Deleted Recording:" %}</strong> {% trans "Visible to moderators only." %}</span>
+      </div>
+    {% endif %}
+
+    <!-- Recording Header & Primary Player Card -->
+    <section class="vpo-card" style="margin-bottom: 1.5rem; padding: 1.5rem;">
+      <div style="display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start; justify-content: space-between;">
+        <div style="display: flex; gap: 1.15rem; align-items: flex-start; flex: 1 1 420px; min-width: 0;">
+          {% if recording.primary_stream_url %}
+            <button
+              type="button"
+              class="vpo-play-btn"
+              style="width: 3.6rem; height: 3.6rem; font-size: 1.3rem;"
+              data-play-track="{{ recording.id }}"
+              data-track-id="{{ recording.id }}"
+              data-track-json="{{ recording.player_payload_json }}"
+              aria-label="{% blocktrans trimmed with title=recording.title %}Play {{ title }}{% endblocktrans %}"
+            >&#9654;</button>
+          {% endif %}
+
+          <div style="min-width: 0; flex: 1;">
+            <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-bottom: 0.35rem;">
+              {% if recording.catalogue_number %}
+                <span class="vpo-badge vpo-badge-gold">{{ recording.catalogue_number }}</span>
+              {% endif %}
+              {% if recording.is_archive_verified %}
+                <span class="vpo-badge vpo-badge-status-approved" title="{% trans 'Verified lossless FLAC stored in Cold Archive' %}">{% trans "FLAC Archived" %}</span>
+              {% endif %}
+              {% if recording.is_live_performance %}
+                <span class="vpo-badge vpo-badge-neutral">{% trans "Live Performance" %}</span>
+              {% else %}
+                <span class="vpo-badge vpo-badge-outline">{% trans "MIDI-Rendered" %}</span>
+              {% endif %}
+              {% if recording.acoustics %}
+                <span class="vpo-badge vpo-badge-neutral">{{ recording.get_acoustics_display }}</span>
+              {% endif %}
+            </div>
+
+            <h1 class="vpo-page-title" style="margin-bottom: 0.3rem;">{{ recording.title }}</h1>
+
+            <div class="vpo-meta-text" style="font-size: 0.96rem;">
+              {% if recording.composer_display %}
+                <span><strong>{{ recording.composer_display }}</strong></span> &middot;
+              {% endif %}
+              {% trans "Performed by" %}
+              <a href="/accounts/u/{{ recording.uploader.username }}/" data-boost="true" style="font-weight: 600;">
+                {{ recording.uploader.display_name }}
+              </a>
+              {% supporter_badge recording.uploader %}
+              {% if recording.published_at %}
+                &middot; {% blocktrans trimmed with pub_date=recording.published_at|date:"M j, Y" %}Published {{ pub_date }}{% endblocktrans %}
+              {% else %}
+                &middot; {% blocktrans trimmed with created_date=recording.created_at|date:"M j, Y" %}Uploaded {{ created_date }}{% endblocktrans %}
+              {% endif %}
+            </div>
+
+            <!-- Technical Audio Badges -->
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; font-size: 0.82rem; color: var(--vpo-ink-secondary);">
+              {% if recording.duration_sec %}
+                <span class="vpo-badge vpo-badge-outline vpo-mono">{{ recording.duration_sec|duration_fmt }}</span>
+              {% endif %}
+              {% if recording.safe_integrated_lufs is not None %}
+                <span class="vpo-badge vpo-badge-outline vpo-mono" title="{% trans 'EBU R128 Integrated Loudness' %}">
+                  {{ recording.safe_integrated_lufs|floatformat:1 }} LUFS
+                </span>
+              {% endif %}
+              {% if recording.safe_true_peak_db is not None %}
+                <span class="vpo-badge vpo-badge-outline vpo-mono" title="{% trans 'True Peak' %}">
+                  TP {{ recording.safe_true_peak_db|floatformat:1 }} dBTP
+                </span>
+              {% endif %}
+              {% if recording.codec_summary %}
+                <span class="vpo-badge vpo-badge-outline vpo-mono">{{ recording.codec_summary }}</span>
+              {% endif %}
+              <span class="vpo-badge vpo-badge-neutral">{% blocktrans trimmed count counter=recording.play_count %}{{ counter }} play{% plural %}{{ counter }} plays{% endblocktrans %}</span>
+              <span class="vpo-badge vpo-badge-neutral">{% blocktrans trimmed count counter=recording.comment_count %}{{ counter }} comment{% plural %}{{ counter }} comments{% endblocktrans %}</span>
+            </div>
+          </div>
+        </div>
+
+        {% if recording.cover_url %}
+          <img
+            src="{{ recording.cover_url }}"
+            alt="{% blocktrans trimmed with title=recording.title %}Cover art for {{ title }}{% endblocktrans %}"
+            style="width: 140px; height: 140px; object-fit: cover; border-radius: var(--vpo-radius-sm); border: 1px solid var(--vpo-border); flex-shrink: 0;"
+          >
+        {% endif %}
+      </div>
+
+      <!-- Static Waveform Preview Strip (clicking triggers playback) -->
+      {% if recording.safe_waveform_peaks and recording.primary_stream_url %}
+        <div
+          style="margin-top: 1.15rem; padding: 0.75rem 0.9rem; background: var(--vpo-surface-warm); border-radius: var(--vpo-radius-sm); border: 1px solid var(--vpo-border); cursor: pointer;"
+          data-play-track="{{ recording.id }}"
+          data-track-id="{{ recording.id }}"
+          data-track-json="{{ recording.player_payload_json }}"
+          data-keep-label="true"
+          title="{% trans 'Click waveform to play in Concert Hall Player' %}"
+        >
+          <div style="display: flex; align-items: center; gap: 2px; height: 48px; overflow: hidden;">
+            {% for peak in recording.safe_waveform_peaks|slice:":120" %}
+              <span style="flex: 1 1 0; height: {% widthratio peak 1 44 %}px; min-height: 4px; background: var(--vpo-burgundy); opacity: 0.75; border-radius: 2px;"></span>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <!-- Action Toolbar -->
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem; margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid var(--vpo-border);">
+        <div>
+          {% reaction_bar "recording" recording.id %}
+        </div>
+
+        <div class="vpo-btn-group">
+          {% if recording.download_url %}
+            <a href="{{ recording.download_url }}" download data-no-boost="true" class="vpo-btn vpo-btn-outline vpo-btn-sm">
+              &#8681; {% trans "Download Audio" %}
+            </a>
+          {% endif %}
+          {% if recording.midi_download_url %}
+            <a href="{{ recording.midi_download_url }}" download data-no-boost="true" class="vpo-btn vpo-btn-outline vpo-btn-sm">
+              &#9835; {% trans "Download MIDI" %}
+            </a>
+          {% endif %}
+          {% if recording.score_url %}
+            <a href="{{ recording.score_url }}" target="_blank" rel="noopener noreferrer" class="vpo-btn vpo-btn-outline vpo-btn-sm">
+              {% trans "Score / IMSLP" %} &nearr;
+            </a>
+          {% endif %}
+          {% if user.is_authenticated %}
+            {% if recording.uploader_id == user.pk or has_stats_visibility %}
+              <a href="{% url 'recordings:stats_recording_detail' recording.pk %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">
+                {% trans "Stats & History" %}
+              </a>
+            {% endif %}
+          {% endif %}
+          {% if can_edit %}
+            <a href="{% url 'recordings:edit_recording' recording.pk %}" class="vpo-btn vpo-btn-ghost vpo-btn-sm" data-boost="true">{% trans "Edit" %}</a>
+          {% endif %}
+          {% if can_delete %}
+            {% trans "Soft-delete this recording? Media files will be scheduled for delayed purge." as delete_confirm_msg %}
+            <form
+              method="post"
+              action="{% url 'recordings:delete_recording' recording.pk %}"
+              class="vpo-inline-form"
+              onsubmit="return confirm('{{ delete_confirm_msg|escapejs }}');"
+            >
+              {% csrf_token %}
+              <button type="submit" class="vpo-btn vpo-btn-danger vpo-btn-sm">{% trans "Delete" %}</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Content -->
+    <div class="vpo-grid-sidebar">
+      <div class="vpo-stack">
+
+        {% if recording.youtube_embed_id %}
+          <section class="vpo-card">
+            <h2 class="vpo-section-title" style="margin-bottom: 0.75rem;">{% trans "Performance Video" %}</h2>
+            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--vpo-radius-sm); background: #1c1917;">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/{{ recording.youtube_embed_id }}"
+                title="{% blocktrans trimmed with title=recording.title %}{{ title }} — YouTube Video{% endblocktrans %}"
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </section>
+        {% endif %}
+
+        {% if recording.registration_notes %}
+          <section class="vpo-card">
+            <h2 class="vpo-section-title" style="margin-bottom: 0.65rem;">{% trans "Registration Notes" %}</h2>
+            <div class="vpo-prose">
+              {{ recording.registration_notes|markdown_html }}
+            </div>
+          </section>
+        {% endif %}
+
+        {% if recording.description %}
+          <section class="vpo-card">
+            <h2 class="vpo-section-title" style="margin-bottom: 0.65rem;">{% trans "Program Notes & Description" %}</h2>
+            <div class="vpo-prose">
+              {{ recording.description|markdown_html }}
+            </div>
+          </section>
+        {% endif %}
+
+        {% if recording.tag_list %}
+          <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <span class="vpo-meta-text" style="font-weight: 600;">{% trans "Tags:" %}</span>
+            {% for tag in recording.tag_list %}
+              <a href="{% url 'recordings:search' %}?tag={{ tag|urlencode }}" class="vpo-badge vpo-badge-neutral" data-boost="true">#{{ tag }}</a>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <!-- Auto-Created Linked Nested Forum Discussion Thread -->
+        <section class="vpo-card" id="discussion">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap;">
+            <h2 class="vpo-section-title" style="margin: 0;">{% blocktrans trimmed with count=recording.comment_count %}Discussion ({{ count }}){% endblocktrans %}</h2>
+            {% if topic %}
+              <a href="{{ topic.get_absolute_url }}" class="vpo-btn vpo-btn-ghost vpo-btn-xs" data-boost="true">
+                {% trans "Open in Forum" %} &rarr;
+              </a>
+            {% endif %}
+          </div>
+
+          {% if topic and has_nested_thread_partial %}
+            {% include "forum/partials/nested_thread.html" with topic=topic post_tree=post_tree next_url=next_url can_moderate=can_moderate %}
+          {% elif topic %}
+            <p class="vpo-meta-text">
+              {% blocktrans trimmed with url=topic.get_absolute_url count counter=topic.post_count %}Join the conversation in the <a href="{{ url }}" data-boost="true">linked Forum Thread ({{ counter }} post)</a>.{% plural %}Join the conversation in the <a href="{{ url }}" data-boost="true">linked Forum Thread ({{ counter }} posts)</a>.{% endblocktrans %}
+            </p>
+          {% elif recording.status == "published" %}
+            <p class="vpo-meta-text" style="margin-bottom: 0.75rem;">
+              {% trans "No comments yet. Start the discussion for this recording below." %}
+            </p>
+            {% if user.is_authenticated %}
+              <form method="post" action="{% url 'recordings:start_discussion' recording.id %}" class="vpo-stack" style="gap: 0.65rem;">
+                {% csrf_token %}
+                <textarea name="body_markdown" rows="3" placeholder="{% trans 'Write the first comment (Markdown supported)...' %}"></textarea>
+                <div>
+                  <button type="submit" class="vpo-btn vpo-btn-primary vpo-btn-sm">{% trans "Post First Comment" %}</button>
+                </div>
+              </form>
+            {% else %}
+              <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">
+                {% trans "Sign in to start a discussion" %}
+              </a>
+            {% endif %}
+          {% else %}
+            <p class="vpo-meta-text" style="margin: 0;">
+              {% trans "A linked forum discussion thread will be created automatically once this recording is published." %}
+            </p>
+          {% endif %}
+        </section>
+      </div>
+
+      <!-- Right Sidebar: Organ Sample Sets, Metadata, Playlists & Flag -->
+      <aside class="vpo-stack">
+        <!-- Linked Sample Sets -->
+        <section class="vpo-card">
+          <h3 class="vpo-card-title" style="margin-bottom: 0.75rem;">{% trans "Organ & Sample Sets" %}</h3>
+          {% with sets=recording.sample_sets.all %}
+            {% if sets %}
+              <div class="vpo-stack" style="gap: 0.65rem;">
+                {% for ss in sets %}
+                  <div style="padding: 0.65rem 0.75rem; background: var(--vpo-surface-warm); border-radius: var(--vpo-radius-sm); border: 1px solid var(--vpo-border);">
+                    <a href="{{ ss.get_absolute_url }}" data-boost="true" style="font-weight: 600; color: var(--vpo-ink);">
+                      {{ ss.name }}
+                    </a>
+                    <div class="vpo-meta-text" style="font-size: 0.8rem;">
+                      {{ ss.producer }}{% if ss.organ_builder %} &middot; {{ ss.organ_builder }}{% endif %}
+                    </div>
+                    {% if ss.location_display %}
+                      <div class="vpo-meta-text" style="font-size: 0.78rem;">{{ ss.location_display }}</div>
+                    {% endif %}
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <p class="vpo-meta-text" style="margin: 0;">{% trans "No specific sample set linked." %}</p>
+            {% endif %}
+          {% endwith %}
+        </section>
+
+        <!-- Details Box -->
+        <section class="vpo-card">
+          <h3 class="vpo-card-title" style="margin-bottom: 0.65rem;">{% trans "Recording Metadata" %}</h3>
+          <dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.45rem 0.75rem; font-size: 0.86rem;">
+            {% if recording.period_display %}
+              <dt style="color: var(--vpo-ink-muted); font-weight: 600;">{% trans "Period" %}</dt>
+              <dd style="margin: 0;">{{ recording.period_display }}</dd>
+            {% endif %}
+            {% if recording.season_display %}
+              <dt style="color: var(--vpo-ink-muted); font-weight: 600;">{% trans "Season" %}</dt>
+              <dd style="margin: 0;">{{ recording.season_display }}</dd>
+            {% endif %}
+            {% if recording.vpo_software or recording.vpo_software_version %}
+              <dt style="color: var(--vpo-ink-muted); font-weight: 600;">{% trans "VPO" %}</dt>
+              <dd style="margin: 0;">
+                {% if recording.vpo_software %}{{ recording.vpo_software.name }}{% endif %}
+                {% if recording.vpo_software_version %} {{ recording.vpo_software_version }}{% endif %}
+              </dd>
+            {% endif %}
+            <dt style="color: var(--vpo-ink-muted); font-weight: 600;">{% trans "License" %}</dt>
+            <dd style="margin: 0;">{{ recording.get_license_display }}</dd>
+          </dl>
+        </section>
+
+        <!-- Add to Playlist -->
+        {% if user.is_authenticated and recording.status == "published" %}
+          <section class="vpo-card">
+            <h3 class="vpo-card-title" style="margin-bottom: 0.65rem;">{% trans "Add to Playlist" %}</h3>
+            {% if user_playlists %}
+              <form method="post" action="{% url 'recordings:playlist_add_item' %}" class="vpo-form" style="gap: 0.6rem;">
+                {% csrf_token %}
+                <input type="hidden" name="recording_id" value="{{ recording.id }}">
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <select name="playlist_id" class="vpo-select vpo-input-sm" required>
+                  {% for pl in user_playlists %}
+                    <option value="{{ pl.id }}">{{ pl.title }}</option>
+                  {% endfor %}
+                </select>
+                <button type="submit" class="vpo-btn vpo-btn-outline vpo-btn-sm">{% trans "+ Add to Playlist" %}</button>
+              </form>
+            {% else %}
+              <p class="vpo-meta-text" style="margin: 0 0 0.6rem;">{% trans "You don't have any playlists yet." %}</p>
+              <a href="{% url 'recordings:playlist_create' %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Create a Playlist" %}</a>
+            {% endif %}
+          </section>
+        {% endif %}
+
+        {% if recitals_featuring %}
+          <section class="vpo-card">
+            <h3 class="vpo-card-title" style="margin-bottom: 0.65rem;">{% trans "Featured in Recitals" %}</h3>
+            <div class="vpo-stack" style="gap: 0.45rem;">
+              {% for recital in recitals_featuring %}
+                <a href="{{ recital.get_absolute_url }}" data-boost="true" style="font-size: 0.9rem; font-weight: 600;">
+                  {{ recital.title }}
+                </a>
+              {% endfor %}
+            </div>
+          </section>
+        {% endif %}
+
+        <!-- Flag / Report Recording -->
+        {% if can_flag %}
+          <section class="vpo-card">
+            <details>
+              <summary style="cursor: pointer; font-size: 0.86rem; font-weight: 600; color: var(--vpo-ink-secondary);">
+                {% trans "Report / Flag Recording" %}
+              </summary>
+              <form method="post" action="{% url 'recordings:flag_recording' recording.pk %}" class="vpo-form" style="margin-top: 0.75rem; gap: 0.55rem;">
+                {% csrf_token %}
+                <textarea name="details" rows="3" required placeholder="{% trans 'Describe copyright, audio, or guideline issue…' %}" class="vpo-textarea vpo-input-sm"></textarea>
+                <button type="submit" class="vpo-btn vpo-btn-danger vpo-btn-xs">{% trans "Submit Report" %}</button>
+              </form>
+            </details>
+          </section>
+        {% endif %}
+      </aside>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  {% if recording.status == "processing" or recording.status == "uploading" %}
+    <script src="{% static 'recordings/js/status_poll.js' %}" defer></script>
+  {% endif %}
+{% endblock %}

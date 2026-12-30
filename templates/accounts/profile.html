@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% load i18n sponsorship_tags %}
+
+{% block title %}{{ profile_user.display_name }} — {% trans "Musician Profile" %}{% endblock %}
+
+{% block content %}
+<section class="profile-page" style="max-width: 1080px; margin: 1.5rem auto;">
+  <div class="card profile-header" style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
+    <div style="display: flex; gap: 1.25rem; align-items: center;">
+      <div class="profile-avatar" style="width: 88px; height: 88px; border-radius: 50%; overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 600; background: var(--surface-alt, #232734);">
+        {% if profile_user.avatar %}
+          <img src="{{ profile_user.avatar.url }}" alt="{{ profile_user.display_name }}" style="width: 100%; height: 100%; object-fit: cover;">
+        {% else %}
+          <span>{{ profile_user.username|slice:":1"|upper }}</span>
+        {% endif %}
+      </div>
+
+      <div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
+          <h1 style="margin: 0;">{{ profile_user.display_name }}</h1>
+          {% supporter_badge profile_user %}
+          <span class="badge">{{ profile_user.get_trust_level_display }}</span>
+          {% if profile_user.role != "user" or profile_user.is_superuser %}
+            <span class="badge badge-role">{{ profile_user.get_role_display }}</span>
+          {% endif %}
+          {% if profile_user.has_stats_visibility and not profile_user.is_moderator and profile_user.role != "stats_viewer" %}
+            <span class="badge badge-role">{% trans "Statistics Viewer" %}</span>
+          {% endif %}
+          {% if is_own_profile and profile_user.email_verified %}
+            <span class="badge vpo-badge vpo-badge-status-approved">{% trans "Verified Email" %}</span>
+          {% endif %}
+          {% if profile_user.is_banned %}
+            <span class="badge badge-danger">{% trans "Suspended" %}</span>
+          {% endif %}
+        </div>
+
+        <p class="muted" style="margin: 0.35rem 0 0;">
+          @{{ profile_user.username }}
+          {% if profile_user.location %} · {{ profile_user.location }}{% endif %}
+          · {% blocktrans trimmed with joined_date=profile_user.date_joined|date:"F Y" %}Joined {{ joined_date }}{% endblocktrans %}
+        </p>
+
+        {% if profile_user.website_url or profile_user.youtube_url %}
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem;">
+            {% if profile_user.website_url %}
+              <a href="{{ profile_user.website_url }}" target="_blank" rel="noopener noreferrer">{% trans "Website" %}</a>
+            {% endif %}
+            {% if profile_user.youtube_url %}
+              <a href="{{ profile_user.youtube_url }}" target="_blank" rel="noopener noreferrer">{% trans "YouTube Channel" %}</a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="profile-actions" style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
+      {% if is_own_profile %}
+        <a href="{% url 'recordings:stats_my_music' %}" class="btn vpo-btn vpo-btn-outline" data-boost="true">{% trans "View My Music Stats" %}</a>
+        <a href="{% url 'accounts:profile_edit' %}" class="btn btn-primary">{% trans "Edit Profile" %}</a>
+        <a href="{% url 'accounts:security_settings' %}" class="btn vpo-btn vpo-btn-outline" data-no-boost="true">{% trans "Security Settings" %}</a>
+        <a href="{% url 'accounts:delete_account' %}" class="btn btn-danger">{% trans "Delete Account" %}</a>
+      {% elif user.is_authenticated %}
+        {% if dm_url %}
+          <a href="{{ dm_url }}" class="btn btn-primary">{% trans "Send Direct Message" %}</a>
+        {% endif %}
+        <form method="post" action="{% url 'accounts:toggle_block' profile_user.username %}" style="display: inline;">
+          {% csrf_token %}
+          {% if is_blocked %}
+            <button type="submit" class="btn">{% trans "Unblock User" %}</button>
+          {% else %}
+            <button type="submit" class="btn btn-danger">{% trans "Block User" %}</button>
+          {% endif %}
+        </form>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if is_blocked %}
+    <div class="alert alert-warning" role="status" style="margin-bottom: 1.5rem;">
+      {% trans "You have blocked this musician. Direct messages between you are disabled until you unblock them." %}
+    </div>
+  {% endif %}
+
+  <div class="grid-2" style="gap: 1.5rem; margin-bottom: 1.5rem;">
+    <div class="card">
+      <h2>{% trans "Biography" %}</h2>
+      {% if profile_user.bio %}
+        <div class="prose">{{ profile_user.bio|linebreaks }}</div>
+      {% else %}
+        <p class="muted">{% trans "No biography added yet." %}</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2>{% trans "VPO Console & Audio Setup" %}</h2>
+      {% if profile_user.vpo_setup %}
+        <div class="prose">{{ profile_user.vpo_setup|linebreaks }}</div>
+      {% else %}
+        <p class="muted">{% trans "No virtual pipe organ console setup listed yet." %}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom: 1.5rem;">
+    <h2>{% trans "Owned Sample Sets" %}</h2>
+    {% if owned_sample_sets %}
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        {% for sample_set in owned_sample_sets %}
+          {% if sample_set.get_absolute_url %}
+            <a href="{{ sample_set.get_absolute_url }}" class="badge">{{ sample_set }}</a>
+          {% else %}
+            <span class="badge">{{ sample_set }}</span>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">{% trans "No owned sample sets listed." %}</p>
+    {% endif %}
+  </div>
+
+  {% if show_storage_stats %}
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+        <h2 style="margin: 0;">{% trans "Storage Quota" %}</h2>
+        <a href="{% url 'sponsorships:support_page' %}" class="vpo-btn vpo-btn-outline vpo-btn-xs" data-boost="true">
+          {% if profile_user.active_supporter_tier %}
+            {% trans "View Supporter Perks" %}
+          {% else %}
+            {% trans "Support & Unlock Bonus Storage" %}
+          {% endif %}
+        </a>
+      </div>
+      <p class="muted" style="margin: 0.6rem 0 0;">
+        {% blocktrans trimmed with used=profile_user.storage_used_bytes|filesizeformat quota=profile_user.storage_quota_bytes|filesizeformat pct=profile_user.storage_used_percent remaining=profile_user.remaining_quota_bytes|filesizeformat %}Used: {{ used }} of {{ quota }} ({{ pct }}%) — Remaining: {{ remaining }}{% endblocktrans %}
+      </p>
+      {% if profile_user.supporter_bonus_quota_bytes > 0 %}
+        <p class="muted" style="margin: 0.35rem 0 0; font-size: 0.88rem;">
+          {% blocktrans trimmed with bonus=profile_user.supporter_bonus_quota_bytes|filesizeformat %}Includes +{{ bonus }} non-profit supporter bonus storage.{% endblocktrans %}
+        </p>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <div class="grid-2" style="gap: 1.5rem;">
+    <div class="card">
+      <h2>{% blocktrans trimmed with count=recordings|length %}Published Recordings ({{ count }}){% endblocktrans %}</h2>
+      {% if recordings %}
+        <ul class="item-list" style="list-style: none; padding: 0; margin: 0;">
+          {% for rec in recordings %}
+            <li style="padding: 0.65rem 0; border-bottom: 1px solid var(--border, rgba(255,255,255,0.08));">
+              {% if rec.get_absolute_url %}
+                <a href="{{ rec.get_absolute_url }}"><strong>{{ rec.title|default:rec }}</strong></a>
+              {% else %}
+                <strong>{{ rec.title|default:rec }}</strong>
+              {% endif %}
+              {% if rec.created_at %}
+                <div class="muted" style="font-size: 0.85rem;">{{ rec.created_at|date:"M j, Y" }}</div>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">{% trans "No published recordings yet." %}</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2>{% blocktrans trimmed with count=playlists|length %}Playlists ({{ count }}){% endblocktrans %}</h2>
+      {% if playlists %}
+        <ul class="item-list" style="list-style: none; padding: 0; margin: 0;">
+          {% for playlist in playlists %}
+            <li style="padding: 0.65rem 0; border-bottom: 1px solid var(--border, rgba(255,255,255,0.08));">
+              {% if playlist.get_absolute_url %}
+                <a href="{{ playlist.get_absolute_url }}"><strong>{{ playlist.title|default:playlist }}</strong></a>
+              {% else %}
+                <strong>{{ playlist.title|default:playlist }}</strong>
+              {% endif %}
+              {% if playlist.description %}
+                <p class="muted" style="margin: 0.25rem 0 0; font-size: 0.85rem;">{{ playlist.description|truncatewords:20 }}</p>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">{% trans "No public playlists yet." %}</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

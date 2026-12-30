@@ -1,0 +1,467 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{{ page_title }} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-page">
+  <div class="vpo-container">
+
+    {% if breadcrumb_url %}
+      <p class="vpo-meta-text" style="margin: 0 0 0.75rem;">
+        <a href="{{ breadcrumb_url }}?range={{ range_key }}" data-boost="true">&larr; {{ breadcrumb_label }}</a>
+      </p>
+    {% endif %}
+
+    <!-- Page Header -->
+    <div class="vpo-page-header">
+      <div>
+        <h1 class="vpo-page-title">{{ page_title }}</h1>
+        {% if page_subtitle %}
+          <p class="vpo-page-subtitle">{{ page_subtitle }}</p>
+        {% endif %}
+      </div>
+
+      <div class="vpo-btn-group">
+        {% if target_detail_url %}
+          <a href="{{ target_detail_url }}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">
+            {{ target_detail_label }} &rarr;
+          </a>
+        {% endif %}
+        {% if can_toggle_scope and view_mode == "sample_sets" %}
+          <a
+            href="{% url 'recordings:stats_sample_sets' %}?range={{ range_key }}&scope=all"
+            class="vpo-btn {% if scope == 'all' %}vpo-btn-primary{% else %}vpo-btn-outline{% endif %} vpo-btn-xs"
+            data-boost="true"
+          >
+            {% trans "All Sample Sets" %}
+          </a>
+          <a
+            href="{% url 'recordings:stats_sample_sets' %}?range={{ range_key }}&scope=mine"
+            class="vpo-btn {% if scope == 'mine' %}vpo-btn-primary{% else %}vpo-btn-outline{% endif %} vpo-btn-xs"
+            data-boost="true"
+          >
+            {% trans "My Maintained Sets" %}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Primary Dashboard Tabs -->
+    <nav class="vpo-tabs" aria-label="{% trans 'Statistics sections' %}">
+      <a
+        href="{% url 'recordings:stats_my_music' %}?range={{ range_key }}"
+        class="vpo-tab{% if active_tab == 'my_music' %} is-active{% endif %}"
+        data-boost="true"
+      >
+        {% trans "My Music" %}
+      </a>
+      {% if is_sample_producer or has_stats_visibility %}
+        <a
+          href="{% url 'recordings:stats_sample_sets' %}?range={{ range_key }}"
+          class="vpo-tab{% if active_tab == 'sample_sets' %} is-active{% endif %}"
+          data-boost="true"
+        >
+          {% trans "My Sample Sets" %}
+        </a>
+      {% endif %}
+      {% if has_stats_visibility %}
+        <a
+          href="{% url 'recordings:stats_global' %}?range={{ range_key }}"
+          class="vpo-tab{% if active_tab == 'global' %} is-active{% endif %}"
+          data-boost="true"
+        >
+          {% trans "Platform-Wide Stats" %}
+        </a>
+      {% endif %}
+    </nav>
+
+    <!-- Time-Range Selector Pills -->
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.35rem;">
+      <div class="vpo-btn-group" role="group" aria-label="{% trans 'Time range' %}">
+        {% for pill in range_pills %}
+          <a
+            href="{{ pill.url }}"
+            class="vpo-btn {% if pill.active %}vpo-btn-primary{% else %}vpo-btn-outline{% endif %} vpo-btn-xs"
+            data-boost="true"
+            {% if pill.active %}aria-current="page"{% endif %}
+          >
+            {{ pill.label }}
+          </a>
+        {% endfor %}
+      </div>
+
+      <span class="vpo-meta-text">
+        {% blocktrans trimmed with period=range_label %}Showing activity for: <strong>{{ period }}</strong>{% endblocktrans %}
+      </span>
+    </div>
+
+    <!-- KPI Summary Grid -->
+    <section
+      aria-label="{% trans 'Summary metrics' %}"
+      style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;"
+    >
+      {% if view_mode == "sample_sets" or view_mode == "sample_set_detail" %}
+        {% if view_mode == "sample_sets" %}
+          <div class="vpo-card">
+            <div class="vpo-meta-text" style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">
+              {% trans "Sample Sets" %}
+            </div>
+            <div style="font-family: var(--vpo-font-serif); font-size: 1.9rem; font-weight: 700; margin: 0.25rem 0;">
+              {{ kpis.sample_set_count }}
+            </div>
+            <div class="vpo-meta-text" style="font-size: 0.8rem;">
+              {% blocktrans trimmed with owners=kpis.total_owners %}{{ owners }} distinct organists own{% endblocktrans %}
+            </div>
+          </div>
+        {% else %}
+          <div class="vpo-card">
+            <div class="vpo-meta-text" style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">
+              {% trans "Organists Owning" %}
+            </div>
+            <div style="font-family: var(--vpo-font-serif); font-size: 1.9rem; font-weight: 700; margin: 0.25rem 0;">
+              {{ kpis.total_owners }}
+            </div>
+            <div class="vpo-meta-text" style="font-size: 0.8rem;">
+              {% trans "Marked as owned" %}
+            </div>
+          </div>
+        {% endif %}
+
+        <div class="vpo-card">
+          <div class="vpo-meta-text" style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">
+            {% trans "Recording Plays" %}
+          </div>
+          <div style="font-family: var(--vpo-font-serif); font-size: 1.9rem; font-weight: 700; color: var(--vpo-burgundy); margin: 0.25rem 0;">
+            {{ kpis.plays_in_range }}
+          </div>
+          <div class="vpo-meta-text" style="font-size: 0.8rem;">
+            {% blocktrans trimmed with total=kpis.plays_all_time %}{{ total }} all time{% endblocktrans %}
+          </div>
+        </div>
+
+        <div class="vpo-card">
+          <div class="vpo-meta-text" style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">
+            {% trans "Linked Recordings" %}
+          </div>
+          <div style="font-family: var(--vpo-font-serif); font-size: 1.9rem; font-weight: 700; color: var(--vpo-success); margin: 0.25rem 0;">
+            {{ kpis.linked_recordings_in_range }}
+          </div>
+          <div class="vpo-meta-text" style="font-size: 0.8rem;">
+            {% blocktrans trimmed with total=kpis.linked_recordings_all_time %}{{ total }} published all time{% endblocktrans %}
+          </div>
+        </div>
+
+        <div class="vpo-card">
+          <div class="vpo-meta-text" style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">
+            {% trans "Reactions / Votes" %}
+          </div>
+          <div style="font-family: var(--vpo-font-serif); font-size: 1.9rem; font-weight: 700; color: var(--vpo-gold-hover); margin: 0.25rem 0;">
+            {{ kpis.sample_set_reactions_in_range|add:kpis.recording_reactions_in_range }}
+          </div>
+          <div class="vpo-meta-text" style="font-size: 0.8rem;">
+            {% blocktrans trimmed with set_rx=kpis.sample_set_reactions_in_range rec_rx=kpis.recording_reactions_in_range %}{{ set_rx }} on set · {{ rec_rx }} on recordings{% endblocktrans %}
+          </div>
+        </div>
+
+      {% else %}
+        {% if view_mode != "recording_detail" %}
+          <div class="vpo-card">
+            <div class="vpo-meta-text" style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">
+              {% if view_mode == "global" %}{% trans "Published Recordings" %}{% else %}{% trans "My Recordings" %}{% endif %}
+            </div>
+            <div style="font-family: var(--vpo-font-serif); font-size: 1.9rem; font-weight: 700; margin: 0.25rem 0;">
+              {{ kpis.recording_count }}
+            </div>
+            <div class="vpo-meta-text" style="font-size: 0.8rem;">
+              {% if view_mode == "global" %}
+                {% blocktrans trimmed with sets=kpis.sample_set_count %}{{ sets }} active sample sets{% endblocktrans %}
+              {% else %}
+                {% trans "Active catalog items" %}
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+
+        <div class="vpo-card">
+          <div class="vpo-meta-text" style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">
+            {% trans "Plays" %}
+          </div>
+          <div style="font-family: var(--vpo-font-serif); font-size: 1.9rem; font-weight: 700; color: var(--vpo-burgundy); margin: 0.25rem 0;">
+            {{ kpis.plays_in_range }}
+          </div>
+          <div class="vpo-meta-text" style="font-size: 0.8rem;">
+            {% blocktrans trimmed with total=kpis.plays_all_time %}{{ total }} all time{% endblocktrans %}
+          </div>
+        </div>
+
+        <div class="vpo-card">
+          <div class="vpo-meta-text" style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">
+            {% trans "Reactions / Votes" %}
+          </div>
+          <div style="font-family: var(--vpo-font-serif); font-size: 1.9rem; font-weight: 700; color: var(--vpo-gold-hover); margin: 0.25rem 0;">
+            {{ kpis.reactions_in_range }}
+          </div>
+          <div class="vpo-meta-text" style="font-size: 0.8rem;">
+            {% blocktrans trimmed with total=kpis.reactions_all_time %}{{ total }} all time{% endblocktrans %}
+          </div>
+        </div>
+
+        <div class="vpo-card">
+          <div class="vpo-meta-text" style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">
+            {% trans "Comments" %}
+          </div>
+          <div style="font-family: var(--vpo-font-serif); font-size: 1.9rem; font-weight: 700; color: var(--vpo-success); margin: 0.25rem 0;">
+            {{ kpis.comments_in_range }}
+          </div>
+          <div class="vpo-meta-text" style="font-size: 0.8rem;">
+            {% blocktrans trimmed with total=kpis.comments_all_time %}{{ total }} all time{% endblocktrans %}
+          </div>
+        </div>
+
+        {% if view_mode == "global" %}
+          <div class="vpo-card">
+            <div class="vpo-meta-text" style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">
+              {% trans "Community Members" %}
+            </div>
+            <div style="font-family: var(--vpo-font-serif); font-size: 1.9rem; font-weight: 700; margin: 0.25rem 0;">
+              {{ kpis.total_users }}
+            </div>
+            <div class="vpo-meta-text" style="font-size: 0.8rem;">
+              {% blocktrans trimmed with uploaders=kpis.active_uploaders_in_range %}{{ uploaders }} active uploaders in period{% endblocktrans %}
+            </div>
+          </div>
+        {% endif %}
+      {% endif %}
+    </section>
+
+    <!-- Timeline Chart Card -->
+    <section class="vpo-card vpo-stats-chart-card" style="margin-bottom: 1.5rem;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.85rem;">
+        <h2 class="vpo-card-title" style="margin: 0;">{{ chart_title }}</h2>
+        <div id="vpo-stats-chart-legend" class="vpo-btn-group" aria-label="{% trans 'Toggle chart series' %}"></div>
+      </div>
+
+      <div style="position: relative; width: 100%;">
+        <canvas
+          class="vpo-stats-canvas"
+          data-source-id="vpo-stats-chart-payload"
+          data-legend-id="vpo-stats-chart-legend"
+          data-height="270"
+          style="width: 100%; height: 270px; display: block;"
+          aria-label="{{ chart_title }}"
+        ></canvas>
+      </div>
+
+      {{ chart_payload|json_script:"vpo-stats-chart-payload" }}
+    </section>
+
+    <!-- Reaction / Vote Breakdown -->
+    {% if reaction_breakdown %}
+      <section class="vpo-card" style="margin-bottom: 1.5rem;">
+        <h2 class="vpo-card-title" style="margin-bottom: 0.75rem;">
+          {% if view_mode == "sample_sets" or view_mode == "sample_set_detail" %}
+            {% trans "Sample Set Reaction Breakdown" %}
+          {% else %}
+            {% trans "Reaction & Vote Breakdown" %}
+          {% endif %}
+        </h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+          {% for rx in reaction_breakdown %}
+            <div style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.8rem; border: 1px solid var(--vpo-border); border-radius: var(--vpo-radius-sm); background: var(--vpo-surface-warm);">
+              <span style="font-size: 1.1rem;" aria-hidden="true">{{ rx.emoji }}</span>
+              <div>
+                <div style="font-weight: 600; font-size: 0.86rem; line-height: 1.2;">{{ rx.label }}</div>
+                <div class="vpo-meta-text vpo-mono" style="font-size: 0.76rem;">
+                  {% blocktrans trimmed with in_range=rx.count_in_range all_time=rx.count_all_time %}{{ in_range }} in range · {{ all_time }} total{% endblocktrans %}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    <!-- Per-Recording Statistics Table -->
+    {% if view_mode == "music" or view_mode == "global" or view_mode == "sample_set_detail" %}
+      <section class="vpo-section" style="margin-top: 0; margin-bottom: 1.5rem;">
+        <h2 class="vpo-section-title">
+          {% if view_mode == "global" %}
+            {% trans "Top Recordings" %}
+          {% elif view_mode == "sample_set_detail" %}
+            {% trans "Recordings Using This Sample Set" %}
+          {% else %}
+            {% trans "My Recordings Breakdown" %}
+          {% endif %}
+        </h2>
+        <div class="vpo-table-wrap">
+          <table class="vpo-table">
+            <thead>
+              <tr>
+                <th>{% trans "Recording" %}</th>
+                {% if show_uploader_col %}
+                  <th>{% trans "Organist" %}</th>
+                {% endif %}
+                <th>{% trans "Status" %}</th>
+                <th class="vpo-nowrap">{% trans "Plays (Period)" %}</th>
+                <th class="vpo-nowrap">{% trans "Plays (All Time)" %}</th>
+                <th class="vpo-nowrap">{% trans "Reactions" %}</th>
+                <th class="vpo-nowrap">{% trans "Comments" %}</th>
+                <th>{% trans "Timeline" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in recording_items %}
+                <tr>
+                  <td>
+                    <a href="{{ item.url }}" data-boost="true" style="font-weight: 600;">{{ item.title }}</a>
+                    {% if item.published_at %}
+                      <div class="vpo-meta-text" style="font-size: 0.78rem;">{{ item.published_at|date:"M j, Y" }}</div>
+                    {% endif %}
+                  </td>
+                  {% if show_uploader_col %}
+                    <td class="vpo-nowrap">
+                      {% if item.uploader_username %}
+                        <a href="/accounts/u/{{ item.uploader_username }}/" data-boost="true">@{{ item.uploader_username }}</a>
+                      {% else %}
+                        &mdash;
+                      {% endif %}
+                    </td>
+                  {% endif %}
+                  <td class="vpo-nowrap">
+                    <span class="vpo-badge {% if item.status == 'published' %}vpo-badge-status-approved{% else %}vpo-badge-neutral{% endif %}">
+                      {{ item.status_display }}
+                    </span>
+                  </td>
+                  <td class="vpo-mono vpo-nowrap"><strong>{{ item.plays_in_range }}</strong></td>
+                  <td class="vpo-mono vpo-nowrap">{{ item.plays_all_time }}</td>
+                  <td class="vpo-mono vpo-nowrap">{{ item.reactions_in_range }} <span class="vpo-meta-text">/ {{ item.reactions_all_time }}</span></td>
+                  <td class="vpo-mono vpo-nowrap">{{ item.comments_in_range }} <span class="vpo-meta-text">/ {{ item.comments_all_time }}</span></td>
+                  <td class="vpo-nowrap">
+                    {% if view_mode != "sample_set_detail" or item.can_view_stats %}
+                      <a href="{{ item.stats_url }}?range={{ range_key }}" class="vpo-btn vpo-btn-outline vpo-btn-xs" data-boost="true">
+                        {% trans "Drilldown" %}
+                      </a>
+                    {% else %}
+                      <span class="vpo-meta-text">&mdash;</span>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% empty %}
+                <tr>
+                  <td colspan="{% if show_uploader_col %}8{% else %}7{% endif %}" class="vpo-empty-cell">
+                    {% trans "No recordings found for this view yet." %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    {% endif %}
+
+    <!-- Per-Sample-Set Statistics Table -->
+    {% if view_mode == "sample_sets" or view_mode == "global" %}
+      <section class="vpo-section" style="margin-top: 0; margin-bottom: 1.5rem;">
+        <h2 class="vpo-section-title">
+          {% if view_mode == "global" %}
+            {% trans "Top Sample Sets" %}
+          {% else %}
+            {% trans "Sample Sets Breakdown" %}
+          {% endif %}
+        </h2>
+        <div class="vpo-table-wrap">
+          <table class="vpo-table">
+            <thead>
+              <tr>
+                <th>{% trans "Sample Set" %}</th>
+                <th>{% trans "Producer" %}</th>
+                <th class="vpo-nowrap">{% trans "Owners" %}</th>
+                <th class="vpo-nowrap">{% trans "Recordings" %}</th>
+                <th class="vpo-nowrap">{% trans "New (Period)" %}</th>
+                <th class="vpo-nowrap">{% trans "Plays (Period)" %}</th>
+                <th class="vpo-nowrap">{% trans "Plays (All Time)" %}</th>
+                <th class="vpo-nowrap">{% trans "Set Reactions" %}</th>
+                <th>{% trans "Timeline" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for ss in sample_set_items %}
+                <tr>
+                  <td>
+                    <a href="{{ ss.url }}" data-boost="true" style="font-weight: 600;">{{ ss.name }}</a>
+                  </td>
+                  <td>{{ ss.producer }}</td>
+                  <td class="vpo-mono vpo-nowrap">{{ ss.owner_count }}</td>
+                  <td class="vpo-mono vpo-nowrap">{{ ss.recording_count }}</td>
+                  <td class="vpo-mono vpo-nowrap">{{ ss.new_recordings_in_range }}</td>
+                  <td class="vpo-mono vpo-nowrap"><strong>{{ ss.plays_in_range }}</strong></td>
+                  <td class="vpo-mono vpo-nowrap">{{ ss.plays_all_time }}</td>
+                  <td class="vpo-mono vpo-nowrap">{{ ss.reactions_in_range }}</td>
+                  <td class="vpo-nowrap">
+                    <a href="{{ ss.stats_url }}?range={{ range_key }}" class="vpo-btn vpo-btn-outline vpo-btn-xs" data-boost="true">
+                      {% trans "Drilldown" %}
+                    </a>
+                  </td>
+                </tr>
+              {% empty %}
+                <tr>
+                  <td colspan="9" class="vpo-empty-cell">
+                    {% trans "No sample sets are currently linked to your account." %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    {% endif %}
+
+    <!-- Recent Activity Timeline -->
+    <section class="vpo-section" style="margin-top: 0;">
+      <h2 class="vpo-section-title">{% trans "Recent Activity History" %}</h2>
+      <div class="vpo-table-wrap">
+        <table class="vpo-table">
+          <thead>
+            <tr>
+              <th class="vpo-nowrap">{% trans "Timestamp" %}</th>
+              <th class="vpo-nowrap">{% trans "Event" %}</th>
+              <th>{% trans "Item" %}</th>
+              <th>{% trans "Details" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for event in recent_history %}
+              <tr>
+                <td class="vpo-mono vpo-nowrap" style="font-size: 0.82rem; color: var(--vpo-ink-secondary);">
+                  {{ event.timestamp|date:"Y-m-d H:i" }}
+                </td>
+                <td class="vpo-nowrap">
+                  <span class="vpo-badge {% if event.kind == 'play' %}vpo-badge-burgundy{% elif event.kind == 'reaction' %}vpo-badge-gold{% elif event.kind == 'comment' or event.kind == 'recording' %}vpo-badge-status-approved{% else %}vpo-badge-neutral{% endif %}">
+                    {{ event.label }}
+                  </span>
+                </td>
+                <td>
+                  <a href="{{ event.item_url }}" data-boost="true" style="font-weight: 600;">{{ event.item_title }}</a>
+                </td>
+                <td class="vpo-meta-text">{{ event.detail }}</td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="4" class="vpo-empty-cell">
+                  {% trans "No activity recorded during the selected time range." %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/stats_charts.js' %}" defer></script>
+{% endblock %}

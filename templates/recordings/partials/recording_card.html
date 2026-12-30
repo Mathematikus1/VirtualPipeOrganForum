@@ -1,0 +1,83 @@
+{% load i18n %}
+{% load core_tags interaction_tags %}
+<article class="vpo-card vpo-card-hover" style="display: flex; flex-direction: column; gap: 0.75rem;">
+  <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
+    {% if recording.primary_stream_url %}
+      <button
+        type="button"
+        class="vpo-play-btn"
+        data-play-track="{{ recording.id }}"
+        data-track-id="{{ recording.id }}"
+        data-track-json="{{ recording.player_payload_json }}"
+        aria-label="{% blocktrans trimmed with title=recording.title %}Play {{ title }}{% endblocktrans %}"
+        title="{% trans 'Play in Concert Hall Player' %}"
+      >&#9654;</button>
+    {% else %}
+      <a
+        href="{{ recording.get_absolute_url }}"
+        class="vpo-play-btn"
+        style="opacity: 0.55;"
+        data-boost="true"
+        aria-label="{% blocktrans trimmed with title=recording.title %}View {{ title }}{% endblocktrans %}"
+        title="{% trans 'View recording' %}"
+      >&#9835;</a>
+    {% endif %}
+
+    <div style="min-width: 0; flex: 1;">
+      <h3 class="vpo-card-title" style="margin: 0 0 0.2rem; font-size: 1.08rem;">
+        <a href="{{ recording.get_absolute_url }}" data-boost="true" style="color: var(--vpo-ink);">
+          {{ recording.title }}
+        </a>
+      </h3>
+
+      <div class="vpo-meta-text" style="display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center;">
+        {% if recording.composer_display %}
+          <span><strong>{{ recording.composer_display }}</strong></span>
+        {% endif %}
+        {% if recording.catalogue_number %}
+          <span class="vpo-badge vpo-badge-neutral">{{ recording.catalogue_number }}</span>
+        {% endif %}
+      </div>
+
+      {% if recording.organ_display %}
+        <div class="vpo-meta-text" style="margin-top: 0.25rem; font-size: 0.84rem;">
+          {% blocktrans trimmed with organ=recording.organ_display %}Organ: {{ organ }}{% endblocktrans %}
+        </div>
+      {% endif %}
+    </div>
+
+    {% if recording.duration_sec %}
+      <span class="vpo-mono vpo-meta-text" style="font-size: 0.82rem; flex-shrink: 0;">
+        {{ recording.duration_sec|duration_fmt }}
+      </span>
+    {% endif %}
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; font-size: 0.8rem; color: var(--vpo-ink-muted);">
+    <span>
+      {% trans "by" %}
+      <a href="/accounts/u/{{ recording.uploader.username }}/" data-boost="true" style="font-weight: 600;">
+        {{ recording.uploader.display_name }}
+      </a>
+    </span>
+    <span>&middot;</span>
+    <span>{% blocktrans trimmed count counter=recording.play_count %}{{ counter }} play{% plural %}{{ counter }} plays{% endblocktrans %}</span>
+    <span>&middot;</span>
+    <span>{% blocktrans trimmed count counter=recording.comment_count %}{{ counter }} comment{% plural %}{{ counter }} comments{% endblocktrans %}</span>
+    {% if recording.is_archive_verified %}
+      <span class="vpo-badge vpo-badge-status-approved" title="{% trans 'Verified lossless FLAC cold archive' %}">FLAC</span>
+    {% endif %}
+    {% if recording.midi_download_url %}
+      <span class="vpo-badge vpo-badge-outline" title="{% trans 'MIDI performance attached' %}">MIDI</span>
+    {% endif %}
+    {% if recording.acoustics %}
+      <span class="vpo-badge vpo-badge-neutral">{{ recording.get_acoustics_display }}</span>
+    {% endif %}
+  </div>
+
+  {% if show_reactions %}
+    <div style="padding-top: 0.5rem; border-top: 1px solid var(--vpo-border);">
+      {% reaction_bar "recording" recording.id %}
+    </div>
+  {% endif %}
+</article>

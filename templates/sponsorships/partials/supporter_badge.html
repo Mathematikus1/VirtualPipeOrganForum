@@ -1,0 +1,6 @@
+{% load i18n %}{% if tier %}<span
+  class="vpo-badge vpo-supporter-badge vpo-supporter-badge-{{ tier.badge_color }}"
+  style="display: inline-flex; align-items: center; gap: 0.28rem; {{ badge_style }}"
+  title="{% blocktrans trimmed with tier_name=tier.name %}Non-profit supporter — {{ tier_name }}{% endblocktrans %}"
+  aria-label="{% blocktrans trimmed with label=tier.badge_label|default:tier.name %}Supporter badge: {{ label }}{% endblocktrans %}"
+><span aria-hidden="true">{{ tier.badge_icon|default:"★" }}</span><span>{{ tier.badge_label|default:tier.name }}</span></span>{% endif %}

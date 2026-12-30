@@ -1,0 +1,332 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load core_tags interaction_tags %}
+
+{% block title %}{{ sample_set.name }} ({{ sample_set.producer }}) — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-container vpo-page">
+  <p class="vpo-meta-text" style="margin: 0 0 0.75rem;">
+    <a href="{% url 'catalog:sample_set_list' %}" data-boost="true">&larr; {% trans "Back to Sample Sets" %}</a>
+  </p>
+
+  {% if sample_set.is_pending_mod %}
+    <div class="vpo-alert vpo-alert-warning" role="status">
+      <span>{% trans "This sample set is currently awaiting moderator approval and is only visible to its contributor and curators." %}</span>
+    </div>
+  {% endif %}
+
+  <div class="vpo-page-header">
+    <div>
+      <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.35rem;">
+        <span class="vpo-badge vpo-badge-neutral">{{ sample_set.get_acoustics_display }}</span>
+        {% if sample_set.is_free %}
+          <span class="vpo-badge vpo-badge-status-approved">{% trans "Free Sample Set" %}</span>
+        {% else %}
+          <span class="vpo-badge vpo-badge-outline">{% trans "Commercial" %}</span>
+        {% endif %}
+        {% for sw in compatible_software %}
+          <span class="vpo-badge vpo-badge-gold">{{ sw.name }}</span>
+        {% endfor %}
+      </div>
+      <h1 class="vpo-page-title">{{ sample_set.name }}</h1>
+      <p class="vpo-page-subtitle">
+        {% blocktrans trimmed with producer=sample_set.producer %}Produced by <strong>{{ producer }}</strong>{% endblocktrans %}
+        {% if sample_set.organ_builder %} &middot; {% blocktrans trimmed with builder=sample_set.organ_builder %}Builder: <strong>{{ builder }}</strong>{% endblocktrans %}{% endif %}
+        {% if sample_set.location_display %} &middot; {{ sample_set.location_display }}{% endif %}
+        {% if sample_set.year_built %} ({{ sample_set.year_built }}){% endif %}
+      </p>
+    </div>
+
+    <div class="vpo-btn-group">
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'catalog:sample_set_toggle_own' sample_set.slug %}" class="vpo-inline-form">
+          {% csrf_token %}
+          {% if is_owner %}
+            <button type="submit" class="vpo-btn vpo-btn-gold vpo-btn-sm" aria-pressed="true">
+              &#10003; {% blocktrans trimmed with count=owner_count %}I Own This Organ ({{ count }}){% endblocktrans %}
+            </button>
+          {% else %}
+            <button type="submit" class="vpo-btn vpo-btn-outline vpo-btn-sm" aria-pressed="false">
+              + {% blocktrans trimmed with count=owner_count %}I Own This Organ ({{ count }}){% endblocktrans %}
+            </button>
+          {% endif %}
+        </form>
+      {% else %}
+        <a href="/accounts/login/?next={{ sample_set.get_absolute_url|urlencode }}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">
+          {% blocktrans trimmed with count=owner_count %}I Own This Organ ({{ count }}){% endblocktrans %}
+        </a>
+      {% endif %}
+
+      {% if sample_set.official_url %}
+        <a href="{{ sample_set.official_url }}" target="_blank" rel="noopener noreferrer" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-no-boost="true">
+          {% trans "Official Page" %} &#8599;
+        </a>
+      {% endif %}
+
+      {% if has_stats_visibility or is_sample_producer and sample_set.created_by_id == user.pk or is_sample_producer and user in sample_set.maintainers.all %}
+        <a href="{% url 'recordings:stats_sample_set_detail' sample_set.slug %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">
+          {% trans "Usage Stats" %}
+        </a>
+      {% endif %}
+
+      {% if can_edit %}
+        <a href="{% url 'catalog:sample_set_edit' sample_set.slug %}" class="vpo-btn vpo-btn-ghost vpo-btn-sm" data-boost="true">{% trans "Edit" %}</a>
+      {% endif %}
+
+      {% if can_merge %}
+        <a href="{% url 'catalog:sample_set_merge' sample_set.slug %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Merge Duplicate" %}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div style="margin-bottom: 1.5rem;">
+    {% reaction_bar "sample_set" sample_set.id %}
+  </div>
+
+  <div class="vpo-grid-sidebar">
+    <div class="vpo-stack">
+      {% if photos %}
+        <section class="vpo-card" aria-label="{% trans 'Organ Photo Gallery' %}">
+          <h2 class="vpo-card-title" style="margin-bottom: 0.75rem;">{% trans "Console & Pipework Gallery" %}</h2>
+          {% with first_photo=photos.0 %}
+            {% if first_photo and first_photo.image %}
+              <figure style="margin: 0 0 {% if photos|length > 1 %}0.85rem{% else %}0{% endif %};">
+                <img
+                  src="{{ first_photo.image.url }}"
+                  alt="{{ first_photo.caption|default:sample_set.name }}"
+                  style="width: 100%; max-height: 440px; object-fit: cover; border-radius: var(--vpo-radius-sm); border: 1px solid var(--vpo-border); display: block;"
+                >
+                {% if first_photo.caption %}
+                  <figcaption class="vpo-meta-text" style="margin-top: 0.4rem;">{{ first_photo.caption }}</figcaption>
+                {% endif %}
+              </figure>
+            {% endif %}
+          {% endwith %}
+
+          {% if photos|length > 1 %}
+            <div class="vpo-grid vpo-grid-3" style="gap: 0.75rem;">
+              {% for photo in photos|slice:"1:" %}
+                {% if photo and photo.image %}
+                  <figure style="margin: 0;">
+                    <a href="{{ photo.image.url }}" target="_blank" rel="noopener noreferrer" data-no-boost="true">
+                      <img
+                        src="{{ photo.image.url }}"
+                        alt="{{ photo.caption|default:sample_set.name }}"
+                        loading="lazy"
+                        style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--vpo-radius-sm); border: 1px solid var(--vpo-border); display: block;"
+                      >
+                    </a>
+                    {% if photo.caption %}
+                      <figcaption class="vpo-meta-text" style="margin-top: 0.3rem; font-size: 0.8rem;">{{ photo.caption }}</figcaption>
+                    {% endif %}
+                  </figure>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+        </section>
+      {% endif %}
+
+      <section class="vpo-card">
+        <h2 class="vpo-card-title">{% trans "About This Instrument & Sample Set" %}</h2>
+        {% if sample_set.description %}
+          <div class="vpo-prose">
+            {{ sample_set.description|markdown_html }}
+          </div>
+        {% else %}
+          <p class="vpo-meta-text" style="margin: 0;">
+            {% trans "No description has been written for this sample set yet." %}
+            {% if can_edit %}
+              <a href="{% url 'catalog:sample_set_edit' sample_set.slug %}" data-boost="true">{% trans "Add notes and stoplist highlights." %}</a>
+            {% endif %}
+          </p>
+        {% endif %}
+      </section>
+
+      <section class="vpo-card" id="recordings">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.85rem; flex-wrap: wrap;">
+          <h2 class="vpo-card-title" style="margin: 0;">
+            {% trans "Recordings on This Organ" %}
+            <span class="vpo-badge vpo-badge-neutral">{{ recording_entries|length }}</span>
+          </h2>
+          <a href="/upload/?sample_set={{ sample_set.slug }}" class="vpo-btn vpo-btn-outline vpo-btn-xs" data-boost="true">+ {% trans "Upload Recording" %}</a>
+        </div>
+
+        {% if recording_entries %}
+          <div class="vpo-stack" style="gap: 0.65rem;">
+            {% for entry in recording_entries %}
+              <div style="display: flex; align-items: center; gap: 0.85rem; padding: 0.75rem; border: 1px solid var(--vpo-border); border-radius: var(--vpo-radius-sm); background: var(--vpo-bg);">
+                {% if entry.stream_url %}
+                  {% blocktrans trimmed with title=entry.title asvar play_aria_label %}Play {{ title }}{% endblocktrans %}
+                  <button
+                    type="button"
+                    class="vpo-play-btn"
+                    data-play-track="{{ entry.id }}"
+                    data-track-id="{{ entry.id }}"
+                    data-track-title="{{ entry.title }}"
+                    data-track-composer="{{ entry.composer }}"
+                    data-track-organ="{{ entry.organ }}"
+                    data-track-url="{{ entry.stream_url }}"
+                    data-track-fallback-url="{{ entry.fallback_url }}"
+                    data-track-download-url="{{ entry.download_url }}"
+                    data-track-allow-download="{{ entry.allow_download|yesno:'true,false' }}"
+                    data-track-lufs="{{ entry.lufs }}"
+                    {% if entry.peaks_json %}data-track-peaks="{{ entry.peaks_json }}"{% endif %}
+                    data-track-detail-url="{{ entry.detail_url }}"
+                    aria-label="{{ play_aria_label }}"
+                  >&#9654;</button>
+                {% else %}
+                  <span class="vpo-badge vpo-badge-outline" title="{% trans 'Stream unavailable' %}">{% trans "Audio" %}</span>
+                {% endif %}
+
+                <div style="flex: 1 1 auto; min-width: 0;">
+                  <div style="font-weight: 600; font-family: var(--vpo-font-serif);">
+                    <a href="{{ entry.detail_url }}" data-boost="true">{{ entry.title }}</a>
+                  </div>
+                  <div class="vpo-meta-text" style="font-size: 0.84rem;">
+                    {% if entry.composer %}{{ entry.composer }}{% endif %}
+                    {% if entry.composer and entry.uploader_name %} &middot; {% endif %}
+                    {% if entry.uploader_name %}
+                      {% if entry.uploader_url %}
+                        {% blocktrans trimmed with url=entry.uploader_url name=entry.uploader_name %}Played by <a href="{{ url }}" data-boost="true">{{ name }}</a>{% endblocktrans %}
+                      {% else %}
+                        {% blocktrans trimmed with name=entry.uploader_name %}Played by {{ name }}{% endblocktrans %}
+                      {% endif %}
+                    {% endif %}
+                  </div>
+                </div>
+
+                <div class="vpo-meta-text vpo-nowrap" style="text-align: right; font-size: 0.82rem;">
+                  {% if entry.duration %}
+                    <div class="vpo-mono">{{ entry.duration|duration_fmt }}</div>
+                  {% endif %}
+                  <div>{% blocktrans trimmed count counter=entry.play_count %}{{ counter }} play{% plural %}{{ counter }} plays{% endblocktrans %}</div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="vpo-meta-text" style="margin: 0;">
+            {% trans "No published recordings have been tagged with this organ yet." %}
+          </p>
+        {% endif %}
+      </section>
+
+      <section class="vpo-section" id="discussion" style="margin-top: 0.5rem;">
+        <h2 class="vpo-section-title">{% trans "Community Discussion" %}</h2>
+        {% if has_forum_thread_partial and forum_topic %}
+          {% include "forum/partials/nested_thread.html" with topic=forum_topic %}
+        {% else %}
+          <div class="vpo-card vpo-empty-state">
+            <p class="vpo-meta-text" style="margin: 0;">
+              {% blocktrans trimmed with name=sample_set.name %}Discussion for {{ name }} will appear here once the forum topic is active.{% endblocktrans %}
+            </p>
+          </div>
+        {% endif %}
+      </section>
+    </div>
+
+    <aside class="vpo-stack">
+      <section class="vpo-card">
+        <h2 class="vpo-card-title">{% trans "Instrument Specifications" %}</h2>
+        <dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.45rem 0.85rem; font-size: 0.9rem;">
+          <dt class="vpo-meta-text">{% trans "Producer" %}</dt>
+          <dd style="margin: 0; text-align: right; font-weight: 600;">
+            <a href="{% url 'catalog:sample_set_list' %}?producer={{ sample_set.producer|urlencode }}" data-boost="true">{{ sample_set.producer }}</a>
+          </dd>
+
+          {% if sample_set.organ_builder %}
+            <dt class="vpo-meta-text">{% trans "Organ Builder" %}</dt>
+            <dd style="margin: 0; text-align: right;">{{ sample_set.organ_builder }}</dd>
+          {% endif %}
+
+          {% if sample_set.location %}
+            <dt class="vpo-meta-text">{% trans "Location" %}</dt>
+            <dd style="margin: 0; text-align: right;">{{ sample_set.location }}</dd>
+          {% endif %}
+
+          {% if sample_set.country %}
+            <dt class="vpo-meta-text">{% trans "Country" %}</dt>
+            <dd style="margin: 0; text-align: right;">{{ sample_set.country }}</dd>
+          {% endif %}
+
+          {% if sample_set.year_built %}
+            <dt class="vpo-meta-text">{% trans "Year Built" %}</dt>
+            <dd style="margin: 0; text-align: right;">{{ sample_set.year_built }}</dd>
+          {% endif %}
+
+          {% if sample_set.manuals %}
+            <dt class="vpo-meta-text">{% trans "Manuals" %}</dt>
+            <dd style="margin: 0; text-align: right;">{{ sample_set.manuals }}</dd>
+          {% endif %}
+
+          {% if sample_set.pedal_keys %}
+            <dt class="vpo-meta-text">{% trans "Pedal Keys" %}</dt>
+            <dd style="margin: 0; text-align: right;">{{ sample_set.pedal_keys }}</dd>
+          {% endif %}
+
+          {% if sample_set.stops %}
+            <dt class="vpo-meta-text">{% trans "Stops" %}</dt>
+            <dd style="margin: 0; text-align: right;">{{ sample_set.stops }}</dd>
+          {% endif %}
+
+          {% if sample_set.ranks %}
+            <dt class="vpo-meta-text">{% trans "Ranks" %}</dt>
+            <dd style="margin: 0; text-align: right;">{{ sample_set.ranks }}</dd>
+          {% endif %}
+
+          <dt class="vpo-meta-text">{% trans "Acoustics" %}</dt>
+          <dd style="margin: 0; text-align: right;">{{ sample_set.get_acoustics_display }}</dd>
+
+          <dt class="vpo-meta-text">{% trans "Licensing" %}</dt>
+          <dd style="margin: 0; text-align: right;">{% if sample_set.is_free %}{% trans "Free" %}{% else %}{% trans "Commercial" %}{% endif %}</dd>
+
+          {% if sample_set.created_by %}
+            <dt class="vpo-meta-text">{% trans "Cataloged by" %}</dt>
+            <dd style="margin: 0; text-align: right;">
+              <a href="/accounts/u/{{ sample_set.created_by.username }}/" data-boost="true">{{ sample_set.created_by.display_name }}</a>
+            </dd>
+          {% endif %}
+        </dl>
+
+        {% if compatible_software %}
+          <div style="margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--vpo-border);">
+            <div class="vpo-meta-text" style="margin-bottom: 0.45rem; font-weight: 600;">{% trans "Compatible Software" %}</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+              {% for sw in compatible_software %}
+                <a href="{% url 'catalog:sample_set_list' %}?software={{ sw.slug }}" class="vpo-badge" data-boost="true">{{ sw.name }}</a>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      </section>
+
+      <section class="vpo-card">
+        <h2 class="vpo-card-title">
+          {% trans "Organists Who Own This Set" %}
+          <span class="vpo-badge vpo-badge-neutral">{{ owner_count }}</span>
+        </h2>
+        {% if owners_list %}
+          <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+            {% for owner in owners_list %}
+              <a href="/accounts/u/{{ owner.username }}/" class="vpo-badge vpo-badge-outline" data-boost="true">
+                {{ owner.display_name }}
+              </a>
+            {% endfor %}
+          </div>
+          {% if owner_count > owners_list|length %}
+            <p class="vpo-meta-text" style="margin: 0.55rem 0 0; font-size: 0.82rem;">
+              {% with remaining=owner_count|add:"-20" %}{% blocktrans trimmed count counter=remaining %}and {{ counter }} more organist.{% plural %}and {{ counter }} more organists.{% endblocktrans %}{% endwith %}
+            </p>
+          {% endif %}
+        {% else %}
+          <p class="vpo-meta-text" style="margin: 0;">
+            {% trans "No musicians have marked this sample set as owned yet." %}
+          </p>
+        {% endif %}
+      </section>
+    </aside>
+  </div>
+</div>
+{% endblock %}

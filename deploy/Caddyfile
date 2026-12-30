@@ -1,0 +1,57 @@
+# ==============================================================================
+# Virtual Pipe Organ — Caddy 2 Reverse Proxy & Automatic HTTPS
+# ==============================================================================
+# Required environment variable:
+#   SITE_DOMAIN=concert.example.org
+# Optional:
+#   CADDY_EMAIL=ops@example.org  (recommended for Let's Encrypt expiry notices)
+
+# Optional global options (uncomment to receive Let's Encrypt certificate notices):
+# {
+# 	email {$CADDY_EMAIL}
+# }
+
+{$SITE_DOMAIN} {
+	# Compress text, HTML, JSON, SVG, CSS, JS (Caddy skips already-compressed audio/images)
+	encode zstd gzip
+
+	# Raise upload limit for local/fallback streamed uploads (direct S3/R2 uploads bypass web)
+	request_body {
+		max_size 300MB
+	}
+
+	# Baseline security headers
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		# Baseline CSP applied only when upstream/route did not already set a stricter CSP
+		# (e.g. Django's sandbox CSP on /media-pipeline/stream/ or /media-static/* below)
+		?Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https: blob:; connect-src 'self' https:; font-src 'self' data:; frame-src 'self' https://challenges.cloudflare.com https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		-Server
+	}
+
+	# Serve small uploaded images (avatars, organ/sample-set photos) directly in production
+	handle_path /media-static/* {
+		root * /srv/uploads_small
+		header Cache-Control "public, max-age=86400"
+		header Content-Security-Policy "default-src 'none'; sandbox"
+		file_server
+	}
+
+	# Immutable cache header for hashed WhiteNoise static assets
+	@hashed_static path /static/*
+	header @hashed_static Cache-Control "public, max-age=31536000, immutable"
+
+	# Reverse proxy all application traffic to Gunicorn
+	reverse_proxy web:8000 {
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Forwarded-Host {host}
+		transport http {
+			read_timeout 120s
+			write_timeout 120s
+		}
+	}
+}

@@ -1,0 +1,214 @@
+{% load static core_tags i18n %}<!DOCTYPE html>
+<html lang="{{ current_language|default:'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% blocktrans trimmed with site_name=site_config.site_name|default:"Virtual Pipe Organ" %}{{ site_name }} — Virtual Pipe Organ Concert Hall{% endblocktrans %}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="vpo-body">
+  <header class="vpo-navbar" role="banner">
+    <div class="vpo-navbar-inner">
+      <div class="vpo-nav-left">
+        <a href="/" class="vpo-brand" data-boost="true" aria-label="{% blocktrans trimmed with site_name=site_config.site_name|default:'Virtual Pipe Organ' %}{{ site_name }} Home{% endblocktrans %}">
+          <span class="vpo-brand-mark" aria-hidden="true">&#9836;</span>
+          <span class="vpo-brand-name">{{ site_config.site_name|default:"Virtual Pipe Organ" }}</span>
+        </a>
+
+        <button type="button" id="vpo-nav-toggle" class="vpo-nav-toggle" aria-expanded="false" aria-controls="vpo-nav-collapse" aria-label="{% trans 'Toggle navigation' %}">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <div id="vpo-nav-collapse" class="vpo-nav-collapse">
+        <nav class="vpo-nav-links" aria-label="{% trans 'Primary' %}">
+          <a href="/" class="vpo-nav-link{% if request.path == '/' %} is-active{% endif %}" data-boost="true">{% trans "Concert Hall" %}</a>
+          <a href="/catalog/sample-sets/" class="vpo-nav-link{% if request.path|slice:':9' == '/catalog/' %} is-active{% endif %}" data-boost="true">{% trans "Sample Sets" %}</a>
+          <a href="/forum/" class="vpo-nav-link{% if request.path|slice:':7' == '/forum/' %} is-active{% endif %}" data-boost="true">{% trans "Forum" %}</a>
+          <a href="/charts/" class="vpo-nav-link{% if request.path|slice:':8' == '/charts/' %} is-active{% endif %}" data-boost="true">{% trans "Charts" %}</a>
+          <a href="/playlists/" class="vpo-nav-link{% if request.path|slice:':11' == '/playlists/' %} is-active{% endif %}" data-boost="true">{% trans "Playlists" %}</a>
+          <a href="{% url 'sponsorships:support_page' %}" class="vpo-nav-link{% if request.path|slice:':9' == '/support/' %} is-active{% endif %}" data-boost="true">{% trans "Support" %}</a>
+        </nav>
+
+        <form class="vpo-nav-search" action="/search/" method="get" role="search">
+          <input
+            type="search"
+            name="q"
+            value="{{ request.GET.q|default:'' }}"
+            placeholder="{% trans 'Search works, organs, organists…' %}"
+            aria-label="{% trans 'Search recordings and catalog' %}"
+            class="vpo-search-input"
+          >
+        </form>
+
+        <div class="vpo-nav-actions">
+          <a href="/upload/" class="vpo-btn vpo-btn-primary vpo-btn-sm" data-boost="true">{% trans "+ Upload" %}</a>
+
+          {% if user.is_authenticated %}
+            <a href="{% url 'recordings:stats_overview' %}" class="vpo-nav-icon-link{% if request.path|slice:':7' == '/stats/' %} is-active{% endif %}" data-boost="true" title="{% trans 'Usage Statistics & Timelines' %}" aria-label="{% trans 'Stats' %}">
+              <span class="vpo-nav-icon-label">{% trans "Stats" %}</span>
+            </a>
+
+            <a href="/interactions/notifications/" class="vpo-nav-icon-link" data-boost="true" title="{% trans 'Notifications' %}" aria-label="{% trans 'Notifications' %}">
+              <span class="vpo-nav-icon-label">{% trans "Alerts" %}</span>
+              {% if unread_notification_count > 0 %}
+                <span class="vpo-badge vpo-badge-burgundy">{{ unread_notification_count }}</span>
+              {% endif %}
+            </a>
+
+            <a href="/interactions/messages/" class="vpo-nav-icon-link" data-boost="true" title="{% trans 'Direct Messages' %}" aria-label="{% trans 'Direct Messages' %}">
+              <span class="vpo-nav-icon-label">{% trans "DMs" %}</span>
+              {% if unread_dm_count > 0 %}
+                <span class="vpo-badge vpo-badge-burgundy">{{ unread_dm_count }}</span>
+              {% endif %}
+            </a>
+
+            {% if is_moderator %}
+              <a href="{% url 'core:moderation_queue' %}" class="vpo-nav-icon-link" data-boost="true" title="{% trans 'Moderation Queue' %}">
+                <span class="vpo-nav-icon-label">{% trans "Mod" %}</span>
+                {% if pending_moderation_count > 0 %}
+                  <span class="vpo-badge vpo-badge-gold">{{ pending_moderation_count }}</span>
+                {% endif %}
+              </a>
+            {% endif %}
+
+            {% if user.is_staff or user.is_superuser %}
+              <a href="/admin/" class="vpo-nav-link vpo-nav-admin" data-no-boost="true">{% trans "Admin" %}</a>
+            {% endif %}
+
+            <a href="/accounts/u/{{ user.username }}/" class="vpo-nav-user" data-boost="true">{{ user.username }}</a>
+
+            <form action="/accounts/logout/" method="post" class="vpo-inline-form">
+              {% csrf_token %}
+              <button type="submit" class="vpo-btn vpo-btn-ghost vpo-btn-xs">{% trans "Log out" %}</button>
+            </form>
+          {% else %}
+            <a href="/accounts/login/" class="vpo-btn vpo-btn-ghost vpo-btn-sm" data-boost="true">{% trans "Log in" %}</a>
+            <a href="/accounts/register/" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Register" %}</a>
+          {% endif %}
+
+          <form action="{% url 'core:set_language' %}" method="post" class="vpo-lang-form" data-no-boost="true">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <select name="language" class="vpo-lang-select" aria-label="{% trans 'Select language' %}" onchange="this.form.submit()">
+              {% for code, label in available_languages %}
+                <option value="{{ code }}"{% if code == current_language %} selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </form>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  {% if site_config.announcement_banner %}
+    <div class="vpo-announcement" role="status">
+      <div class="vpo-container vpo-announcement-inner">
+        <span class="vpo-announcement-tag">{% trans "Notice" %}</span>
+        <div class="vpo-announcement-text">{{ site_config.announcement_banner|markdown_html }}</div>
+      </div>
+    </div>
+  {% endif %}
+
+  <main id="app-content" class="vpo-main" tabindex="-1">
+    {% if messages %}
+      <div class="vpo-container vpo-messages" role="region" aria-label="{% trans 'Notifications' %}">
+        {% for message in messages %}
+          <div class="vpo-alert vpo-alert-{{ message.tags|default:'info' }}">
+            <span>{{ message }}</span>
+            <button type="button" class="vpo-alert-close" aria-label="{% trans 'Dismiss' %}" onclick="this.parentElement.remove()">&times;</button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="vpo-footer">
+    <div class="vpo-container vpo-footer-inner">
+      <p class="vpo-footer-brand">{{ site_config.site_name|default:"Virtual Pipe Organ" }} &middot; {% trans "Virtual Pipe Organ Concert Hall & Community" %}</p>
+      <div class="vpo-footer-links">
+        <a href="/" data-boost="true">{% trans "Concert Hall" %}</a>
+        <a href="/catalog/sample-sets/" data-boost="true">{% trans "Sample Sets" %}</a>
+        <a href="/forum/" data-boost="true">{% trans "Forum" %}</a>
+        <a href="{% url 'sponsorships:support_page' %}" data-boost="true">{% trans "Support" %}</a>
+        {% if user.is_staff or user.is_superuser %}
+          <a href="{% url 'core:audit_log' %}" data-boost="true">{% trans "Audit Log" %}</a>
+          <a href="{% url 'core:consistency_dashboard' %}" data-boost="true">{% trans "Consistency" %}</a>
+        {% endif %}
+        <form action="{% url 'core:set_language' %}" method="post" class="vpo-lang-form" data-no-boost="true">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <select name="language" class="vpo-lang-select" aria-label="{% trans 'Select language' %}" onchange="this.form.submit()">
+            {% for code, label in available_languages %}
+              <option value="{{ code }}"{% if code == current_language %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </form>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Persistent Audio Player Bar mounted OUTSIDE #app-content so playback survives navigation -->
+  <aside id="vpo-player" class="vpo-player is-hidden" aria-label="{% trans 'Audio Player' %}">
+    <div class="vpo-player-inner">
+      <div class="vpo-player-controls-left">
+        <button type="button" id="vpo-player-toggle" class="vpo-player-playbtn" aria-label="{% trans 'Play or pause' %}">
+          <span id="vpo-player-icon" aria-hidden="true">&#9654;</span>
+        </button>
+
+        <div class="vpo-player-track">
+          <a id="vpo-player-title" href="#" class="vpo-player-title" data-boost="true">{% trans "Select a recording" %}</a>
+          <div id="vpo-player-meta" class="vpo-player-meta"></div>
+        </div>
+      </div>
+
+      <div class="vpo-player-scrubber">
+        <span id="vpo-time-current" class="vpo-player-time">0:00</span>
+        <div class="vpo-waveform-wrap">
+          <canvas id="vpo-waveform" class="vpo-waveform-canvas" width="600" height="44" aria-label="{% trans 'Audio waveform progress' %}"></canvas>
+        </div>
+        <span id="vpo-time-duration" class="vpo-player-time">0:00</span>
+      </div>
+
+      <div class="vpo-player-controls-right">
+        <button
+          type="button"
+          id="vpo-rg-toggle"
+          class="vpo-player-pill"
+          aria-pressed="false"
+          title="{% trans 'Linear ReplayGain (-18 LUFS target, preserves full organ dynamic range)' %}"
+        >
+          RG
+        </button>
+
+        <label class="vpo-volume-wrap" aria-label="{% trans 'Volume' %}">
+          <span class="vpo-volume-icon" aria-hidden="true">&#128266;</span>
+          <input id="vpo-volume" class="vpo-volume-slider" type="range" min="0" max="1" step="0.02" value="0.9">
+        </label>
+
+        <a
+          id="vpo-download-link"
+          href="#"
+          class="vpo-player-pill vpo-player-download is-hidden"
+          download
+          data-no-boost="true"
+          title="{% trans 'Download audio' %}"
+        >
+          &#8681; DL
+        </a>
+      </div>
+    </div>
+
+    <audio id="vpo-audio" preload="metadata" crossorigin="anonymous"></audio>
+  </aside>
+
+  <script src="{% static 'js/altcha.js' %}" defer></script>
+  <script src="{% static 'js/player.js' %}" defer></script>
+  <script src="{% static 'js/stats_charts.js' %}" defer></script>
+  <script src="{% static 'js/app.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

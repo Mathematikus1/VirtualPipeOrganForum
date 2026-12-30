@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load core_tags %}
+
+{% block title %}{% trans "Free-Text Metadata Curation" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-container vpo-page">
+  <div class="vpo-tabs" role="navigation" aria-label="{% trans 'Catalog sections' %}">
+    <a href="{% url 'catalog:sample_set_list' %}" class="vpo-tab" data-boost="true">
+      {% trans "Sample Sets" %}
+    </a>
+    <a href="{% url 'catalog:composer_list' %}" class="vpo-tab" data-boost="true">
+      {% trans "Composers" %}
+    </a>
+    <a href="{% url 'catalog:freetext_curation' %}" class="vpo-tab is-active" data-boost="true">
+      {% trans "Free-Text Curation" %} <span class="vpo-badge vpo-badge-burgundy">{{ total_entries }}</span>
+    </a>
+  </div>
+
+  <div class="vpo-page-header">
+    <div>
+      <h1 class="vpo-page-title">{% trans "Free-Text Metadata Curation" %}</h1>
+      <p class="vpo-page-subtitle">
+        {% trans "Inspect distinct free-text values across active recordings, promote them into canonical catalog dropdowns, or merge typos and duplicates into existing entries." %}
+      </p>
+    </div>
+    <div class="vpo-page-actions">
+      <a href="{% url 'core:moderation_queue' %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Moderation Queue" %}</a>
+    </div>
+  </div>
+
+  <div class="vpo-tabs" role="tablist" aria-label="{% trans 'Curation categories' %}">
+    <a href="{% url 'catalog:freetext_curation' %}?tab=composer" class="vpo-tab{% if active_tab == 'composer' %} is-active{% endif %}" data-boost="true">
+      {% trans "Composers" %} <span class="vpo-badge{% if counts.composer %} vpo-badge-gold{% endif %}">{{ counts.composer }}</span>
+    </a>
+    <a href="{% url 'catalog:freetext_curation' %}?tab=period_genre" class="vpo-tab{% if active_tab == 'period_genre' %} is-active{% endif %}" data-boost="true">
+      {% trans "Periods & Styles" %} <span class="vpo-badge{% if counts.period_genre %} vpo-badge-gold{% endif %}">{{ counts.period_genre }}</span>
+    </a>
+    <a href="{% url 'catalog:freetext_curation' %}?tab=liturgical_season" class="vpo-tab{% if active_tab == 'liturgical_season' %} is-active{% endif %}" data-boost="true">
+      {% trans "Liturgical Seasons" %} <span class="vpo-badge{% if counts.liturgical_season %} vpo-badge-gold{% endif %}">{{ counts.liturgical_season }}</span>
+    </a>
+    <a href="{% url 'catalog:freetext_curation' %}?tab=tags" class="vpo-tab{% if active_tab == 'tags' %} is-active{% endif %}" data-boost="true">
+      {% trans "Free-Form Tags" %} <span class="vpo-badge{% if counts.tags %} vpo-badge-gold{% endif %}">{{ counts.tags }}</span>
+    </a>
+  </div>
+
+  {% if active_tab == "tags" and existing_tags %}
+    <datalist id="vpo-existing-tags-list">
+      {% for tag_val in existing_tags %}
+        <option value="{{ tag_val }}"></option>
+      {% endfor %}
+    </datalist>
+  {% endif %}
+
+  {% if active_entries %}
+    <div class="vpo-stack">
+      {% for entry in active_entries %}
+        <article class="vpo-card vpo-mod-card">
+          <div class="vpo-mod-card-head">
+            <div class="vpo-mod-badges" style="align-items: center;">
+              <h2 class="vpo-card-title" style="margin: 0; font-size: 1.1rem;">{{ entry.display_value }}</h2>
+              <span class="vpo-badge vpo-badge-burgundy">
+                {% blocktrans trimmed count counter=entry.recording_count %}{{ counter }} recording{% plural %}{{ counter }} recordings{% endblocktrans %}
+              </span>
+              {% if entry.suggested_match %}
+                <span class="vpo-badge vpo-badge-status-approved">
+                  {% blocktrans trimmed with match_name=entry.suggested_match.name %}Matches existing: {{ match_name }}{% endblocktrans %}
+                </span>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="vpo-mod-body" style="margin-top: 0.45rem;">
+            {% if entry.raw_variants|length > 1 %}
+              <p class="vpo-meta-text" style="margin: 0 0 0.35rem;">
+                <strong>{% trans "Spelling variants:" %}</strong>
+                {% for variant in entry.raw_variants %}
+                  <code>{{ variant }}</code>{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+              </p>
+            {% endif %}
+
+            {% if entry.sample_recordings %}
+              <p class="vpo-meta-text" style="margin: 0;">
+                <strong>{% trans "Sample recordings:" %}</strong>
+                {% for rec in entry.sample_recordings %}
+                  <a href="{{ rec.url }}" data-boost="true">{{ rec.title }}</a>{% if not forloop.last %} &middot; {% endif %}
+                {% endfor %}
+                {% if entry.recording_count > entry.sample_recordings|length %}
+                  <span style="opacity: 0.8;">&middot; {% trans "and more…" %}</span>
+                {% endif %}
+              </p>
+            {% endif %}
+          </div>
+
+          <div class="vpo-grid vpo-grid-2" style="margin-top: 0.9rem; padding-top: 0.85rem; border-top: 1px solid var(--vpo-border); gap: 1rem;">
+            {# Promote Form #}
+            <form method="post" action="{% url 'catalog:freetext_promote' %}" class="vpo-form" style="margin: 0;">
+              {% csrf_token %}
+              <input type="hidden" name="category" value="{{ active_tab }}">
+              <input type="hidden" name="freetext_value" value="{{ entry.display_value }}">
+
+              <div class="vpo-field" style="margin-bottom: 0.55rem;">
+                <label class="vpo-label" for="promote-name-{{ forloop.counter }}">
+                  {% if active_tab == "tags" %}
+                    {% trans "Promote Tag to Canonical Taxonomy" %}
+                  {% else %}
+                    {% trans "Promote to Canonical Catalog" %}
+                  {% endif %}
+                </label>
+                <input
+                  id="promote-name-{{ forloop.counter }}"
+                  type="text"
+                  name="canonical_name"
+                  value="{{ entry.display_value }}"
+                  class="vpo-input vpo-input-sm"
+                  required
+                  maxlength="{% if active_tab == 'composer' %}200{% else %}120{% endif %}"
+                  placeholder="{% trans 'Canonical name…' %}"
+                >
+              </div>
+
+              {% if active_tab == "composer" %}
+                <div class="vpo-field" style="margin-bottom: 0.55rem;">
+                  <label class="vpo-label" for="promote-sort-{{ forloop.counter }}" style="font-size: 0.8rem;">
+                    {% trans "Sort Name (optional, e.g. Bach, Johann Sebastian)" %}
+                  </label>
+                  <input
+                    id="promote-sort-{{ forloop.counter }}"
+                    type="text"
+                    name="sort_name"
+                    value=""
+                    class="vpo-input vpo-input-sm"
+                    maxlength="200"
+                    placeholder="{% trans 'Leave blank to derive automatically' %}"
+                  >
+                </div>
+              {% endif %}
+
+              {% if active_tab == "tags" %}
+                <div class="vpo-field" style="margin-bottom: 0.55rem;">
+                  <label class="vpo-label" for="promote-taxonomy-{{ forloop.counter }}" style="font-size: 0.8rem;">
+                    {% trans "Target Taxonomy" %}
+                  </label>
+                  <select id="promote-taxonomy-{{ forloop.counter }}" name="target_taxonomy" class="vpo-select">
+                    <option value="period_genre">{% trans "Period / Style" %}</option>
+                    <option value="liturgical_season">{% trans "Liturgical Season" %}</option>
+                  </select>
+                </div>
+                <label style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; margin-bottom: 0.6rem; cursor: pointer;">
+                  <input type="checkbox" name="remove_tag" value="1" checked>
+                  <span>{% trans "Remove tag from recordings after promoting" %}</span>
+                </label>
+              {% endif %}
+
+              <div>
+                <button type="submit" class="vpo-btn vpo-btn-primary vpo-btn-sm">
+                  {% trans "Promote to Catalog" %}
+                </button>
+              </div>
+            </form>
+
+            {# Merge Form #}
+            <form method="post" action="{% url 'catalog:freetext_merge' %}" class="vpo-form" style="margin: 0;">
+              {% csrf_token %}
+              <input type="hidden" name="category" value="{{ active_tab }}">
+              <input type="hidden" name="freetext_value" value="{{ entry.display_value }}">
+
+              {% if active_tab == "tags" %}
+                <div class="vpo-field" style="margin-bottom: 0.55rem;">
+                  <label class="vpo-label" for="merge-tag-{{ forloop.counter }}">
+                    {% trans "Merge / Rename into Tag" %}
+                  </label>
+                  <input
+                    id="merge-tag-{{ forloop.counter }}"
+                    type="text"
+                    name="target_tag"
+                    value=""
+                    list="vpo-existing-tags-list"
+                    class="vpo-input vpo-input-sm"
+                    required
+                    maxlength="120"
+                    placeholder="{% trans 'Target tag name (e.g. Baroque)…' %}"
+                  >
+                </div>
+              {% else %}
+                <div class="vpo-field" style="margin-bottom: 0.55rem;">
+                  <label class="vpo-label" for="merge-target-{{ forloop.counter }}">
+                    {% trans "Merge into Existing Entry" %}
+                  </label>
+                  <select id="merge-target-{{ forloop.counter }}" name="target_id" class="vpo-select" required>
+                    <option value="">{% trans "— Select existing catalog entry —" %}</option>
+                    {% for obj in canonical_choices %}
+                      <option value="{{ obj.id }}"{% if entry.suggested_match and entry.suggested_match.id == obj.id|stringformat:'s' %} selected{% endif %}>
+                        {{ obj.name }}
+                      </option>
+                    {% endfor %}
+                  </select>
+                </div>
+              {% endif %}
+
+              <div>
+                <button type="submit" class="vpo-btn vpo-btn-outline vpo-btn-sm">
+                  {% trans "Merge & Replace" %}
+                </button>
+              </div>
+            </form>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="vpo-card vpo-empty-state">
+      <h2>{% trans "All clear — no free-text values to curate" %}</h2>
+      <p class="vpo-meta-text">
+        {% trans "There are currently no uncurated free-text entries in this category across active recordings." %}
+      </p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

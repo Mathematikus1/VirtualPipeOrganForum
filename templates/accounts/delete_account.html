@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Delete Account (GDPR)" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<section style="max-width: 620px; margin: 2rem auto;">
+  <div class="card">
+    <header style="margin-bottom: 1.25rem;">
+      <h1>{% trans "Permanent Account Deletion (GDPR)" %}</h1>
+      <p class="muted">{% trans "This action is irreversible. Please read carefully before continuing." %}</p>
+    </header>
+
+    <div class="alert alert-danger" role="alert" style="margin-bottom: 1.5rem;">
+      <p><strong>{% trans "What will happen immediately:" %}</strong></p>
+      <ul>
+        <li>{% trans "Your account credentials, email, avatar, biography, and VPO console setup will be permanently erased." %}</li>
+        <li>{% trans "All recordings you uploaded will be marked deleted, and their audio/MIDI files in both hot storage and cold archive will be scheduled for immediate purge." %}</li>
+        <li>{% blocktrans trimmed %}Your forum posts will remain visible for thread continuity but will be anonymized under <strong>[deleted]</strong>.{% endblocktrans %}</li>
+        <li>{% trans "All of your playlists, notifications, and user blocks will be deleted." %}</li>
+      </ul>
+    </div>
+
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger" role="alert" style="margin-bottom: 1rem;">
+        {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'accounts:delete_account' %}">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="{{ form.confirm_text.id_for_label }}">{{ form.confirm_text.label }}</label>
+        {{ form.confirm_text }}
+        {% if form.confirm_text.errors %}
+          <div class="field-errors" role="alert">
+            {% for error in form.confirm_text.errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.current_password.id_for_label }}">{{ form.current_password.label }}</label>
+        {{ form.current_password }}
+        {% if form.current_password.errors %}
+          <div class="field-errors" role="alert">
+            {% for error in form.current_password.errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="form-actions" style="margin-top: 1.5rem; display: flex; gap: 0.75rem; align-items: center;">
+        <button type="submit" class="btn btn-danger">{% trans "Permanently Delete My Account" %}</button>
+        <a href="{% url 'accounts:profile_edit' %}" class="btn">{% trans "Cancel" %}</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

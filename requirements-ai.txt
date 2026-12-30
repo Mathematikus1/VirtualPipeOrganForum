@@ -1,0 +1,17 @@
+# Optional on-host AI spam classification dependencies (Layer 2 LLM triage).
+# The core site runs with zero AI dependencies using Layer 1 heuristics (`SPAM_AI_BACKEND=none`).
+#
+# CPU-only installation (recommended on small VMs, e.g. Hetzner CX23/CX33):
+#   CMAKE_ARGS="-DGGML_BLAS=OFF" pip install -r requirements-ai.txt
+# Or install a prebuilt CPU wheel when available:
+#   pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+#
+# Recommended small quantized model (~400 MB RAM in Q4_K_M):
+#   mkdir -p /opt/virtual-pipe-organ/models
+#   curl -L -o /opt/virtual-pipe-organ/models/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf \
+#     https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf
+# Then set in `.env`:
+#   SPAM_AI_BACKEND=llamacpp
+#   SPAM_LLM_MODEL_PATH=/opt/virtual-pipe-organ/models/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf
+
+llama-cpp-python>=0.3.0

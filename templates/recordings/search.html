@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load core_tags %}
+
+{% block title %}{% trans "Search Recordings" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-page">
+  <div class="vpo-container">
+    <div class="vpo-page-header">
+      <div>
+        <h1 class="vpo-page-title">{% trans "Search the Concert Hall" %}</h1>
+        <p class="vpo-page-subtitle">
+          {% blocktrans trimmed count counter=total_results %}{{ counter }} recording found{% plural %}{{ counter }} recordings found{% endblocktrans %}{% if active_filters.q %} {% blocktrans trimmed with query=active_filters.q %}matching “{{ query }}”{% endblocktrans %}{% endif %}
+        </p>
+      </div>
+      {% if active_filters %}
+        <a href="{% url 'recordings:search' %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Reset All Filters" %}</a>
+      {% endif %}
+    </div>
+
+    <div class="vpo-grid-sidebar" style="grid-template-columns: 300px minmax(0, 1fr);">
+      <!-- Faceted Filter Sidebar -->
+      <aside class="vpo-card">
+        <form action="{% url 'recordings:search' %}" method="get" class="vpo-form" style="gap: 0.8rem;">
+          <div class="vpo-field">
+            <label for="f_q" class="vpo-label">{% trans "Keyword" %}</label>
+            <input
+              id="f_q"
+              type="search"
+              name="q"
+              value="{{ active_filters.q|default:'' }}"
+              placeholder="{% trans 'Title, BWV, Cavaillé-Coll, Duruflé…' %}"
+              class="vpo-input vpo-input-sm"
+            >
+            <span class="vpo-help">{% trans "Accent-insensitive full-text search." %}</span>
+          </div>
+
+          <div class="vpo-field">
+            <label for="f_sort" class="vpo-label">{% trans "Sort By" %}</label>
+            <select id="f_sort" name="sort" class="vpo-select vpo-input-sm">
+              {% for code, label in sort_options %}
+                <option value="{{ code }}"{% if selected_sort == code %} selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="vpo-field">
+            <label for="f_composer" class="vpo-label">{% trans "Composer" %}</label>
+            <select id="f_composer" name="composer" class="vpo-select vpo-input-sm">
+              <option value="">{% trans "Any Composer" %}</option>
+              {% for c in composers %}
+                <option value="{{ c.slug }}"{% if active_filters.composer == c.slug or active_filters.composer == c.id|stringformat:'s' %} selected{% endif %}>{{ c.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="vpo-field">
+            <label for="f_sample_set" class="vpo-label">{% trans "Organ / Sample Set" %}</label>
+            <select id="f_sample_set" name="sample_set" class="vpo-select vpo-input-sm">
+              <option value="">{% trans "Any Sample Set" %}</option>
+              {% for ss in sample_sets %}
+                <option value="{{ ss.slug }}"{% if active_filters.sample_set == ss.slug or active_filters.sample_set == ss.id|stringformat:'s' %} selected{% endif %}>{{ ss.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          {% if producers %}
+            <div class="vpo-field">
+              <label for="f_producer" class="vpo-label">{% trans "Sample Set Producer" %}</label>
+              <select id="f_producer" name="producer" class="vpo-select vpo-input-sm">
+                <option value="">{% trans "Any Producer" %}</option>
+                {% for prod in producers %}
+                  <option value="{{ prod }}"{% if active_filters.producer == prod %} selected{% endif %}>{{ prod }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          {% endif %}
+
+          {% if organ_builders %}
+            <div class="vpo-field">
+              <label for="f_organ_builder" class="vpo-label">{% trans "Organ Builder" %}</label>
+              <select id="f_organ_builder" name="organ_builder" class="vpo-select vpo-input-sm">
+                <option value="">{% trans "Any Organ Builder" %}</option>
+                {% for builder in organ_builders %}
+                  <option value="{{ builder }}"{% if active_filters.organ_builder == builder %} selected{% endif %}>{{ builder }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          {% endif %}
+
+          <div class="vpo-field">
+            <label for="f_vpo" class="vpo-label">{% trans "VPO Software" %}</label>
+            <select id="f_vpo" name="vpo_software" class="vpo-select vpo-input-sm">
+              <option value="">{% trans "Any Platform" %}</option>
+              {% for vpo in vpo_softwares %}
+                <option value="{{ vpo.slug }}"{% if active_filters.vpo_software == vpo.slug or active_filters.vpo_software == vpo.id|stringformat:'s' %} selected{% endif %}>{{ vpo.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="vpo-field">
+            <label for="f_acoustics" class="vpo-label">{% trans "Acoustics" %}</label>
+            <select id="f_acoustics" name="acoustics" class="vpo-select vpo-input-sm">
+              <option value="">{% trans "Any Acoustics" %}</option>
+              {% for code, label in acoustics_choices %}
+                <option value="{{ code }}"{% if active_filters.acoustics == code %} selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="vpo-field">
+            <label for="f_period" class="vpo-label">{% trans "Period / Genre" %}</label>
+            <select id="f_period" name="period_genre" class="vpo-select vpo-input-sm">
+              <option value="">{% trans "Any Period / Genre" %}</option>
+              {% for p in periods %}
+                <option value="{{ p.slug }}"{% if active_filters.period_genre == p.slug or active_filters.period_genre == p.id|stringformat:'s' %} selected{% endif %}>{{ p.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="vpo-field">
+            <label for="f_season" class="vpo-label">{% trans "Liturgical Season" %}</label>
+            <select id="f_season" name="liturgical_season" class="vpo-select vpo-input-sm">
+              <option value="">{% trans "Any Season" %}</option>
+              {% for s in seasons %}
+                <option value="{{ s.slug }}"{% if active_filters.liturgical_season == s.slug or active_filters.liturgical_season == s.id|stringformat:'s' %} selected{% endif %}>{{ s.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="vpo-field">
+            <label for="f_uploader" class="vpo-label">{% trans "Organist (Username)" %}</label>
+            <input
+              id="f_uploader"
+              type="text"
+              name="uploader"
+              value="{{ active_filters.uploader|default:'' }}"
+              placeholder="{% trans 'e.g. bachfan' %}"
+              class="vpo-input vpo-input-sm"
+            >
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+            <div class="vpo-field">
+              <label for="f_min_dur" class="vpo-label">{% trans "Min (sec)" %}</label>
+              <input id="f_min_dur" type="number" min="0" name="min_duration" value="{{ active_filters.min_duration|default:'' }}" class="vpo-input vpo-input-sm">
+            </div>
+            <div class="vpo-field">
+              <label for="f_max_dur" class="vpo-label">{% trans "Max (sec)" %}</label>
+              <input id="f_max_dur" type="number" min="0" name="max_duration" value="{{ active_filters.max_duration|default:'' }}" class="vpo-input vpo-input-sm">
+            </div>
+          </div>
+
+          <label style="display: flex; align-items: center; gap: 0.45rem; font-size: 0.88rem; cursor: pointer;">
+            <input type="checkbox" name="has_midi" value="1"{% if active_filters.has_midi %} checked{% endif %} style="width: auto;">
+            {% trans "Has MIDI attachment" %}
+          </label>
+
+          <label style="display: flex; align-items: center; gap: 0.45rem; font-size: 0.88rem; cursor: pointer;">
+            <input type="checkbox" name="allow_download" value="1"{% if active_filters.allow_download %} checked{% endif %} style="width: auto;">
+            {% trans "Downloadable audio only" %}
+          </label>
+
+          <button type="submit" class="vpo-btn vpo-btn-primary">{% trans "Apply Filters" %}</button>
+        </form>
+      </aside>
+
+      <!-- Results List -->
+      <div>
+        {% if page_obj.object_list %}
+          <div class="vpo-stack">
+            {% for recording in page_obj %}
+              {% include "recordings/partials/recording_card.html" with recording=recording show_reactions=False %}
+            {% endfor %}
+          </div>
+
+          {% if page_obj.has_other_pages %}
+            <nav class="vpo-pagination" aria-label="{% trans 'Search results pagination' %}">
+              {% if page_obj.has_previous %}
+                <a
+                  href="?{% if pagination_qs %}{{ pagination_qs }}&amp;{% endif %}page={{ page_obj.previous_page_number }}"
+                  class="vpo-btn vpo-btn-outline vpo-btn-sm"
+                  data-boost="true"
+                >&larr; {% trans "Previous" %}</a>
+              {% endif %}
+              <span class="vpo-meta-text">{% blocktrans trimmed with current=page_obj.number total=page_obj.paginator.num_pages %}Page {{ current }} of {{ total }}{% endblocktrans %}</span>
+              {% if page_obj.has_next %}
+                <a
+                  href="?{% if pagination_qs %}{{ pagination_qs }}&amp;{% endif %}page={{ page_obj.next_page_number }}"
+                  class="vpo-btn vpo-btn-outline vpo-btn-sm"
+                  data-boost="true"
+                >{% trans "Next" %} &rarr;</a>
+              {% endif %}
+            </nav>
+          {% endif %}
+        {% else %}
+          <div class="vpo-card vpo-empty-state">
+            <h3>{% trans "No matching recordings" %}</h3>
+            <p class="vpo-meta-text">{% trans "Try broadening your keywords or clearing one of the filters." %}</p>
+            <a href="{% url 'recordings:search' %}" class="vpo-btn vpo-btn-outline" data-boost="true">{% trans "Clear Filters" %}</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% load i18n %}{% blocktrans trimmed with username=user.username site_name=site_name %}Hello {{ username }},
+
+Thank you for joining {{ site_name }}!
+
+Email verification is optional, but verifying your address helps secure your account and enables safe external login linking.
+
+To verify your email address, open the link below (valid for {{ expiry_hours }} hours):
+{{ verify_url }}
+
+If you did not request this email, you can safely ignore it.
+
+— {{ site_name }}{% endblocktrans %}

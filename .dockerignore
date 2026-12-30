@@ -1,0 +1,19 @@
+# Virtual Pipe Organ — Docker build context exclusions
+# Keep secrets, local runtime data, VCS metadata, dev tooling, and tests out of images.
+
+.git
+.venv
+data
+.env
+.env.*
+staticfiles
+__pycache__
+**/__pycache__
+*.pyc
+**/*.pyc
+.pytest_cache
+*.sqlite3*
+*.tar.gz
+tools/browser-extension
+tests
+docs

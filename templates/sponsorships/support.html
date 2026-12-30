@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% load i18n core_tags sponsorship_tags %}
+
+{% block title %}{% blocktrans trimmed with site_name=site_config.site_name|default:"Virtual Pipe Organ" %}Support {{ site_name }} — Non-Profit Community Sponsorship{% endblocktrans %}{% endblock %}
+
+{% block content %}
+<div class="vpo-page">
+  <div class="vpo-container">
+
+    <header class="vpo-page-header">
+      <div>
+        <span class="vpo-badge vpo-badge-gold" style="margin-bottom: 0.5rem;">{% trans "100% Community-Funded · Non-Profit" %}</span>
+        <h1 class="vpo-page-title">
+          {% blocktrans trimmed with site_name=site_config.site_name|default:"Virtual Pipe Organ" %}Support {{ site_name }}{% endblocktrans %}
+        </h1>
+        <p class="vpo-page-subtitle" style="max-width: 720px;">
+          {% trans "Every contribution goes directly toward transparent operating costs: uncompressed-dynamic-range Opus/AAC streaming, verified lossless FLAC cold-archive storage, encrypted off-site backups, and server hosting. No advertisements, no tracking, and no paywalls." %}
+        </p>
+      </div>
+    </header>
+
+    {% if user.is_authenticated %}
+      <section class="vpo-card" style="margin-bottom: 1.75rem; border-left: 4px solid var(--vpo-gold);">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1.25rem;">
+          <div style="flex: 1 1 320px;">
+            <h2 class="vpo-section-title" style="margin-bottom: 0.45rem;">{% trans "Your Supporter Status & Storage Quota" %}</h2>
+            {% if active_tier %}
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin-bottom: 0.6rem;">
+                <span>{% trans "Active Tier:" %}</span>
+                <strong>{{ active_tier.name }}</strong>
+                {% supporter_badge user %}
+                {% if active_sponsorship %}
+                  <span class="vpo-badge vpo-badge-status-approved">{{ active_sponsorship.get_status_display }}</span>
+                {% endif %}
+              </div>
+              <p class="vpo-meta-text" style="margin: 0;">
+                {% blocktrans trimmed with tier_name=active_tier.name bonus_gb=active_tier.bonus_storage_gb %}Thank you for helping keep the virtual pipe organ concert hall running! Your {{ tier_name }} sponsorship grants +{{ bonus_gb }} GiB of bonus storage quota and displays your supporter badge across your profile, recordings, and forum posts.{% endblocktrans %}
+              </p>
+              {% if active_sponsorship and active_sponsorship.current_period_end %}
+                <p class="vpo-meta-text" style="margin: 0.4rem 0 0;">
+                  {% blocktrans trimmed with end_date=active_sponsorship.current_period_end|date:"M j, Y" %}Current period through {{ end_date }}.{% endblocktrans %}
+                </p>
+              {% endif %}
+            {% else %}
+              <p class="vpo-meta-text" style="margin: 0;">
+                {% trans "You do not currently have an active supporter tier. Supporting the platform is completely optional — all concert hall listening, uploading, and community features remain free for every organist." %}
+              </p>
+            {% endif %}
+          </div>
+
+          <div style="flex: 1 1 280px; background: var(--vpo-surface-warm); border: 1px solid var(--vpo-border); border-radius: var(--vpo-radius-sm); padding: 0.9rem 1.05rem;">
+            <div style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--vpo-ink-secondary); margin-bottom: 0.5rem;">
+              {% trans "Storage Quota Breakdown" %}
+            </div>
+            <dl style="margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 1rem; font-size: 0.9rem;">
+              <dt style="color: var(--vpo-ink-secondary);">{% trans "Base Community Quota" %}</dt>
+              <dd class="vpo-mono" style="margin: 0; font-weight: 600;">{{ base_quota_bytes|filesize_fmt }}</dd>
+
+              <dt style="color: var(--vpo-ink-secondary);">{% trans "Supporter Bonus Quota" %}</dt>
+              <dd class="vpo-mono" style="margin: 0; font-weight: 600; color: var(--vpo-success);">+{{ bonus_quota_bytes|filesize_fmt }}</dd>
+
+              <dt style="color: var(--vpo-ink); font-weight: 700; padding-top: 0.35rem; border-top: 1px solid var(--vpo-border);">{% trans "Total Available Quota" %}</dt>
+              <dd class="vpo-mono" style="margin: 0; font-weight: 700; padding-top: 0.35rem; border-top: 1px solid var(--vpo-border);">{{ total_quota_bytes|filesize_fmt }}</dd>
+            </dl>
+            <div style="margin-top: 0.7rem;">
+              <div style="height: 8px; background: var(--vpo-border); border-radius: 999px; overflow: hidden;">
+                <div style="height: 100%; width: {{ user.storage_used_percent }}%; background: var(--vpo-burgundy);"></div>
+              </div>
+              <div class="vpo-meta-text" style="margin-top: 0.35rem; font-size: 0.82rem;">
+                {% blocktrans trimmed with used=user.storage_used_bytes|filesize_fmt total=total_quota_bytes|filesize_fmt pct=user.storage_used_percent %}Used {{ used }} of {{ total }} ({{ pct }}%){% endblocktrans %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    {% endif %}
+
+    <section class="vpo-section" style="margin-top: 0;">
+      <h2 class="vpo-section-title">{% trans "Supporter Tiers" %}</h2>
+      {% if tiers %}
+        <div class="vpo-grid vpo-grid-3">
+          {% for tier in tiers %}
+            <article class="vpo-card vpo-card-hover" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;">
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.55rem;">
+                  <h3 class="vpo-card-title" style="margin: 0;">{{ tier.name }}</h3>
+                  <span class="vpo-badge vpo-badge-neutral vpo-mono">{{ tier.monthly_display }}</span>
+                </div>
+
+                <div style="margin-bottom: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;">
+                  {% supporter_badge tier=tier %}
+                  <span class="vpo-badge vpo-badge-status-approved">
+                    {% blocktrans trimmed with gb=tier.bonus_storage_gb %}+{{ gb }} GiB Storage{% endblocktrans %}
+                  </span>
+                </div>
+
+                {% if tier.description %}
+                  <p class="vpo-meta-text" style="margin: 0 0 0.75rem;">{{ tier.description }}</p>
+                {% endif %}
+
+                {% if tier.perks_markdown %}
+                  <div class="vpo-prose" style="font-size: 0.9rem;">
+                    {{ tier.perks_markdown|markdown_html }}
+                  </div>
+                {% endif %}
+              </div>
+
+              {% if active_tier and active_tier.pk == tier.pk %}
+                <div class="vpo-badge vpo-badge-status-approved" style="align-self: flex-start;">
+                  {% trans "Your Current Tier" %}
+                </div>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="vpo-card vpo-empty-state">
+          <p class="vpo-meta-text" style="margin: 0;">{% trans "Supporter tiers have not been published yet. Please check back soon." %}</p>
+        </div>
+      {% endif %}
+    </section>
+
+    <section class="vpo-section">
+      <h2 class="vpo-section-title">{% trans "Ways to Contribute" %}</h2>
+      {% if providers %}
+        <div class="vpo-callout" style="margin-bottom: 1.15rem;">
+          {% if user.is_authenticated %}
+            {% blocktrans trimmed with email=user.email %}Tip: Use the same email address as your account (<strong>{{ email }}</strong>) when contributing so your supporter badge and bonus storage activate automatically.{% endblocktrans %}
+          {% else %}
+            {% trans "Tip: Use the same email address as your Virtual Pipe Organ account when contributing so your supporter badge and bonus storage activate automatically." %}
+          {% endif %}
+        </div>
+
+        <div class="vpo-grid vpo-grid-2">
+          {% for provider in providers %}
+            <article class="vpo-card vpo-card-hover" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;">
+              <div>
+                <h3 class="vpo-card-title" style="margin-bottom: 0.35rem;">{{ provider.display_name }}</h3>
+                {% if provider.description %}
+                  <p class="vpo-meta-text" style="margin: 0;">{{ provider.description }}</p>
+                {% endif %}
+              </div>
+              {% if provider.donate_url %}
+                <div>
+                  <a
+                    href="{{ provider.donate_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="vpo-btn vpo-btn-primary vpo-btn-sm"
+                  >
+                    {% blocktrans trimmed with name=provider.display_name %}Support via {{ name }}{% endblocktrans %} &nearr;
+                  </a>
+                </div>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="vpo-card">
+          <p class="vpo-meta-text" style="margin: 0;">
+            {% trans "Direct sponsorship provider links are currently being configured by the administrators. If you already arranged a manual or bank transfer sponsorship, an administrator can activate your supporter tier directly." %}
+          </p>
+        </div>
+      {% endif %}
+    </section>
+
+    <section class="vpo-section">
+      <div class="vpo-card">
+        <h2 class="vpo-section-title" style="margin-bottom: 0.5rem;">{% trans "Transparency & Fair-Storage Promise" %}</h2>
+        <ul style="margin: 0; padding-left: 1.25rem; color: var(--vpo-ink-secondary); display: flex; flex-direction: column; gap: 0.45rem;">
+          <li>{% trans "Virtual Pipe Organ is operated on a non-profit, cost-covering basis for the international virtual pipe organ community." %}</li>
+          <li>{% trans "Existing recordings are never deleted or hidden if a sponsorship ends — your account simply returns gracefully to the standard base quota for new uploads." %}</li>
+          <li>{% blocktrans trimmed with days=grace_period_days %}Renewing sponsorships include a {{ days }}-day grace period so brief billing delays never interrupt your perks.{% endblocktrans %}</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</div>
+{% endblock %}

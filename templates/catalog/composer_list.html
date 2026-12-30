@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load core_tags %}
+
+{% block title %}{% trans "Composers Directory" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-container vpo-page">
+  <div class="vpo-tabs" role="navigation" aria-label="{% trans 'Catalog sections' %}">
+    <a href="{% url 'catalog:sample_set_list' %}" class="vpo-tab" data-boost="true">
+      {% trans "Sample Sets" %}
+    </a>
+    <a href="{% url 'catalog:composer_list' %}" class="vpo-tab is-active" data-boost="true">
+      {% trans "Composers" %} <span class="vpo-badge vpo-badge-burgundy">{{ total_count }}</span>
+    </a>
+    {% if is_moderator %}
+      <a href="{% url 'catalog:freetext_curation' %}" class="vpo-tab" data-boost="true">
+        {% trans "Free-Text Curation" %}
+      </a>
+    {% endif %}
+  </div>
+
+  <div class="vpo-page-header">
+    <div>
+      <h1 class="vpo-page-title">{% trans "Composers Catalog" %}</h1>
+      <p class="vpo-page-subtitle">{% blocktrans trimmed count counter=total_count %}Browse {{ counter }} organ and classical repertoire composer.{% plural %}Browse {{ counter }} organ and classical repertoire composers.{% endblocktrans %}</p>
+    </div>
+    <div class="vpo-btn-group">
+      {% if user.is_authenticated %}
+        <a href="{% url 'catalog:composer_create' %}" class="vpo-btn vpo-btn-primary vpo-btn-sm" data-boost="true">+ {% trans "Add Composer" %}</a>
+      {% else %}
+        <a href="/accounts/login/?next={% url 'catalog:composer_create' %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Log in to Add Composer" %}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <form method="get" action="{% url 'catalog:composer_list' %}" class="vpo-filter-bar">
+    <input
+      type="search"
+      name="q"
+      value="{{ q }}"
+      class="vpo-input"
+      placeholder="{% trans 'Search composer name, nationality, biography…' %}"
+      aria-label="{% trans 'Search composers' %}"
+    >
+    {% if letter %}
+      <input type="hidden" name="letter" value="{{ letter }}">
+    {% endif %}
+    <div class="vpo-btn-group">
+      <button type="submit" class="vpo-btn vpo-btn-primary vpo-btn-sm">{% trans "Search" %}</button>
+      {% if q or letter %}
+        <a href="{% url 'catalog:composer_list' %}" class="vpo-btn vpo-btn-ghost vpo-btn-sm" data-boost="true">{% trans "Reset" %}</a>
+      {% endif %}
+    </div>
+  </form>
+
+  <nav aria-label="{% trans 'Filter composers by letter' %}" style="display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 1.25rem;">
+    <a
+      href="{% url 'catalog:composer_list' %}{% if q %}?q={{ q|urlencode }}{% endif %}"
+      class="vpo-btn vpo-btn-xs {% if not letter %}vpo-btn-primary{% else %}vpo-btn-outline{% endif %}"
+      data-boost="true"
+    >{% trans "All" %}</a>
+    {% for ch in alphabet %}
+      <a
+        href="{% url 'catalog:composer_list' %}?letter={{ ch }}{% if q %}&q={{ q|urlencode }}{% endif %}"
+        class="vpo-btn vpo-btn-xs {% if letter == ch %}vpo-btn-primary{% else %}vpo-btn-outline{% endif %}"
+        data-boost="true"
+      >{{ ch }}</a>
+    {% endfor %}
+  </nav>
+
+  {% if composers %}
+    <div class="vpo-table-wrap">
+      <table class="vpo-table">
+        <thead>
+          <tr>
+            <th>{% trans "Composer" %}</th>
+            <th>{% trans "Dates" %}</th>
+            <th>{% trans "Nationality" %}</th>
+            <th>{% trans "Notes" %}</th>
+            <th>{% trans "Repertoire" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for composer in composers %}
+            <tr>
+              <td>
+                <strong style="font-family: var(--vpo-font-serif); font-size: 1rem;">{{ composer.name }}</strong>
+                {% if composer.sort_name and composer.sort_name != composer.name %}
+                  <div class="vpo-meta-text" style="font-size: 0.8rem;">{{ composer.sort_name }}</div>
+                {% endif %}
+              </td>
+              <td class="vpo-nowrap">{{ composer.lifespan_display|default:"—" }}</td>
+              <td>{{ composer.nationality|default:"—" }}</td>
+              <td class="vpo-meta-text">{{ composer.bio|truncatewords:22|default:"—" }}</td>
+              <td class="vpo-nowrap">
+                <a href="/search/?q={{ composer.name|urlencode }}" class="vpo-btn vpo-btn-outline vpo-btn-xs" data-boost="true">
+                  {% trans "Find Recordings" %}
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if page_obj.has_other_pages %}
+      <nav class="vpo-pagination" aria-label="{% trans 'Composers pagination' %}">
+        {% if page_obj.has_previous %}
+          <a href="?{% if filter_querystring %}{{ filter_querystring }}&{% endif %}page={{ page_obj.previous_page_number }}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">&larr; {% trans "Previous" %}</a>
+        {% endif %}
+        <span class="vpo-meta-text">{% blocktrans trimmed with page_num=page_obj.number total_pages=page_obj.paginator.num_pages %}Page {{ page_num }} of {{ total_pages }}{% endblocktrans %}</span>
+        {% if page_obj.has_next %}
+          <a href="?{% if filter_querystring %}{{ filter_querystring }}&{% endif %}page={{ page_obj.next_page_number }}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Next" %} &rarr;</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="vpo-card vpo-empty-state">
+      <h2>{% trans "No composers found" %}</h2>
+      <p class="vpo-meta-text">{% trans "No entries match your search. You can add a missing composer to the catalog." %}</p>
+      {% if user.is_authenticated %}
+        <div style="margin-top: 0.75rem;">
+          <a href="{% url 'catalog:composer_create' %}" class="vpo-btn vpo-btn-primary vpo-btn-sm" data-boost="true">+ {% trans "Add Composer" %}</a>
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

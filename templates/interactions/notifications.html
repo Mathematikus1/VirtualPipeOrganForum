@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Notifications" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-container vpo-page">
+  <div class="vpo-page-header">
+    <div>
+      <h1 class="vpo-page-title">{% trans "Notifications" %}</h1>
+      <p class="vpo-page-subtitle">{% trans "Stay up to date on replies, recording comments, reactions, and direct messages." %}</p>
+    </div>
+    <div class="vpo-btn-group">
+      {% if unread_count > 0 %}
+        <form action="{% url 'interactions:notifications_mark_read' %}" method="post" class="vpo-inline-form">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button type="submit" class="vpo-btn vpo-btn-outline vpo-btn-sm">
+            {% blocktrans trimmed with count=unread_count %}Mark all as read ({{ count }}){% endblocktrans %}
+          </button>
+        </form>
+      {% endif %}
+      <a href="{% url 'interactions:dm_inbox' %}" class="vpo-btn vpo-btn-ghost vpo-btn-sm" data-boost="true">
+        {% trans "Direct Messages" %}
+      </a>
+    </div>
+  </div>
+
+  <div class="vpo-tabs" role="tablist">
+    <a href="{% url 'interactions:notification_list' %}?filter=all" class="vpo-tab{% if filter_mode == 'all' %} is-active{% endif %}" data-boost="true">
+      {% trans "All" %} <span class="vpo-badge">{{ total_count }}</span>
+    </a>
+    <a href="{% url 'interactions:notification_list' %}?filter=unread" class="vpo-tab{% if filter_mode == 'unread' %} is-active{% endif %}" data-boost="true">
+      {% trans "Unread" %}
+      {% if unread_count > 0 %}
+        <span class="vpo-badge vpo-badge-burgundy">{{ unread_count }}</span>
+      {% else %}
+        <span class="vpo-badge">0</span>
+      {% endif %}
+    </a>
+  </div>
+
+  {% if notifications %}
+    <div class="vpo-stack">
+      {% for notif in notifications %}
+        <article
+          class="vpo-card vpo-card-hover"
+          {% if not notif.is_read %}style="border-left: 4px solid var(--vpo-burgundy); background: #fffdfb;"{% endif %}
+        >
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+            <div style="flex: 1 1 300px; min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.4rem;">
+                {% if not notif.is_read %}
+                  <span class="vpo-badge vpo-badge-burgundy">{% trans "Unread" %}</span>
+                {% endif %}
+                <span class="vpo-badge vpo-badge-neutral">{{ notif.get_kind_display }}</span>
+                {% if notif.actor %}
+                  <span class="vpo-meta-text">
+                    {% trans "from" %}
+                    <a href="/accounts/u/{{ notif.actor.username }}/" data-boost="true"><strong>{{ notif.actor.username }}</strong></a>
+                  </span>
+                {% endif %}
+                <time class="vpo-meta-text" datetime="{{ notif.created_at|date:'c' }}">
+                  &middot; {{ notif.created_at|date:"M j, Y · H:i" }} UTC
+                </time>
+              </div>
+
+              <h2 class="vpo-card-title" style="margin-bottom: 0.25rem;">
+                {% if notif.link_url %}
+                  <a href="{{ notif.link_url }}" data-boost="true">{{ notif.title }}</a>
+                {% else %}
+                  {{ notif.title }}
+                {% endif %}
+              </h2>
+
+              {% if notif.message %}
+                <p class="vpo-meta-text" style="margin: 0.25rem 0 0; color: var(--vpo-ink-secondary);">
+                  {{ notif.message }}
+                </p>
+              {% endif %}
+            </div>
+
+            <div class="vpo-btn-group" style="flex-shrink: 0;">
+              {% if notif.link_url %}
+                <a href="{{ notif.link_url }}" class="vpo-btn vpo-btn-outline vpo-btn-xs" data-boost="true">{% trans "Open" %}</a>
+              {% endif %}
+              {% if not notif.is_read %}
+                <form action="{% url 'interactions:notifications_mark_read' %}" method="post" class="vpo-inline-form">
+                  {% csrf_token %}
+                  <input type="hidden" name="notification_id" value="{{ notif.id }}">
+                  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                  <button type="submit" class="vpo-btn vpo-btn-ghost vpo-btn-xs">{% trans "Mark read" %}</button>
+                </form>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    {% if page_obj.has_other_pages %}
+      <nav class="vpo-pagination" aria-label="{% trans 'Notifications pagination' %}">
+        {% if page_obj.has_previous %}
+          <a href="?filter={{ filter_mode }}&page={{ page_obj.previous_page_number }}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">&larr; {% trans "Previous" %}</a>
+        {% endif %}
+        <span class="vpo-meta-text">{% blocktrans trimmed with current=page_obj.number total=page_obj.paginator.num_pages %}Page {{ current }} of {{ total }}{% endblocktrans %}</span>
+        {% if page_obj.has_next %}
+          <a href="?filter={{ filter_mode }}&page={{ page_obj.next_page_number }}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Next" %} &rarr;</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="vpo-card vpo-empty-state">
+      <h2 class="vpo-card-title">
+        {% if filter_mode == "unread" %}
+          {% trans "All caught up" %}
+        {% else %}
+          {% trans "No notifications yet" %}
+        {% endif %}
+      </h2>
+      <p class="vpo-meta-text">
+        {% if filter_mode == "unread" %}
+          {% trans "You have no unread notifications right now." %}
+        {% else %}
+          {% trans "Replies, comments, reactions, and direct messages will appear here." %}
+        {% endif %}
+      </p>
+      {% if filter_mode == "unread" and total_count > 0 %}
+        <a href="{% url 'interactions:notification_list' %}?filter=all" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">
+          {% trans "View all notifications" %}
+        </a>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

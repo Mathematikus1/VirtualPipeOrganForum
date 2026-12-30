@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ category.name }} — {% trans "Forum" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-container vpo-page">
+  <nav class="vpo-meta-text" aria-label="{% trans 'Breadcrumb' %}" style="margin-bottom: 0.75rem;">
+    <a href="{% url 'forum:index' %}" data-boost="true">{% trans "Forum" %}</a>
+    &rsaquo; <span>{{ category.name }}</span>
+  </nav>
+
+  <header class="vpo-page-header">
+    <div>
+      <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+        <h1 class="vpo-page-title" style="margin-bottom: 0;">{{ category.name }}</h1>
+        {% if category.is_recording_category %}
+          <span class="vpo-badge vpo-badge-gold">{% trans "Concert Hall Threads" %}</span>
+        {% elif category.is_sample_set_category %}
+          <span class="vpo-badge vpo-badge-neutral">{% trans "Sample Set Threads" %}</span>
+        {% endif %}
+      </div>
+      {% if category.description %}
+        <p class="vpo-page-subtitle" style="margin-top: 0.35rem;">{{ category.description }}</p>
+      {% endif %}
+    </div>
+    <div class="vpo-btn-group">
+      {% if user.is_authenticated %}
+        <a href="{% url 'forum:topic_create' %}?category={{ category.slug }}" class="vpo-btn vpo-btn-primary" data-boost="true">+ {% trans "New Topic" %}</a>
+      {% else %}
+        <a href="/accounts/login/?next={% url 'forum:topic_create' %}%3Fcategory={{ category.slug }}" class="vpo-btn vpo-btn-outline" data-boost="true">{% trans "Log in to Post" %}</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <form method="get" class="vpo-filter-bar" role="search">
+    {% blocktrans trimmed with name=category.name asvar filter_placeholder %}Filter topics in {{ name }}…{% endblocktrans %}
+    <input
+      type="text"
+      name="q"
+      value="{{ query }}"
+      placeholder="{{ filter_placeholder }}"
+      aria-label="{% trans 'Filter topics' %}"
+      class="vpo-input vpo-input-sm"
+    >
+    <button type="submit" class="vpo-btn vpo-btn-outline vpo-btn-sm">{% trans "Filter" %}</button>
+    {% if query %}
+      <a href="{% url 'forum:category_detail' category.slug %}" class="vpo-btn vpo-btn-ghost vpo-btn-sm" data-boost="true">{% trans "Clear" %}</a>
+    {% endif %}
+  </form>
+
+  {% if page_obj.object_list %}
+    <div class="vpo-table-wrap">
+      <table class="vpo-table">
+        <thead>
+          <tr>
+            <th>{% trans "Topic" %}</th>
+            <th class="vpo-nowrap">{% trans "Author" %}</th>
+            <th class="vpo-nowrap">{% trans "Posts" %}</th>
+            <th class="vpo-nowrap">{% trans "Last Activity" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for topic in page_obj.object_list %}
+            <tr>
+              <td>
+                <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+                  {% if topic.is_pinned %}
+                    <span class="vpo-badge vpo-badge-gold">{% trans "Pinned" %}</span>
+                  {% endif %}
+                  {% if topic.is_locked %}
+                    <span class="vpo-badge vpo-badge-outline">{% trans "Locked" %}</span>
+                  {% endif %}
+                  {% if topic.recording_id %}
+                    <span class="vpo-badge vpo-badge-burgundy">{% trans "Recording" %}</span>
+                  {% elif topic.sample_set_id %}
+                    <span class="vpo-badge vpo-badge-neutral">{% trans "Sample Set" %}</span>
+                  {% endif %}
+                  <a href="{% url 'forum:topic_detail' topic.pk %}" data-boost="true" style="font-weight: 600;">
+                    {{ topic.title }}
+                  </a>
+                </div>
+              </td>
+              <td class="vpo-nowrap vpo-meta-text">
+                {% if topic.is_author_linked %}
+                  <a href="/accounts/u/{{ topic.author.username }}/" data-boost="true">{{ topic.display_author }}</a>
+                {% else %}
+                  {{ topic.display_author }}
+                {% endif %}
+              </td>
+              <td class="vpo-nowrap">{{ topic.post_count }}</td>
+              <td class="vpo-nowrap vpo-meta-text" title="{{ topic.last_post_at|date:'Y-m-d H:i T' }}">
+                {% blocktrans trimmed with elapsed=topic.last_post_at|timesince %}{{ elapsed }} ago{% endblocktrans %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if page_obj.has_other_pages %}
+      <nav class="vpo-pagination" aria-label="{% trans 'Pagination' %}">
+        {% if page_obj.has_previous %}
+          <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">&larr; {% trans "Previous" %}</a>
+        {% endif %}
+        <span class="vpo-meta-text">{% blocktrans trimmed with page_num=page_obj.number total_pages=page_obj.paginator.num_pages %}Page {{ page_num }} of {{ total_pages }}{% endblocktrans %}</span>
+        {% if page_obj.has_next %}
+          <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Next" %} &rarr;</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="vpo-card vpo-empty-state">
+      {% if query %}
+        <p class="vpo-meta-text">{% blocktrans trimmed with q=query %}No topics matched "{{ q }}" in this board.{% endblocktrans %}</p>
+      {% else %}
+        <p class="vpo-meta-text" style="margin-bottom: 1rem;">{% blocktrans trimmed with name=category.name %}No topics in {{ name }} yet.{% endblocktrans %}</p>
+        {% if user.is_authenticated %}
+          <a href="{% url 'forum:topic_create' %}?category={{ category.slug }}" class="vpo-btn vpo-btn-primary" data-boost="true">+ {% trans "Start a Topic" %}</a>
+        {% endif %}
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

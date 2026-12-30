@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "New Recital" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-page">
+  <div class="vpo-container" style="max-width: 720px;">
+    <div class="vpo-page-header">
+      <div>
+        <h1 class="vpo-page-title">{% trans "Create a Recital" %}</h1>
+        <p class="vpo-page-subtitle">{% trans "Assemble multi-movement works or a complete organ concert program." %}</p>
+      </div>
+      <a href="{% url 'recordings:recital_list' %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">&larr; {% trans "All Recitals" %}</a>
+    </div>
+
+    <form method="post" class="vpo-card vpo-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="vpo-alert vpo-alert-error">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="vpo-field">
+        <label for="{{ form.title.id_for_label }}" class="vpo-label">{% trans "Recital Title *" %}</label>
+        {{ form.title }}
+        {% if form.title.errors %}<div style="color: var(--vpo-danger); font-size: 0.84rem;">{{ form.title.errors }}</div>{% endif %}
+      </div>
+
+      <div class="vpo-field">
+        <label for="{{ form.description.id_for_label }}" class="vpo-label">{% trans "Program Notes (Markdown supported)" %}</label>
+        {{ form.description }}
+        {% if form.description.errors %}<div style="color: var(--vpo-danger); font-size: 0.84rem;">{{ form.description.errors }}</div>{% endif %}
+      </div>
+
+      <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; cursor: pointer;">
+        {{ form.is_public }}
+        <span>{% trans "Make this recital visible to the public" %}</span>
+      </label>
+
+      <div style="display: flex; justify-content: space-between; gap: 0.75rem;">
+        <a href="{% url 'recordings:recital_list' %}" class="vpo-btn vpo-btn-ghost" data-boost="true">{% trans "Cancel" %}</a>
+        <button type="submit" class="vpo-btn vpo-btn-primary">{% trans "Create Recital" %}</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

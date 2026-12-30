@@ -1,0 +1,45 @@
+{% load i18n %}
+{% if items %}
+<div class="vpo-reactions" role="group" aria-label="{% trans 'Reactions' %}">
+  {% for item in items %}
+    {% if user and user.is_authenticated %}
+      <form method="post" action="/interactions/react/" class="vpo-inline-form">
+        {% csrf_token %}
+        <input type="hidden" name="target_type" value="{{ target_type }}">
+        <input type="hidden" name="target_id" value="{{ target_id }}">
+        <input type="hidden" name="reaction" value="{{ item.code }}">
+        {% if request %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% endif %}
+        <button
+          type="submit"
+          class="vpo-reaction-pill{% if item.active %} active{% endif %}"
+          data-reaction-btn
+          data-url="/interactions/react/"
+          data-target-type="{{ target_type }}"
+          data-target-id="{{ target_id }}"
+          data-reaction="{{ item.code }}"
+          aria-pressed="{% if item.active %}true{% else %}false{% endif %}"
+          title="{% trans item.label %}"
+        >
+          <span aria-hidden="true">{{ item.emoji }}</span>
+          <span>{% trans item.label %}</span>
+          <span class="vpo-reaction-count">{{ item.count }}</span>
+        </button>
+      </form>
+    {% else %}
+      <a
+        href="/accounts/login/{% if request %}?next={{ request.get_full_path|urlencode }}{% endif %}"
+        class="vpo-reaction-pill"
+        title="{% trans 'Sign in to react' %}"
+        aria-label="{% trans item.label %} ({{ item.count }}) — {% trans 'Sign in to react' %}"
+        data-boost="true"
+      >
+        <span aria-hidden="true">{{ item.emoji }}</span>
+        <span>{% trans item.label %}</span>
+        <span class="vpo-reaction-count">{{ item.count }}</span>
+      </a>
+    {% endif %}
+  {% endfor %}
+</div>
+{% endif %}

@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Contrebombarde Migration Assistant",
+  "short_name": "CB Migrate",
+  "version": "1.0.0",
+  "description": "Migrate your own recordings, metadata, profile, and owned sample sets from legacy contrebombarde.com to Contrebombarde Next.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.contrebombarde.com/*",
+    "https://contrebombarde.com/*",
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "action": {
+    "default_title": "Contrebombarde Migration Assistant",
+    "default_popup": "popup.html"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "migration-assistant@contrebombarde.org",
+      "strict_min_version": "109.0"
+    }
+  }
+}

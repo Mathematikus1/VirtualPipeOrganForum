@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load core_tags %}
+
+{% block title %}{% trans "Add Composer" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-container vpo-page" style="max-width: 720px;">
+  <p class="vpo-meta-text" style="margin: 0 0 0.75rem;">
+    <a href="{% url 'catalog:composer_list' %}" data-boost="true">&larr; {% trans "Back to Composers" %}</a>
+  </p>
+
+  <div class="vpo-page-header">
+    <div>
+      <h1 class="vpo-page-title">{% trans "Add Composer" %}</h1>
+      <p class="vpo-page-subtitle">{% trans "Contribute a composer to the repertoire catalog for tagging organ recordings." %}</p>
+    </div>
+  </div>
+
+  <div class="vpo-card">
+    <form method="post" class="vpo-form">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="vpo-alert vpo-alert-error" role="alert">
+          <div>{{ form.non_field_errors }}</div>
+        </div>
+      {% endif %}
+
+      <div class="vpo-grid vpo-grid-2">
+        <div class="vpo-field">
+          <label for="{{ form.name.id_for_label }}" class="vpo-label">{{ form.name.label }} *</label>
+          {{ form.name }}
+          {% if form.name.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.name.errors|join:", " }}</span>{% endif %}
+        </div>
+
+        <div class="vpo-field">
+          <label for="{{ form.sort_name.id_for_label }}" class="vpo-label">{{ form.sort_name.label }}</label>
+          {{ form.sort_name }}
+          <span class="vpo-help">{% trans 'Leave blank to auto-derive "Last, First".' %}</span>
+          {% if form.sort_name.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.sort_name.errors|join:", " }}</span>{% endif %}
+        </div>
+
+        <div class="vpo-field">
+          <label for="{{ form.birth_year.id_for_label }}" class="vpo-label">{{ form.birth_year.label }}</label>
+          {{ form.birth_year }}
+          {% if form.birth_year.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.birth_year.errors|join:", " }}</span>{% endif %}
+        </div>
+
+        <div class="vpo-field">
+          <label for="{{ form.death_year.id_for_label }}" class="vpo-label">{{ form.death_year.label }}</label>
+          {{ form.death_year }}
+          {% if form.death_year.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.death_year.errors|join:", " }}</span>{% endif %}
+        </div>
+      </div>
+
+      <div class="vpo-field">
+        <label for="{{ form.nationality.id_for_label }}" class="vpo-label">{{ form.nationality.label }}</label>
+        {{ form.nationality }}
+        {% if form.nationality.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.nationality.errors|join:", " }}</span>{% endif %}
+      </div>
+
+      <div class="vpo-field">
+        <label for="{{ form.bio.id_for_label }}" class="vpo-label">{{ form.bio.label }}</label>
+        {{ form.bio }}
+        {% if form.bio.errors %}<span class="vpo-meta-text" style="color: var(--vpo-danger);">{{ form.bio.errors|join:", " }}</span>{% endif %}
+      </div>
+
+      <div class="vpo-btn-group" style="margin-top: 0.5rem;">
+        <button type="submit" class="vpo-btn vpo-btn-primary">{% trans "Add Composer" %}</button>
+        <a href="{% url 'catalog:composer_list' %}" class="vpo-btn vpo-btn-ghost" data-boost="true">{% trans "Cancel" %}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

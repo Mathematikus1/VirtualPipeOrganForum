@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load core_tags interaction_tags %}
+
+{% block title %}{{ site_config.site_name|default:"Virtual Pipe Organ" }} — {% trans "Virtual Pipe Organ Concert Hall" %}{% endblock %}
+
+{% block content %}
+<div class="vpo-page">
+  <div class="vpo-container">
+
+    <!-- Concert Hall Hero -->
+    <section
+      class="vpo-card"
+      style="
+        background: linear-gradient(135deg, #241918 0%, #3d1c22 58%, #2a1d19 100%);
+        color: #faf8f5;
+        border-color: rgba(180, 131, 62, 0.45);
+        padding: 2rem 2rem 1.75rem;
+        margin-bottom: 2rem;
+      "
+    >
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem;">
+        <div style="max-width: 660px;">
+          <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: #e2be84; font-weight: 700; margin-bottom: 0.45rem;">
+            {% trans "Virtual Pipe Organ Concert Hall & Archive" %}
+          </div>
+          <h1 style="color: #faf8f5; font-size: 2.15rem; margin: 0 0 0.6rem; letter-spacing: -0.015em;">
+            {% trans "Listen to Virtual Pipe Organs from Around the World" %}
+          </h1>
+          <p style="color: #e4ddd5; margin: 0 0 1.25rem; font-size: 1rem;">
+            {% trans "High-fidelity Opus & AAC streaming with uncompressed dynamic range, linear EBU R128 ReplayGain, verified lossless FLAC archival, and a community of organists." %}
+          </p>
+
+          <form action="{% url 'recordings:search' %}" method="get" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <input
+              type="search"
+              name="q"
+              placeholder="{% trans 'Search Bach, Cavaillé-Coll, Rotterdam, Duruflé, Hauptwerk…' %}"
+              aria-label="{% trans 'Search the Concert Hall' %}"
+              class="vpo-input"
+              style="flex: 1 1 280px; background: rgba(255, 255, 255, 0.96); border-color: rgba(180, 131, 62, 0.6);"
+            >
+            <button type="submit" class="vpo-btn vpo-btn-gold">{% trans "Search Hall" %}</button>
+          </form>
+        </div>
+
+        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem;">
+          <div class="vpo-btn-group">
+            <a href="{% url 'recordings:upload_page' %}" class="vpo-btn vpo-btn-primary" data-boost="true">{% trans "+ Upload Recording" %}</a>
+            <a href="{% url 'recordings:recital_list' %}" class="vpo-btn vpo-btn-outline" style="background: rgba(255,255,255,0.1); color: #faf8f5; border-color: rgba(250,248,245,0.35);" data-boost="true">{% trans "Recitals" %}</a>
+            <a href="{% url 'recordings:charts' %}" class="vpo-btn vpo-btn-outline" style="background: rgba(255,255,255,0.1); color: #faf8f5; border-color: rgba(250,248,245,0.35);" data-boost="true">{% trans "Charts" %}</a>
+          </div>
+
+          <div style="display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 0.84rem; color: #d6cdc3;">
+            <span><strong style="color: #f3d7a7;">{{ stats.recordings }}</strong> {% trans "Recordings" %}</span>
+            <span><strong style="color: #f3d7a7;">{{ stats.sample_sets }}</strong> {% trans "Sample Sets" %}</span>
+            <span><strong style="color: #f3d7a7;">{{ stats.recitals }}</strong> {% trans "Recitals" %}</span>
+            <span><strong style="color: #f3d7a7;">{{ stats.playlists }}</strong> {% trans "Playlists" %}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Browse Filter Pills -->
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1.75rem;">
+      <span class="vpo-meta-text" style="font-weight: 600;">{% trans "Quick browse:" %}</span>
+      <a href="{% url 'recordings:search' %}?sort=newest" class="vpo-badge vpo-badge-neutral" data-boost="true">{% trans "Latest Releases" %}</a>
+      <a href="{% url 'recordings:search' %}?sort=most_played" class="vpo-badge vpo-badge-neutral" data-boost="true">{% trans "Most Played" %}</a>
+      <a href="{% url 'recordings:search' %}?acoustics=wet" class="vpo-badge vpo-badge-neutral" data-boost="true">{% trans "Cathedral Wet" %}</a>
+      <a href="{% url 'recordings:search' %}?acoustics=surround" class="vpo-badge vpo-badge-neutral" data-boost="true">{% trans "Surround" %}</a>
+      <a href="{% url 'recordings:search' %}?has_midi=1" class="vpo-badge vpo-badge-neutral" data-boost="true">{% trans "With MIDI" %}</a>
+      <a href="{% url 'recordings:search' %}?allow_download=1" class="vpo-badge vpo-badge-neutral" data-boost="true">{% trans "Downloadable" %}</a>
+      <a href="{% url 'recordings:search' %}" class="vpo-badge vpo-badge-outline" data-boost="true">{% trans "All Filters" %} &rarr;</a>
+    </div>
+
+    <!-- Latest Published Recordings -->
+    <section>
+      <div class="vpo-page-header" style="margin-bottom: 1.1rem; padding-bottom: 0.65rem;">
+        <div>
+          <h2 class="vpo-section-title" style="margin: 0;">{% trans "Latest Concert Hall Recordings" %}</h2>
+          <p class="vpo-page-subtitle">{% trans "Click play on any track to listen continuously as you browse." %}</p>
+        </div>
+        <a href="{% url 'recordings:search' %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">{% trans "Browse All" %} &rarr;</a>
+      </div>
+
+      {% if latest_recordings %}
+        <div class="vpo-grid vpo-grid-2">
+          {% for recording in latest_recordings %}
+            {% include "recordings/partials/recording_card.html" with recording=recording show_reactions=True %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="vpo-card vpo-empty-state">
+          <h3 style="margin-bottom: 0.4rem;">{% trans "The Concert Hall is quiet" %}</h3>
+          <p class="vpo-meta-text" style="margin-bottom: 1rem;">
+            {% trans "Be the first organist to publish a recording to the hall." %}
+          </p>
+          <a href="{% url 'recordings:upload_page' %}" class="vpo-btn vpo-btn-primary" data-boost="true">{% trans "+ Upload a Recording" %}</a>
+        </div>
+      {% endif %}
+    </section>
+
+    <!-- Bottom Two-Column Showcase: Top Sample Sets & Recent Forum Activity -->
+    <div class="vpo-grid vpo-grid-2 vpo-section" style="align-items: start;">
+      <section class="vpo-card">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem;">
+          <h2 class="vpo-section-title" style="margin: 0;">{% trans "Featured Organ Sample Sets" %}</h2>
+          <a href="/catalog/sample-sets/" class="vpo-btn vpo-btn-ghost vpo-btn-xs" data-boost="true">{% trans "Directory" %} &rarr;</a>
+        </div>
+
+        {% if top_sample_sets %}
+          <div class="vpo-stack" style="gap: 0.7rem;">
+            {% for ss in top_sample_sets %}
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--vpo-border);">
+                <div style="min-width: 0;">
+                  <a href="{{ ss.get_absolute_url }}" data-boost="true" style="font-weight: 600; color: var(--vpo-ink);">
+                    {{ ss.name }}
+                  </a>
+                  <div class="vpo-meta-text" style="font-size: 0.82rem;">
+                    {{ ss.producer }}{% if ss.organ_builder %} &middot; {{ ss.organ_builder }}{% endif %}
+                    {% if ss.location_display %} &middot; {{ ss.location_display }}{% endif %}
+                  </div>
+                </div>
+                <span class="vpo-badge vpo-badge-neutral vpo-nowrap">
+                  {% blocktrans trimmed count counter=ss.published_recording_count %}{{ counter }} rec{% plural %}{{ counter }} recs{% endblocktrans %}
+                </span>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="vpo-meta-text" style="margin: 0;">{% trans "No sample sets cataloged yet." %}</p>
+        {% endif %}
+      </section>
+
+      <section class="vpo-card">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem;">
+          <h2 class="vpo-section-title" style="margin: 0;">{% trans "Recent Forum Discussions" %}</h2>
+          <a href="/forum/" class="vpo-btn vpo-btn-ghost vpo-btn-xs" data-boost="true">{% trans "All Boards" %} &rarr;</a>
+        </div>
+
+        {% if recent_topics %}
+          <div class="vpo-stack" style="gap: 0.7rem;">
+            {% for topic in recent_topics %}
+              <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--vpo-border);">
+                <div style="min-width: 0;">
+                  <a href="{{ topic.get_absolute_url }}" data-boost="true" style="font-weight: 600; color: var(--vpo-ink);">
+                    {{ topic.title }}
+                  </a>
+                  <div class="vpo-meta-text" style="font-size: 0.82rem;">
+                    {{ topic.category.name }} &middot; {% blocktrans trimmed with author=topic.display_author %}by {{ author }}{% endblocktrans %} &middot; {% blocktrans trimmed with when=topic.last_post_at|timesince %}{{ when }} ago{% endblocktrans %}
+                  </div>
+                </div>
+                <span class="vpo-badge vpo-badge-outline vpo-nowrap">
+                  {% blocktrans trimmed count counter=topic.post_count %}{{ counter }} post{% plural %}{{ counter }} posts{% endblocktrans %}
+                </span>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="vpo-meta-text" style="margin: 0;">{% trans "No forum topics yet. Discussions start automatically when recordings are published." %}</p>
+        {% endif %}
+      </section>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

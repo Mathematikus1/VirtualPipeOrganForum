@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Sign In" %} — {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<section class="auth-section" style="max-width: 480px; margin: 2rem auto;">
+  <div class="card">
+    <header style="margin-bottom: 1.5rem;">
+      <h1>{% trans "Sign In" %}</h1>
+      <p class="muted">{% trans "Enter your username or email address to enter the Concert Hall." %}</p>
+    </header>
+
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger" role="alert" style="margin-bottom: 1rem;">
+        {% for error in form.non_field_errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'accounts:login' %}">
+      {% csrf_token %}
+      {% if next %}
+        <input type="hidden" name="next" value="{{ next }}">
+      {% endif %}
+
+      <div class="form-group">
+        <label for="{{ form.identifier.id_for_label }}">{{ form.identifier.label }}</label>
+        {{ form.identifier }}
+        {% if form.identifier.errors %}
+          <div class="field-errors" role="alert">
+            {% for error in form.identifier.errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+        {{ form.password }}
+        {% if form.password.errors %}
+          <div class="field-errors" role="alert">
+            {% for error in form.password.errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="form-actions" style="margin-top: 1.25rem; display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+        <button type="submit" class="btn btn-primary vpo-btn vpo-btn-primary">{% trans "Sign In" %}</button>
+        <a href="{% url 'accounts:register' %}" class="btn vpo-btn vpo-btn-ghost">{% trans "Create an Account" %}</a>
+      </div>
+    </form>
+
+    <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid var(--border, rgba(128,128,128,0.25));">
+
+    <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+      <div id="vpo-passkey-login-status" class="vpo-alert" role="status" hidden></div>
+      <button
+        type="button"
+        id="vpo-passkey-login-btn"
+        class="btn vpo-btn vpo-btn-outline"
+        data-options-url="{% url 'accounts:passkey_login_options' %}"
+        data-verify-url="{% url 'accounts:passkey_login_verify' %}"
+        data-unsupported-msg="{% trans 'Passkeys are not supported in this browser.' %}"
+        data-prompt-msg="{% trans 'Follow your device prompt to sign in with a passkey...' %}"
+        data-cancelled-msg="{% trans 'Passkey sign-in was cancelled or timed out.' %}"
+      >{% trans "Sign in with a Passkey" %}</button>
+
+      {% if oauth_providers %}
+        {% for provider in oauth_providers %}
+          <a
+            href="{% url 'accounts:oauth_start' provider.id %}{% if next %}?next={{ next|urlencode }}{% endif %}"
+            class="btn vpo-btn vpo-btn-outline"
+            style="text-align: center;"
+            data-no-boost="true"
+          >{% blocktrans trimmed with label=provider.label %}Continue with {{ label }}{% endblocktrans %}</a>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/webauthn.js' %}" defer></script>
+{% endblock %}

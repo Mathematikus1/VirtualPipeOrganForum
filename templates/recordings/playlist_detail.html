@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load core_tags %}
+
+{% block title %}{{ playlist.title }} — {% trans "Playlist" %} | {{ site_config.site_name|default:"Virtual Pipe Organ" }}{% endblock %}
+
+{% block content %}
+<div class="vpo-page">
+  <div class="vpo-container">
+    <div class="vpo-page-header">
+      <div>
+        <div style="display: flex; gap: 0.45rem; align-items: center; margin-bottom: 0.35rem;">
+          <span class="vpo-badge vpo-badge-burgundy">{% trans "Playlist" %}</span>
+          {% if not playlist.is_public %}
+            <span class="vpo-badge vpo-badge-outline">{% trans "Private" %}</span>
+          {% endif %}
+          <span class="vpo-badge vpo-badge-neutral">{% blocktrans trimmed count counter=items|length %}{{ counter }} track{% plural %}{{ counter }} tracks{% endblocktrans %}</span>
+          {% if total_duration_sec %}
+            <span class="vpo-badge vpo-badge-outline vpo-mono">{% blocktrans trimmed with dur=total_duration_sec|duration_fmt %}{{ dur }} total{% endblocktrans %}</span>
+          {% endif %}
+        </div>
+        <h1 class="vpo-page-title">{{ playlist.title }}</h1>
+        <p class="vpo-page-subtitle">
+          {% trans "Curated by" %}
+          <a href="/accounts/u/{{ playlist.owner.username }}/" data-boost="true" style="font-weight: 600;">
+            {{ playlist.owner.display_name }}
+          </a>
+          &middot; {% blocktrans trimmed with created_date=playlist.created_at|date:"M j, Y" %}Created {{ created_date }}{% endblocktrans %}
+        </p>
+      </div>
+      <a href="{% url 'recordings:playlist_list' %}" class="vpo-btn vpo-btn-outline vpo-btn-sm" data-boost="true">&larr; {% trans "All Playlists" %}</a>
+    </div>
+
+    {% if playlist.description %}
+      <section class="vpo-card" style="margin-bottom: 1.5rem;">
+        <div class="vpo-prose">
+          {{ playlist.description|markdown_html }}
+        </div>
+      </section>
+    {% endif %}
+
+    <!-- Playlist Tracks -->
+    <section class="vpo-card" style="margin-bottom: 1.5rem;">
+      <h2 class="vpo-section-title" style="margin-bottom: 1rem;">{% trans "Tracks" %}</h2>
+
+      {% if items %}
+        <div class="vpo-stack" style="gap: 0.7rem;">
+          {% for item in items %}
+            <div style="display: flex; align-items: center; gap: 0.85rem; padding: 0.75rem; background: var(--vpo-surface-warm); border: 1px solid var(--vpo-border); border-radius: var(--vpo-radius-sm);">
+              <span class="vpo-mono" style="font-weight: 700; color: var(--vpo-ink-muted); width: 2rem; text-align: right; flex-shrink: 0;">
+                {{ forloop.counter }}.
+              </span>
+
+              {% if item.recording.primary_stream_url %}
+                <button
+                  type="button"
+                  class="vpo-play-btn"
+                  style="width: 2.25rem; height: 2.25rem; font-size: 0.85rem;"
+                  data-play-track="{{ item.recording.id }}"
+                  data-track-id="{{ item.recording.id }}"
+                  data-track-json="{{ item.recording.player_payload_json }}"
+                  aria-label="{% blocktrans trimmed with title=item.recording.title %}Play {{ title }}{% endblocktrans %}"
+                >&#9654;</button>
+              {% endif %}
+
+              <div style="min-width: 0; flex: 1;">
+                <a href="{{ item.recording.get_absolute_url }}" data-boost="true" style="font-weight: 600; color: var(--vpo-ink);">
+                  {{ item.recording.title }}
+                </a>
+                <div class="vpo-meta-text" style="font-size: 0.82rem;">
+                  {% if item.recording.composer_display %}{{ item.recording.composer_display }} &middot; {% endif %}
+                  {% if item.recording.organ_display %}{{ item.recording.organ_display }} &middot; {% endif %}
+                  {{ item.recording.uploader.display_name }}
+                </div>
+              </div>
+
+              {% if item.recording.duration_sec %}
+                <span class="vpo-mono vpo-meta-text" style="font-size: 0.82rem;">
+                  {{ item.recording.duration_sec|duration_fmt }}
+                </span>
+              {% endif %}
+
+              {% if can_manage %}
+                <form method="post" action="{% url 'recordings:playlist_remove_item' playlist.pk item.id %}" class="vpo-inline-form">
+                  {% csrf_token %}
+                  <button type="submit" class="vpo-btn vpo-btn-ghost vpo-btn-xs" title="{% trans 'Remove from playlist' %}">&times;</button>
+                </form>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="vpo-meta-text" style="margin: 0;">{% trans "This playlist has no tracks yet. Add recordings from any recording detail page or below." %}</p>
+      {% endif %}
+    </section>
+
+    {% if can_manage and available_recordings %}
+      <section class="vpo-card">
+        <h2 class="vpo-section-title" style="margin-bottom: 0.85rem;">{% trans "Add a Recording" %}</h2>
+        <form method="post" action="{% url 'recordings:playlist_add_item' %}" class="vpo-filter-bar" style="margin-bottom: 0;">
+          {% csrf_token %}
+          <input type="hidden" name="playlist_id" value="{{ playlist.id }}">
+          <input type="hidden" name="next" value="{{ playlist.get_absolute_url }}">
+          <select name="recording_id" class="vpo-select" required style="flex: 1 1 320px;">
+            <option value="">{% trans "— Choose a published recording —" %}</option>
+            {% for rec in available_recordings %}
+              <option value="{{ rec.id }}">{{ rec.title }}{% if rec.composer_display %} — {{ rec.composer_display }}{% endif %} ({{ rec.uploader.username }})</option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="vpo-btn vpo-btn-primary vpo-btn-sm">{% trans "+ Add Track" %}</button>
+        </form>
+      </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
